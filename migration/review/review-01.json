@@ -1,0 +1,79 @@
+{
+  "reviewed_commit": "c4a742999ea061837266ae27f4043c0618b4a46d",
+  "verdict": "changes_requested",
+  "summary": "I found two blocking problems, so this round asks for changes. The ownership split matches the agreed design: the maintained toolkit stays in lcls2, and psana-performance holds reports and frozen bundles. The 14 legacy wrappers are minimal and map one-to-one to the historical manifests. Import inventory, Git blob, mode and replay parity are checked, paths are confined and symlinks rejected. The docs and the lcls2 handoff patch do not claim native or scientific acceptance. The patch context matches the archived base files, and the new procedure is consistent with how campaign.py prepare actually behaves (it copies only explicitly listed files and does not copy itself). Blocking: (R1-F1) for new paired-regression records, the checker links only the controller and profile to the prepared plan. It never checks that the frozen adapter, helpers and runtime receipts hashed inside the prepared profile are the same files the record publishes, so a record can pass with a different adapter or runtime receipt than the one that ran. (R1-F2) The tests cover only check_campaign plus a field-set check on legacy wrappers. Nothing tests that tampering with the imported archive is rejected, that unknown catalog or record schemas are rejected, that legacy mappings are checked, or that replay output must match. Non-blocking: the README's interim publication boundary, evidence directories without an inventory, the harness pin not being tied to any origin data, and an unpinned CI environment.",
+  "checks": [
+    "Read README.md, docs/workflow.md, docs/record-format.md, tools/check_records.py, tests/test_records.py, .github/workflows/archive.yml, .gitattributes, catalog.json and migration/README.md.",
+    "Read the start of migration/source.json (selection roots, extra files, archive_root, file receipt fields) and all of migration/source-validation.json and migration/validation.json.",
+    "Read two legacy wrappers (pr331 and multi-site): each has exactly the 5 allowed fields and the README adds no approval; the catalog lists 14 IDs and the campaigns/ tree has 14 manifest/README pairs.",
+    "Compared the checker's new-record checks with the archived campaign.py prepare/verify_prepared: plan.controller_sha256 = file_hash(__file__), profile_sha256 = digest(config) using sort_keys and compact separators, and artifacts are copied flat to artifacts/<key><suffix>. The checker reproduces both hashes correctly.",
+    "Read migration/lcls2-handoff.patch and lcls2-handoff.json; confirmed the patch context lines exist in the archived pr-performance-handoff.md (line 56, step 4 at line 101) and pr-regression.md (lines 66 and 139); confirmed the pr-regression.md snapshot step 12 matches the patch.",
+    "Confirmed the handoff path campaigns/<site>/pr-regression/<date>-pr<number>/ fits the checker's 5-part placement rule with workload = pr-regression.",
+    "Checked path_in / hashed_file: rejects absolute paths, '..' and paths escaping the root, rejects symlinks along every path component, and the inventory scan includes symlinks so they trip set equality.",
+    "Validation evidence (supplied, not re-run by me): 11 unit tests OK, check_records pass (14 campaigns, 3518 files, legacy replay identical), source checker pass, Git index blob/mode parity across 3518 files."
+  ],
+  "limitations": [
+    "Read-only review; I ran no tests, checker or hash computation. Test and checker results come from migration/validation.json.",
+    "I did not recompute SHA256s for the migration/lcls2-handoff snapshots or confirm that the patch applies byte-for-byte at lcls2 4b9bd37; I compared only the context and snapshot text I inspected.",
+    "I did not read all 3518 archived files, migration/links.json in full, or every source.json entry; I relied on the inventory and parity checks.",
+    "I cannot see lcls2 commit 4b9bd37 directly or whether it has been pushed; the review covers the copies in this checkout.",
+    "A final clean detached-checkout verification is still pending, as the author noted.",
+    "This verdict does not cover scientific results, external raw-data retention or native qualification."
+  ],
+  "findings": [
+    {
+      "id": "R1-F1",
+      "severity": "medium",
+      "blocking": true,
+      "file": "tools/check_records.py",
+      "line": 131,
+      "evidence": "check_campaign ties the bundle to the prepared plan only through bundle['controller'] (lines 136-138). In the archived campaign.py prepare() (lines 139-150), profile['artifacts'] records the sha256 of every frozen dependency: the adapter, native_worker/native_contract/sdf_rank, the baseline_runtime and candidate_runtime receipts, dataset_manifest, event_reference, and the qualification receipts. The profile is itself bound to plan.profile_sha256. The checker never compares these hashes with record['bundle']['files'] or record['artifacts']. record['runtime_receipts'] is checked only for its 'commit' value (lines 139-142), not against profile['artifacts']['baseline_runtime'/'candidate_runtime'].sha256. A record can therefore pass with a different adapter or helper in bundle/, or a substitute runtime receipt carrying the same commit. That contradicts record-format.md and the handoff, which say bundle/ is the bundle 'that actually ran', and the acceptance criterion 'freeze controller and full dependency closure'.",
+      "requested_change": "In check_campaign, require that every profile['artifacts'][key]['sha256'] matches the sha256 of some bundle file or indexed evidence artifact. Require each runtime_receipts[side] file's sha256 to equal profile['artifacts'][side + '_runtime']['sha256']. Add corruption tests: a swapped adapter that was rehashed in the manifest, and a substitute runtime receipt with the right commit but different bytes. Document both rules in record-format.md."
+    },
+    {
+      "id": "R1-F2",
+      "severity": "medium",
+      "blocking": true,
+      "file": "tests/test_records.py",
+      "line": 113,
+      "evidence": "All tests call check_campaign directly, except test_legacy_wrapper_cannot_duplicate_status, which only checks the wrapper's field set. Nothing exercises check_import or check(). The protections against data loss and schema drift that the acceptance criteria require are therefore untested: an extra, missing or symlinked archive file failing inventory equality (line 74); a Git blob mismatch or executable-bit change (lines 70-72); unknown source, catalog or legacy-catalog schema (lines 59, 76, 149); unknown record type or schema_version (lines 160-168); an unindexed manifest or duplicate ID (lines 154, 170); legacy mapping, placement or taxonomy mismatch (lines 88-93); legacy coverage changes (line 169); replay output differing from source-validation.json (line 178). They pass today only because the real archive is valid.",
+      "requested_change": "Build a small fixture repository (a fake archive root, source.json with blob/mode entries, a legacy catalog, and a trivial stand-in checker script for replay). Add focused negative tests: unknown catalog, record and legacy schema or type; unindexed manifest; an extra file and a symlink in the archive; a blob or mode mismatch; a wrong legacy_record mapping and wrong wrapper placement; changed replay output. Keep it small; do not build generic machinery."
+    },
+    {
+      "id": "R1-F3",
+      "severity": "medium",
+      "blocking": false,
+      "file": "README.md",
+      "line": 10,
+      "evidence": "The README sends new campaigns to the mutable results/psana2-gpu-scaling handoff link. Its own scope rules out any automatic lcls2 merge, so until 4b9bd37 (or a successor) is merged, that link serves the old step 12, which says to publish into lcls2 docs/performance/campaigns and scripts/campaigns. Lines 66-68 say only that publication moves here 'once the lcls2 handoff update is adopted', without naming the qualifying commit or saying what to do before then. That leaves the user workflow and publication boundary ambiguous.",
+      "requested_change": "State that new records require the handoff at or after lcls2 commit 4b9bd37 (or its reviewed merged equivalent), and that a handoff predating it must not be followed for publication. Name an interim rule, e.g. no new campaigns until the handoff is adopted. Fill in the psana-performance origin URL in performance-repository.md once the owner and visibility are chosen."
+    },
+    {
+      "id": "R1-F4",
+      "severity": "low",
+      "blocking": false,
+      "file": "tools/check_records.py",
+      "line": 124,
+      "evidence": "bundle/ gets a full inventory check (line 122), but evidence/ and the rest of the campaign directory do not. Unhashed files can sit in evidence/ or next to README.md and still look like evidence of a passing record.",
+      "requested_change": "Require that the set of files under evidence/ equals the indexed artifacts, the same way bundle/ is checked. Optionally reject unexpected entries in the campaign directory besides README.md, manifest.json, bundle/ and evidence/. Add one test."
+    },
+    {
+      "id": "R1-F5",
+      "severity": "low",
+      "blocking": false,
+      "file": "tools/check_records.py",
+      "line": 105,
+      "evidence": "The harness pin H is checked for repository and SHA format, but nothing ties it to the bundle. The source-to-bundle origin mapping that workflow.md step 4 requires is free-form evidence with no checked field, so H is declared rather than checked. The checker's output scope says 'declared provenance', which is honest, but record-format.md lines 43-46 could be read as saying identity is checked.",
+      "requested_change": "Either add an optional per-bundle-file origin field (repository, commit, path) and require the controller's origin commit to equal sources.harness.commit, or state explicitly in record-format.md that H and the origin mapping are reviewer-checked, not tool-checked."
+    },
+    {
+      "id": "R1-F6",
+      "severity": "low",
+      "blocking": false,
+      "file": ".github/workflows/archive.yml",
+      "line": 9,
+      "evidence": "The workflow uses actions/checkout@v4 (a tag, not a pinned SHA) and the default python3 on ubuntu-latest. The recorded validation used Python 3.11, and the legacy replay runs archived code under whatever interpreter CI happens to provide.",
+      "requested_change": "Add actions/setup-python with python-version 3.11 to match the recorded validation, and optionally pin checkout to a commit SHA."
+    }
+  ]
+}

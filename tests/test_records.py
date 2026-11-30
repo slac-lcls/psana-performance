@@ -26,11 +26,17 @@ class RecordTests(unittest.TestCase):
         self.controller.write_text('# immutable test controller\n')
         self.evidence = self.folder / 'evidence'
         self.evidence.mkdir()
-        self.profile = {'runtimes': {side: {'commit': char * 40} for side, char in [('baseline', 'a'), ('candidate', 'b')]}}
+        self.adapter = self.controller.parent / 'adapter.py'
+        self.adapter.write_text('# immutable test adapter\n')
+        for side, char in [('baseline', 'a'), ('candidate', 'b')]:
+            (self.evidence / (side + '.json')).write_text(json.dumps({'commit': char * 40}))
+        self.profile = {'runtimes': {side: {'commit': char * 40} for side, char in [('baseline', 'a'), ('candidate', 'b')]},
+                        'artifacts': {'adapter': self.receipt(self.adapter),
+                                      'baseline_runtime': self.receipt(self.evidence / 'baseline.json'),
+                                      'candidate_runtime': self.receipt(self.evidence / 'candidate.json')}}
         plan = {'controller_sha256': hashlib.sha256(self.controller.read_bytes()).hexdigest(),
                 'profile_sha256': hashlib.sha256(json.dumps(self.profile, sort_keys=True, separators=(',', ':')).encode()).hexdigest()}
-        for name, value in [('profile.json', self.profile), ('plan.json', plan),
-                            ('baseline.json', {'commit': 'a' * 40}), ('candidate.json', {'commit': 'b' * 40})]:
+        for name, value in [('profile.json', self.profile), ('plan.json', plan)]:
             (self.evidence / name).write_text(json.dumps(value))
         def pin(char):
             return {'repository': 'https://github.com/slac-lcls/lcls2', 'commit': char * 40}
@@ -38,7 +44,7 @@ class RecordTests(unittest.TestCase):
                        'site': 'test', 'workload': 'raw',
                        'sources': {'framework_baseline': pin('a'), 'framework_candidate': pin('b'), 'harness': pin('c')},
                        'lifecycle': dict.fromkeys(['execution','correctness','results_review','archive_verification'], 'not-performed'),
-                       'bundle': {'root': self.rel(self.controller.parent), 'controller': self.rel(self.controller), 'files': [self.receipt(self.controller)]},
+                       'bundle': {'root': self.rel(self.controller.parent), 'controller': self.rel(self.controller), 'files': [self.receipt(self.controller), self.receipt(self.adapter)]},
                        'artifacts': [self.receipt(p) for p in sorted(self.evidence.iterdir())],
                        'profile': self.rel(self.evidence / 'profile.json'), 'plan': self.rel(self.evidence / 'plan.json'),
                        'runtime_receipts': {side: self.rel(self.evidence / (side + '.json')) for side in ('baseline','candidate')}}
@@ -66,7 +72,7 @@ class RecordTests(unittest.TestCase):
 
     def test_rehash_cannot_hide_changed_prepared_controller(self):
         self.controller.write_text('# changed but rehashed\n')
-        self.record['bundle']['files'] = [self.receipt(self.controller)]
+        self.record['bundle']['files'] = [self.receipt(self.controller), self.receipt(self.adapter)]
         with self.assertRaisesRegex(ValueError, 'controller differs'):
             self.check()
 
@@ -81,8 +87,7 @@ class RecordTests(unittest.TestCase):
             self.check()
 
     def test_runtime_revision_mismatch(self):
-        (self.evidence / 'baseline.json').write_text(json.dumps({'commit': 'd' * 40}))
-        self.refresh_artifacts()
+        self.record['sources']['framework_baseline']['commit'] = 'd' * 40
         with self.assertRaisesRegex(ValueError, 'runtime/source'):
             self.check()
 
@@ -103,6 +108,31 @@ class RecordTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'harness belongs in lcls2'):
             self.check()
 
+    def test_swapped_adapter_even_when_rehashed(self):
+        self.adapter.write_text('# another adapter\n')
+        self.record['bundle']['files'] = [self.receipt(self.controller), self.receipt(self.adapter)]
+        with self.assertRaisesRegex(ValueError, 'prepared artifact not preserved: adapter'):
+            self.check()
+
+    def test_substitute_runtime_same_commit_different_bytes(self):
+        runtime = self.evidence / 'baseline.json'
+        # Keep the original hash available elsewhere to test the side-specific check.
+        (self.evidence / 'old-runtime.json').write_bytes(runtime.read_bytes())
+        runtime.write_text(json.dumps({'commit': 'a' * 40, 'install': '/different/install'}))
+        self.refresh_artifacts()
+        with self.assertRaisesRegex(ValueError, 'runtime receipt differs from prepared'):
+            self.check()
+
+    def test_unindexed_evidence(self):
+        (self.evidence / 'unindexed.json').write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'unlisted/missing evidence'):
+            self.check()
+
+    def test_unexpected_campaign_file(self):
+        (self.folder / 'unindexed.csv').write_text('extra')
+        with self.assertRaisesRegex(ValueError, 'unexpected campaign directory'):
+            self.check()
+
     def test_traversal_and_symlink(self):
         with self.assertRaisesRegex(ValueError, 'unsafe path'):
             checks.path_in(self.root, '../outside')
@@ -115,6 +145,146 @@ class RecordTests(unittest.TestCase):
                   'legacy_record': 'example', 'status': 'pass'}
         with self.assertRaisesRegex(ValueError, 'duplicate scientific'):
             checks.check_legacy(self.root, self.manifest, record, {}, self.root, {})
+
+
+class ImportTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.sha = 'e' * 40
+        self.archive = self.root / 'archives/legacy' / self.sha
+        self.base = 'psana/psana/gpu/docs/performance/'
+        self.relative = 'campaigns/test/raw/2026-11-30-legacy/manifest.json'
+        self.original = self.archive / self.base / self.relative
+        self.write(self.original, {'schema_version': 2, 'id': 'legacy', 'kind': 'regression', 'site': 'test', 'workload': 'raw'})
+        self.old_catalog = self.archive / self.base / 'catalog.json'
+        self.write(self.old_catalog, {'schema_version': 2, 'campaigns': [{'id': 'legacy', 'manifest': self.base + self.relative}]})
+        checker = self.archive / 'psana/psana/gpu/scripts/performance/analysis/check_catalog.py'
+        checker.parent.mkdir(parents=True)
+        checker.write_text('print(\'{"status": "pass", "cases": 1}\')\n')
+        self.write(self.root / 'migration/source-validation.json', {'status': 'pass', 'cases': 1})
+        self.source = {'schema_version': 1, 'repository': 'https://github.com/slac-lcls/lcls2', 'commit': self.sha,
+                       'archive_root': 'archives/legacy/' + self.sha, 'files': []}
+        self.refresh_inventory()
+        self.wrapper_path = self.root / self.relative
+        self.wrapper = {'schema_version': 1, 'type': 'legacy', 'id': 'legacy', 'archive_root': self.source['archive_root'],
+                        'legacy_record': self.source['archive_root'] + '/' + self.base + self.relative}
+        self.write(self.wrapper_path, self.wrapper)
+        (self.wrapper_path.parent / 'README.md').write_text('fixture')
+        self.catalog = {'schema_version': 1, 'campaigns': [{'id': 'legacy', 'manifest': self.relative}]}
+        self.write(self.root / 'catalog.json', self.catalog)
+
+    def write(self, path, value):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(value))
+
+    def refresh_inventory(self):
+        self.source['files'] = []
+        for p in sorted(self.archive.rglob('*')):
+            if p.is_file():
+                data = p.read_bytes()
+                self.source['files'].append({'path': p.relative_to(self.archive).as_posix(), 'bytes': len(data),
+                                             'sha256': hashlib.sha256(data).hexdigest(),
+                                             'git_blob': hashlib.sha1(('blob ' + str(len(data)) + '\0').encode() + data).hexdigest(),
+                                             'mode': '100755' if p.stat().st_mode & 0o111 else '100644'})
+        self.write(self.root / 'migration/source.json', self.source)
+
+    def check(self):
+        return checks.check(self.root)
+
+    def test_valid_small_import_and_replay(self):
+        self.assertEqual(self.check()['legacy_replay'], {'status': 'pass', 'cases': 1})
+
+    def test_unknown_catalog_schema(self):
+        self.catalog['schema_version'] = 42
+        self.write(self.root / 'catalog.json', self.catalog)
+        with self.assertRaisesRegex(ValueError, 'unknown catalog'):
+            self.check()
+
+    def test_unknown_import_schema(self):
+        self.source['schema_version'] = 42
+        self.write(self.root / 'migration/source.json', self.source)
+        with self.assertRaisesRegex(ValueError, 'unknown import'):
+            self.check()
+
+    def test_unknown_legacy_catalog_schema(self):
+        old = checks.read(self.old_catalog)
+        old['schema_version'] = 42
+        self.write(self.old_catalog, old)
+        self.refresh_inventory()
+        with self.assertRaisesRegex(ValueError, 'unknown legacy catalog'):
+            self.check()
+
+    def test_unknown_record_schema_and_type(self):
+        for field, value in [('schema_version', 42), ('type', 'unexpected')]:
+            record = dict(self.wrapper, **{field: value})
+            self.write(self.wrapper_path, record)
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, 'schema|unknown record type'):
+                self.check()
+
+    def test_unindexed_manifest(self):
+        p = self.root / 'campaigns/test/raw/2026-12-01-extra/manifest.json'
+        self.write(p, {})
+        with self.assertRaisesRegex(ValueError, 'unindexed campaign'):
+            self.check()
+
+    def test_extra_imported_file(self):
+        (self.archive / 'extra').write_text('extra')
+        with self.assertRaisesRegex(ValueError, 'inventory differs'):
+            self.check()
+
+    def test_missing_imported_file(self):
+        self.original.unlink()
+        with self.assertRaisesRegex(ValueError, 'missing path'):
+            self.check()
+
+    def test_symlink_in_archive(self):
+        (self.archive / 'alias').symlink_to(self.original)
+        with self.assertRaisesRegex(ValueError, 'inventory differs'):
+            self.check()
+
+    def test_changed_imported_blob_receipt(self):
+        self.source['files'][0]['git_blob'] = '0' * 40
+        self.write(self.root / 'migration/source.json', self.source)
+        with self.assertRaisesRegex(ValueError, 'Git blob mismatch'):
+            self.check()
+
+    def test_changed_imported_mode(self):
+        self.original.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, 'executable bit changed'):
+            self.check()
+
+    def test_wrong_legacy_mapping(self):
+        self.wrapper['legacy_record'] = self.source['archive_root'] + '/' + self.base + 'catalog.json'
+        self.write(self.wrapper_path, self.wrapper)
+        with self.assertRaisesRegex(ValueError, 'mapping mismatch'):
+            self.check()
+
+    def test_wrong_wrapper_placement(self):
+        new = self.root / 'campaigns/test/raw/2026-12-01-wrong'
+        self.wrapper_path.parent.rename(new)
+        self.catalog['campaigns'][0]['manifest'] = (new / 'manifest.json').relative_to(self.root).as_posix()
+        self.write(self.root / 'catalog.json', self.catalog)
+        with self.assertRaisesRegex(ValueError, 'placement mismatch'):
+            self.check()
+
+    def test_replay_output_changed(self):
+        self.write(self.root / 'migration/source-validation.json', {'status': 'pass', 'cases': 99})
+        with self.assertRaisesRegex(ValueError, 'checker output differs'):
+            self.check()
+
+    def test_duplicate_catalog_id(self):
+        self.catalog['campaigns'].append(dict(self.catalog['campaigns'][0]))
+        self.write(self.root / 'catalog.json', self.catalog)
+        with self.assertRaisesRegex(ValueError, 'duplicate campaign ID'):
+            self.check()
+
+    def test_missing_legacy_coverage(self):
+        self.catalog['campaigns'] = []
+        self.write(self.root / 'catalog.json', self.catalog)
+        with self.assertRaisesRegex(ValueError, 'coverage changed'):
+            self.check()
 
 
 if __name__ == '__main__':

@@ -7,8 +7,13 @@ Performance records and frozen execution bundles for LCLS2 psana.
 bundles that produced reported results, compact evidence, and offline archive
 checks. Archived scripts are historical evidence, not a maintained installation.
 
-To start a new campaign, use the [lcls2 campaign handoff](https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md).
-Resolve and record its full commit before use. See [the two-repository workflow](docs/workflow.md)
+To start a new campaign, use the [updated lcls2 campaign handoff](https://github.com/slac-lcls/lcls2/blob/4b9bd37e3bf90dbf4825949ff3a16505239ba4d6/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md)
+at toolkit commit `4b9bd37e3bf90dbf4825949ff3a16505239ba4d6`, or a reviewed successor
+that retains its two-repository publication procedure. This handoff is proposed on
+`docs/psana-performance-handoff-20261130`; its merge is not assumed. Before it is
+available/adopted, do not start a new publication workflow from the old handoff,
+which still directs reports into lcls2. Resolve and record the full toolkit commit
+actually selected before use. See [the two-repository workflow](docs/workflow.md)
 and [new record format](docs/record-format.md).
 
 ## Check the archive

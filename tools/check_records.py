@@ -56,7 +56,7 @@ def source_pin(pin):
 
 def check_import(root):
     source = read(root / 'migration/source.json')
-    require(source['schema_version'] == 1, 'unknown import schema')
+    require(type(source['schema_version']) is int and source['schema_version'] == 1, 'unknown import schema')
     source_pin({k: source[k] for k in ('repository', 'commit')})
     require(source['archive_root'] == 'archives/legacy/' + source['commit'], 'archive root/SHA mismatch')
     archive = path_in(root, source['archive_root'])
@@ -73,7 +73,7 @@ def check_import(root):
     actual = {p.relative_to(archive).as_posix() for p in archive.rglob('*') if p.is_file() or p.is_symlink()}
     require(actual == seen, 'import inventory differs from archive files')
     legacy_catalog = read(archive / 'psana/psana/gpu/docs/performance/catalog.json')
-    require(legacy_catalog['schema_version'] == 2, 'unknown legacy catalog schema')
+    require(type(legacy_catalog['schema_version']) is int and legacy_catalog['schema_version'] == 2, 'unknown legacy catalog schema')
     expected = {row['id']: row for row in legacy_catalog['campaigns']}
     require(len(expected) == len(legacy_catalog['campaigns']), 'duplicate legacy ID')
     return source, archive, expected
@@ -107,6 +107,7 @@ def check_campaign(root, manifest, record):
     states = {'planned', 'pending', 'running', 'complete', 'pass', 'fail', 'failed', 'inconclusive', 'unavailable', 'not-performed'}
     require(all(isinstance(v, str) and v in states for v in record['lifecycle'].values()), 'unknown lifecycle state')
     directory = manifest.parent
+    require({p.name for p in directory.iterdir()} == {'README.md', 'manifest.json', 'bundle', 'evidence'}, 'unexpected campaign directory entries')
     bundle = record['bundle']
     require(set(bundle) == {'root', 'controller', 'files'}, 'bundle fields mismatch')
     bundle_root = path_in(root, bundle['root'])
@@ -122,11 +123,15 @@ def check_campaign(root, manifest, record):
     require(actual == seen, 'unlisted/missing bundle files')
     require(bundle['controller'] in seen, 'controller not frozen in bundle')
     artifacts = set()
+    receipts = {item['path']: item for item in bundle['files']}
     for item in record['artifacts']:
         target = hashed_file(root, item)
         require(target.is_relative_to(directory / 'evidence'), 'artifact outside campaign evidence')
         require(item['path'] not in artifacts, 'duplicate artifact')
         artifacts.add(item['path'])
+        receipts[item['path']] = item
+    actual_evidence = {p.relative_to(root).as_posix() for p in (directory / 'evidence').rglob('*') if p.is_file() or p.is_symlink()}
+    require(actual_evidence == artifacts, 'unlisted/missing evidence files')
     require(set(record['runtime_receipts']) == {'baseline', 'candidate'}, 'both runtime receipts required')
     for value in (record['profile'], record['plan'], *record['runtime_receipts'].values()):
         require(value in artifacts, 'profile/plan/runtime receipt not hashed')
@@ -136,7 +141,14 @@ def check_campaign(root, manifest, record):
     require(plan['controller_sha256'] == hashlib.sha256(path_in(root, bundle['controller']).read_bytes()).hexdigest(), 'controller differs from prepared plan')
     canonical = json.dumps(profile, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
     require(plan['profile_sha256'] == hashlib.sha256(canonical).hexdigest(), 'profile differs from prepared plan')
+    prepared = profile.get('artifacts')
+    require(isinstance(prepared, dict) and {'adapter', 'baseline_runtime', 'candidate_runtime'} <= set(prepared), 'prepared artifact identities missing')
+    published_hashes = {item['sha256'] for item in receipts.values()}
+    for key, item in prepared.items():
+        require(isinstance(item, dict) and isinstance(item.get('sha256'), str) and DIGEST.fullmatch(item['sha256']), 'invalid prepared artifact hash: ' + key)
+        require(item['sha256'] in published_hashes, 'prepared artifact not preserved: ' + key)
     for side in ('baseline', 'candidate'):
+        require(receipts[record['runtime_receipts'][side]]['sha256'] == prepared[side + '_runtime']['sha256'], 'runtime receipt differs from prepared profile: ' + side)
         receipt = read(path_in(root, record['runtime_receipts'][side]))
         require(receipt['commit'] == record['sources']['framework_' + side]['commit'], 'runtime/source revision mismatch')
         require(profile['runtimes'][side]['commit'] == receipt['commit'], 'profile/runtime revision mismatch')
@@ -146,7 +158,7 @@ def check(root, replay=True):
     root = root.resolve()
     source, archive, expected = check_import(root)
     catalog = read(root / 'catalog.json')
-    require(set(catalog) == {'schema_version', 'campaigns'} and catalog['schema_version'] == 1, 'unknown catalog format')
+    require(set(catalog) == {'schema_version', 'campaigns'} and type(catalog['schema_version']) is int and catalog['schema_version'] == 1, 'unknown catalog format')
     ids, manifests, legacy_ids = set(), set(), set()
     for row in catalog['campaigns']:
         require(set(row) == {'id', 'manifest'}, 'catalog entries hold ID and pointer only')

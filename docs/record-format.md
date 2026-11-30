@@ -36,9 +36,22 @@ The following exact fields are required by `tools/check_records.py`:
 | `sources` | `framework_baseline`, `framework_candidate`, `harness`; each has `repository` and `commit`. Harness repository is `https://github.com/slac-lcls/lcls2`. |
 | `lifecycle` | Separate `execution`, `correctness`, `results_review`, `archive_verification` states. Values: planned, pending, running, complete, pass, fail, failed, inconclusive, unavailable, not-performed. |
 | `bundle` | `root` is this campaign's `bundle/`; `controller` is an indexed file; `files` lists every bundle file with `path`, `bytes`, `sha256`. No extra unlisted files. |
-| `artifacts` | Compact files in this campaign's `evidence/`, each with `path`, `bytes`, `sha256`. |
+| `artifacts` | All compact files in this campaign's `evidence/`, each with `path`, `bytes`, `sha256`; unindexed files are rejected. |
 | `profile`, `plan` | Paths of the original prepared profile and plan, both indexed in artifacts. Their hashes and controller hash must match the prepared plan. |
 | `runtime_receipts` | `baseline` and `candidate` paths, indexed in artifacts; commit values must match profile and source pins. |
+
+Every artifact digest in the original prepared profile must match an indexed
+bundle file or evidence file. In particular, the two exported runtime receipts
+must match the profile's `baseline_runtime` / `candidate_runtime` artifact hashes,
+not merely contain the same commit. This binds the exported adapter/helpers and
+receipts to the prepared execution profile without rewriting its original paths.
+The campaign directory contains only README.md, manifest.json, bundle/ and evidence/;
+put per-case tables, figures and other compact outputs in indexed evidence/ files.
+
+The harness SHA H and source-to-bundle origin mapping are **reviewer-checked source
+provenance**: the offline checker validates declared pin formats and prepared byte
+identities, but does not fetch Git objects or prove that a bundle file came from H.
+Independent review compares that mapping with the pinned lcls2 sources.
 
 Store source-to-bundle origin mapping, qualification and review receipts in
 `evidence/` and index them as artifacts. The archive checker validates identity and
