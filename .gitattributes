@@ -1,0 +1,5 @@
+# Historical bytes and frozen execution evidence must not be normalized.
+archives/** -text -whitespace
+campaigns/**/bundle/** -text -whitespace
+campaigns/**/evidence/** -text -whitespace
+migration/*.patch -text -whitespace

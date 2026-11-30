@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "campaigns": [
+    {
+      "id": "sdf-sim10-staging-20261114",
+      "manifest": "campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/manifest.json"
+    },
+    {
+      "id": "perlmutter-cpp-stripes-20261111",
+      "manifest": "campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/manifest.json"
+    },
+    {
+      "id": "perlmutter-psana-stripes-20261116",
+      "manifest": "campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/manifest.json"
+    },
+    {
+      "id": "perlmutter-psana-gpus-20261116",
+      "manifest": "campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/manifest.json"
+    },
+    {
+      "id": "perlmutter-sim10-xpp-cube-20261115",
+      "manifest": "campaigns/perlmutter/sim10-xpp-cube/2026-11-15-baseline/manifest.json"
+    },
+    {
+      "id": "sdf-pr187-pr208-20261028",
+      "manifest": "campaigns/sdf/pr187-pr208/2026-10-28-revision-study/manifest.json"
+    },
+    {
+      "id": "perlmutter-pr187-pr208-20261028",
+      "manifest": "campaigns/perlmutter/pr187-pr208/2026-10-28-startup-study/manifest.json"
+    },
+    {
+      "id": "multi-site-pr187-pr208-20261028",
+      "manifest": "campaigns/multi-site/pr187-pr208/2026-10-28-synthesis/manifest.json"
+    },
+    {
+      "id": "perlmutter-pr299-20261115",
+      "manifest": "campaigns/perlmutter/pr299-run51/2026-11-15-regression/manifest.json"
+    },
+    {
+      "id": "perlmutter-sim10-xpp-cube-20261116-100k",
+      "manifest": "campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/manifest.json"
+    },
+    {
+      "id": "perlmutter-pr331-20261124",
+      "manifest": "campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/manifest.json"
+    },
+    {
+      "id": "perlmutter-sim10-scaleout-20261125",
+      "manifest": "campaigns/perlmutter/sim10-xpp-cube/2026-11-25-scaleout-closeout/manifest.json"
+    },
+    {
+      "id": "perlmutter-cpp-single-node-mpi-20261125",
+      "manifest": "campaigns/perlmutter/cpp-read/2026-11-25-single-node-mpi/manifest.json"
+    },
+    {
+      "id": "perlmutter-sim10-io-decoupling-20261128",
+      "manifest": "campaigns/perlmutter/sim10-staging/2026-11-28-io-decoupling/manifest.json"
+    }
+  ]
+}

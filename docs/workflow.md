@@ -1,0 +1,55 @@
+# Campaign workflow and ownership
+
+The maintained execution toolkit lives together in `slac-lcls/lcls2`, currently on
+`results/psana2-gpu-scaling` under `psana/psana/gpu/scripts/performance/regression/`.
+The maintained handoff and templates live under `psana/psana/gpu/docs/performance/templates/`.
+The branch is a discovery location: record the full toolkit SHA before using it.
+Do not assume lcls2 master contains this toolkit. Helpers in other lcls2 paths,
+including task-note directories, have the same ownership and pinning requirements.
+
+`psana-performance` owns published records, exact frozen execution bundles and
+archive validation. Its historical copies of templates/runners are not the source
+for starting new runs. Do not execute relocated historical launchers directly.
+
+1. Start from the maintained lcls2 handoff. Pin toolkit commit H and runtime
+   baseline A/candidate B independently. Keep campaign-specific runner/profile
+   changes in a dedicated lcls2 branch, review and commit them, and use the resulting
+   H on both sides. Branch names and local dirty trees are not execution identities.
+2. Build isolated A and B installations; freeze build/environment receipts and
+   verify actual imports. Toolkit compatibility must be checked against both.
+   If a private API changed, review an explicit compatibility adjustment; do not
+   automatically use a different measurement script for each runtime.
+3. Prepare one execution directory in site storage. Freeze the controller itself,
+   adapter, worker, all transitive helpers, reviewed configuration and inputs.
+   The current controller copies explicitly listed artifacts and stores its own
+   hash; it does not automatically copy itself or discover dependencies. Preserve
+   source hierarchy/import names, and resolve absolute execution paths during
+   preparation. Check with mutable source checkouts absent from the import path.
+4. Record each bundle file's origin (repository, full SHA, original path) and
+   SHA256. All required scripts, including those currently under lcls2 notes/, must
+   be accounted for. Do not copy an entire runtime installation into the bundle.
+   Runtime install receipts identify separately retained native builds.
+5. Retain existing qualification gates, independent review, correctness -> A/A ->
+   A/B, same observer code/settings, and per-site allocation rules. Neither template
+   migration nor a schema pass qualifies the native workload. No new job is
+   authorized by this document.
+6. Export one record under `campaigns/<site>/<workload>/<date>-<study>/` in a working
+   checkout of psana-performance. Copy the exact prepared controller and dependency
+   bundle into `bundle/`, and compact receipts into `evidence/`. Preserve their bytes
+   and the original execution paths inside receipts. Record export paths separately
+   in the manifest, with hashes. These are archival paths, not runnable relocated
+   commands. Include original `profile.json`, `plan.json`, both runtime receipts,
+   source-to-bundle mapping and implementation/results review records as evidence.
+7. Add the catalog entry, run the offline checker and independent results review,
+   then publish within the campaign's authorization. Do not also append the report
+   to the old lcls2 results catalog. Keep source/runtime changes in lcls2.
+
+The current new-record schema supports paired regression campaigns. New types can
+extend the schema deliberately; imported scaling/application/diagnostic records
+retain their original schemas and limits. Full raw artifacts stay outside Git with
+owner, retention/access information, hashes, and unavailable-data declarations.
+
+A rerun gets a new campaign ID. Corrections preserve original receipts and reviews
+and are recorded as explicit dated errata or separately identified derivative
+records. A historical review does not approve a later analysis or changed bundle.
+No permanent shared baseline index is required: pin baseline identity per campaign.

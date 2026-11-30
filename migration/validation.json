@@ -1,0 +1,49 @@
+{
+  "scope": "offline only; no native workloads, builds, source deletion or branch freeze",
+  "source_commit": "328d46f57dbed910e44fd3d06ce85c65469ac282",
+  "lcls2_handoff_commit": "4b9bd37e3bf90dbf4825949ff3a16505239ba4d6",
+  "python": "3.11",
+  "checks": {
+    "records": {
+      "command": [
+        "python3.11",
+        "-B",
+        "tools/check_records.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"pass\",\n  \"campaigns\": 14,\n  \"imported_files\": 3518,\n  \"scope\": \"Archive integrity and declared provenance only; no native qualification or scientific acceptance\",\n  \"legacy_replay\": {\n    \"status\": \"pass\",\n    \"campaigns\": 14,\n    \"file_hashes_checked\": 2584,\n    \"arithmetic_cases\": 275,\n    \"scope\": \"Archive hashes, authored links/tables, taxonomy, per-profile populations and arithmetic; no native raw-data re-audit\"\n  }\n}\n"
+    },
+    "unit_tests": {
+      "command": [
+        "python3.11",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_changed_bundle_bytes (test_records.RecordTests.test_changed_bundle_bytes) ... ok\ntest_changed_profile_even_when_rehashed (test_records.RecordTests.test_changed_profile_even_when_rehashed) ... ok\ntest_harness_stays_in_lcls2 (test_records.RecordTests.test_harness_stays_in_lcls2) ... ok\ntest_legacy_wrapper_cannot_duplicate_status (test_records.RecordTests.test_legacy_wrapper_cannot_duplicate_status) ... ok\ntest_missing_bundle_member (test_records.RecordTests.test_missing_bundle_member) ... ok\ntest_mutable_source_ref (test_records.RecordTests.test_mutable_source_ref) ... ok\ntest_rehash_cannot_hide_changed_prepared_controller (test_records.RecordTests.test_rehash_cannot_hide_changed_prepared_controller) ... ok\ntest_runtime_revision_mismatch (test_records.RecordTests.test_runtime_revision_mismatch) ... ok\ntest_traversal_and_symlink (test_records.RecordTests.test_traversal_and_symlink) ... ok\ntest_unlisted_bundle_helper (test_records.RecordTests.test_unlisted_bundle_helper) ... ok\ntest_valid_frozen_comparison (test_records.RecordTests.test_valid_frozen_comparison) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.065s\n\nOK\n"
+    },
+    "lcls2_catalog": {
+      "command": [
+        "python3.11",
+        "-B",
+        "psana/psana/gpu/scripts/performance/analysis/check_catalog.py"
+      ],
+      "exit_code": 0,
+      "output": "{\n  \"status\": \"pass\",\n  \"campaigns\": 14,\n  \"file_hashes_checked\": 2584,\n  \"arithmetic_cases\": 275,\n  \"scope\": \"Archive hashes, authored links/tables, taxonomy, per-profile populations and arithmetic; no native raw-data re-audit\"\n}\n"
+    },
+    "git_index_source_parity": {
+      "status": "pass",
+      "files": 3518,
+      "scope": "Every imported staged mode/blob equals the original source Git object."
+    },
+    "whitespace_policy": {
+      "status": "preserved historical whitespace",
+      "scope": "Original CRLF/trailing whitespace and patch context are retained byte-for-byte. Archive/bundle/evidence paths disable text normalization and whitespace checks via .gitattributes; authored code/docs still checked."
+    }
+  }
+}

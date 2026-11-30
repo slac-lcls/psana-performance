@@ -1,0 +1,21 @@
+{
+  "phase": "complete",
+  "scope": "scaling migration and unified catalog",
+  "branch": "results/psana2-gpu-scaling",
+  "round": 2,
+  "round_limit": 3,
+  "implementation_commit": "9c4efbde2109ccccb56fe13edbb47ffbabc3db5d",
+  "reviewed_commit": "9c4efbde2109ccccb56fe13edbb47ffbabc3db5d",
+  "review_verdict": "pass",
+  "resolved": [
+    "MIG-R1-01"
+  ],
+  "unresolved": [],
+  "validation": [
+    "validation-01.json",
+    "validation-02.json"
+  ],
+  "publication": "published to slac-lcls/lcls2",
+  "next_step": "Preserve original heads with archive tags, recheck source heads and open-PR dependencies, then retire source branches. Dataset qualification and the regression template remain the final step.",
+  "publication_receipt": "publication.md"
+}

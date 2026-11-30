@@ -1,0 +1,217 @@
+diff --git a/psana/psana/gpu/docs/performance/templates/performance-repository.md b/psana/psana/gpu/docs/performance/templates/performance-repository.md
+new file mode 100644
+index 000000000..fe8231264
+--- /dev/null
++++ b/psana/psana/gpu/docs/performance/templates/performance-repository.md
+@@ -0,0 +1,79 @@
++# lcls2 toolkit -> psana-performance record
++
++The maintained templates and complete execution toolkit stay in lcls2. The
++psana-performance repository stores reports, evidence and immutable execution
++bundles. This replaces the old instruction to add new results to lcls2's
++`docs/performance/campaigns` and `scripts/campaigns` trees. Existing records and
++source files remain available; no old branch is frozen or deleted by this change.
++
++## Pin the source independently of the measured revisions
++
++Use the current reviewed lcls2 toolkit from `results/psana2-gpu-scaling` as the
++starting point; do not assume master contains it. Develop campaign-specific
++changes on an lcls2 task branch. After review and checks, commit all script,
++profile and helper changes and record the full toolkit SHA H. Preserve source
++repository, H and source path for every bundled file. Helpers under `notes/` are
++included in this inventory wherever used; directory naming does not exempt them.
++
++Baseline A and candidate B are independent runtime SHAs, built in isolated
++installations. H need not equal A or B. Use the same reviewed measurement and
++observer code for both runtimes. A changed private API requires a reviewed
++compatibility adjustment, not automatic selection of each side's own benchmark.
++Retain existing numerical, component, cache, placement and A/A qualification gates.
++
++## Prepare and freeze the execution bundle
++
++Use a fresh owner-controlled campaign directory in site storage. Resolve and
++hash the explicitly listed artifact files before `campaign.py prepare`. For the
++maintained raw adapter these include the adapter, `native_worker.py`,
++`native_contract.py`, and `sdf_rank.py` for SDF, plus all actual extra dependencies.
++Retain required qualification/reference/runtime receipts and resolved configuration.
++
++The controller copies listed artifact files to names based on artifact keys and
++rewrites matching command arguments. It does not discover dependencies, preserve
++arbitrary directory hierarchies automatically, or copy itself. Explicitly freeze
++`campaign.py` and execute that exact copy for preparation and all phases. Check
++its hash agrees with `plan.json`. For a hierarchical custom bundle, prepare and
++review its import/path handling explicitly; the existing flat copier is not a
++general packaging system. Do not add unrelated source trees to PYTHONPATH to make
++an incomplete bundle run. Validate with mutable toolkit checkouts absent from the
++import path, while the selected A/B installation supplies psana.
++
++Run the established implementation review and correctness -> A/A -> A/B procedure
++inside authorized compute allocations. Do not infer execution readiness from
++this documentation change or a profile's qualification booleans.
++
++## Export into psana-performance
++
++Set `PERFORMANCE_RECORDS_ROOT` to an explicit checkout of psana-performance. Verify
++its `git remote get-url origin`, branch and status; do not assume a sibling path
++or create a nested results tree inside lcls2 by accident. Read that checkout's
++`docs/record-format.md` and use its current supported record schema.
++
++Create `campaigns/<site>/pr-regression/<date>-pr<number>/` there with:
++
++- `README.md`: question, methods, results, timing/component verdicts and limitations.
++- `manifest.json`: independently pinned H/A/B sources, separate lifecycle states,
++  original profile/plan/runtime receipt references, and bundle/artifact hashes.
++- `bundle/`: exact controller and complete helper bundle that actually ran.
++- `evidence/`: prepared profile/plan, both runtime receipts, source-to-bundle origin
++  mapping, compact measurements, qualification and independent review receipts.
++
++The copy is an archival export. Do not rewrite internal receipt paths, patch old
++scripts, or change old source hashes to make it executable in its new location.
++Manifest paths describe exported files; the retained prepared receipts describe
++original execution paths. Large raw logs, native installs, inputs and profiler
++traces stay in retained site storage with paths, sizes, hashes and availability.
++
++Add the record to the top-level catalog and run, from the results checkout:
++
++```bash
++python3 -B tools/check_records.py
++python3 -B -m unittest discover -s tests -v
++```
++
++These checks verify archive integrity, not native performance acceptance. Run the
++independent results review and publish within the task's authorization. Avoid
++writing the new result into both repositories. Keep runner changes in lcls2 and
++link their exact commit in the result. Never treat the latest results-repository
++commit as the runtime or toolkit revision that was measured.
+diff --git a/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md b/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md
+index ad388ad04..0a2d47cb4 100644
+--- a/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md
++++ b/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md
+@@ -50,10 +50,24 @@ improvements explicitly when supported. Missing required evidence or an
+ inconclusive A/A check prevents a pass. The agent must assess component evidence
+ as well as the controller's timing result; this is not overall PR merge approval.
+ 
++## Repository ownership
++
++The maintained template, controller, runners, adapters, preparation helpers and
++unit tests stay together in **lcls2**. **psana-performance** stores each completed
++campaign's report, evidence and exact frozen execution bundle. Do not start a new
++campaign from a historical bundle in either repository.
++
++Follow [the two-repository procedure](performance-repository.md). Pin the lcls2
++**toolkit commit H** separately from runtime baseline **A** and candidate **B**.
++Campaign-specific script/template changes belong in an lcls2 task branch; review
++and commit them before freezing H. The same reviewed toolkit runs both sides.
++Select an explicit psana-performance checkout and verify its origin before export.
++
+ ## Starting point
+ 
+ - Maintained branch: `slac-lcls/lcls2`, `results/psana2-gpu-scaling`. Start from its
+-  current reviewed template and record the exact template commit used.
++  current reviewed template and record the exact template/toolkit commit H used.
++  This is the toolkit source, not the destination for new result records.
+ - Runner: [scripts/performance/regression](../../../scripts/performance/regression/README.md).
+   Keep campaign-specific frozen profiles, scripts and results in a new campaign
+   directory; preserve prior study sources and captures.
+@@ -98,7 +112,8 @@ as well as the controller's timing result; this is not overall PR merge approval
+    separate diagnostics when needed; never pool diagnostic timings into A/A or
+    A/B. Preserve all samples, cache/NIC evidence, exact observer code/settings
+    and scheduler outcomes. Use the existing scope's independent review loop.
+-4. Publish one PR report: timing results, per-sample NIC RX/TX byte deltas and
++4. Publish one PR report and its exact frozen bundle in **psana-performance**,
++   following [the export procedure](performance-repository.md). Include timing results, per-sample NIC RX/TX byte deltas and
+    RX/selected-byte ratios, physical interface/backend identity, component pass/breach/unavailable,
+    correctness receipts, exact revisions/configuration, overhead limitation and
+    any unresolved acceptance gates. Include physical per-interface rates from the
+diff --git a/psana/psana/gpu/docs/performance/templates/pr-regression.md b/psana/psana/gpu/docs/performance/templates/pr-regression.md
+index bcd4a14a4..cfb9da7bb 100644
+--- a/psana/psana/gpu/docs/performance/templates/pr-regression.md
++++ b/psana/psana/gpu/docs/performance/templates/pr-regression.md
+@@ -13,6 +13,13 @@ Read the [component performance contract](component-regression.md) to separate
+ existing correctness tests from native performance boundaries and scheduling
+ counters. The default remains six raw cases with one stream per BD.
+ 
++## Source and publication repositories
++
++Maintain the complete execution toolkit in lcls2; store reports and frozen bundles
++in psana-performance. Read [the two-repository procedure](performance-repository.md)
++before preparation. Pin toolkit H and runtime A/B independently. Historical
++psana-performance scripts are evidence, not maintained execution entry points.
++
+ ## What every campaign provides
+ 
+ | Component | Required output |
+@@ -63,8 +70,10 @@ not qualify or replace the real-data run-51 candidate or its profile.
+ 
+ 1. Create a new campaign ID/root; state the PR question and choose exact base/head
+    SHAs. Read applicable psana/GPU/site/review skills and inspect current source.
+-   Keep runtime feature edits on their feature branch. Do not merge runtime code
+-   into results/psana2-gpu-scaling to record a result.
++   Keep runtime feature edits on their feature branch. Keep campaign-specific
++   toolkit edits in an lcls2 task branch and record the reviewed toolkit SHA H.
++   Select a separate psana-performance checkout for publication. Do not merge
++   runtime code into either results repository merely to record a result.
+ 2. Copy profile.json and choose **one site/allocation cohort**. Resolve every
+    parameter explicitly. Freeze software versions/build options, callback and
+    adapter revision, constants options, GPU/CPU placement, kernel compilation
+@@ -116,6 +125,10 @@ not qualify or replace the real-data run-51 candidate or its profile.
+    native adapter, tests and evidence in a detached worktree using the established
+    implement-review-loop. Resolve blocking findings on the latest code commit.
+    Preserve the reviewed source bundle and use its controller for every phase.
++   Freeze the controller itself explicitly: prepare() records its hash but does
++   not copy it. Enumerate and freeze all helper dependencies, preserving imports;
++   dependencies are not discovered automatically. Verify prepared execution uses
++   the frozen toolkit and selected installed runtime, not mutable checkout paths.
+ 9. Within task-authorized compute resources, run correctness for both revisions,
+    then A/A of the baseline in both positions. Here correctness is a workload
+    preflight using maintained references, not a duplicate unit/device suite.
+@@ -136,12 +149,18 @@ not qualify or replace the real-data run-51 candidate or its profile.
+     Report component-bound and normalized-counter findings separately; a loop
+     equivalent label does not override a required component-bound breach.
+     Review **results** independently; an implementation pass is not a results pass.
+-12. Add a dated report and manifest under
+-    `docs/performance/campaigns/<site>/pr-regression/<date>-pr<number>/`, add its
+-    catalog entry and frozen script root under `scripts/campaigns/<id>/`, then run
+-    the existing catalog checker. Keep large inputs/arrays/logs in retained site
+-    storage with manifests. Never copy historical approvals or imply unmeasured
+-    performance. Publish within the task's existing authorization.
++12. Export into the selected **psana-performance** checkout under
++    `campaigns/<site>/pr-regression/<date>-pr<number>/`, with `bundle/` for exact
++    execution scripts and `evidence/` for compact receipts. Follow that repository's
++    `docs/record-format.md`; index the manifest in its top-level `catalog.json` and
++    run `python3 -B tools/check_records.py` from that checkout. Preserve original
++    prepared profile/plan and runtime receipts byte-for-byte; their historical
++    absolute paths are not executable relocation instructions. Index export paths
++    and hashes separately. Include source origins, dataset identity, per-case results
++    and independent reviews. Keep large inputs/arrays/logs in retained site storage
++    with manifests. Do not also publish the new record in the lcls2 results catalog.
++    Never copy historical approvals or imply unmeasured performance. Publish within
++    the task's existing authorization.
+ 
+ ## Native adapter contract
+ 
+diff --git a/psana/psana/gpu/scripts/performance/regression/README.md b/psana/psana/gpu/scripts/performance/regression/README.md
+index c1f1433b7..dca60156b 100644
+--- a/psana/psana/gpu/scripts/performance/regression/README.md
++++ b/psana/psana/gpu/scripts/performance/regression/README.md
+@@ -15,6 +15,20 @@ The reusable-template task is complete; exact PR builds, component bounds and
+ qualification receipts, and gated correctness/A/A/A/B execution belong to that
+ one campaign task. The overhead study is retained as an unresolved limitation.
+ 
++## Repository ownership
++
++This whole maintained toolkit, including the native worker, adapter, preparation
++helpers, profiles and tests, stays in lcls2. Campaign-specific changes are reviewed
++and committed in lcls2. Pin that toolkit revision separately from the two runtime
++revisions. Publish the resulting exact bundle and reports to **psana-performance**,
++following [the two-repository procedure](../../../docs/performance/templates/performance-repository.md).
++Copies in historical archives are frozen evidence, not maintained runners.
++
++`prepare` copies only explicitly listed artifacts and records the controller hash.
++It does not discover transitive dependencies or copy `campaign.py` itself. Freeze
++that controller explicitly and preserve every required helper/import path before
++execution; include the exact prepared controller and dependencies in publication.
++
+ ## Choose the execution cluster
+ 
+ Run `python -B select_site.py` from this directory and announce the detected

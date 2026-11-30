@@ -1,0 +1,28 @@
+{
+  "repository": "https://github.com/slac-lcls/lcls2",
+  "base_commit": "328d46f57dbed910e44fd3d06ce85c65469ac282",
+  "commit": "4b9bd37e3bf90dbf4825949ff3a16505239ba4d6",
+  "purpose": "Review evidence for prospective maintained lcls2 handoff changes; these copies are not maintained execution templates.",
+  "files": [
+    {
+      "source_path": "psana/psana/gpu/docs/performance/templates/performance-repository.md",
+      "snapshot_path": "migration/lcls2-handoff/psana/psana/gpu/docs/performance/templates/performance-repository.md",
+      "sha256": "8c4654b2de7cd72316498bbed445631c04ec925a94c4cea2fb4b2501e52f0d08"
+    },
+    {
+      "source_path": "psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md",
+      "snapshot_path": "migration/lcls2-handoff/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md",
+      "sha256": "141b33a924844a4012328d9b852ceabdd2264f9c7b76281cc527eb15e29a6f95"
+    },
+    {
+      "source_path": "psana/psana/gpu/docs/performance/templates/pr-regression.md",
+      "snapshot_path": "migration/lcls2-handoff/psana/psana/gpu/docs/performance/templates/pr-regression.md",
+      "sha256": "52f95d60e981c358e36c76913d9cc525e410902731e0e4bd69c19af70ac535e3"
+    },
+    {
+      "source_path": "psana/psana/gpu/scripts/performance/regression/README.md",
+      "snapshot_path": "migration/lcls2-handoff/psana/psana/gpu/scripts/performance/regression/README.md",
+      "sha256": "64330aa30a0c386acf8c1e79801235cffcc359d924f8782aaf0883d08a05cc0a"
+    }
+  ]
+}

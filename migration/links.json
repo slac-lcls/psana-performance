@@ -1,0 +1,715 @@
+{
+  "scope": "Markdown inline targets only; not a complete HTML/link or network audit",
+  "source_commit": "328d46f57dbed910e44fd3d06ce85c65469ac282",
+  "branch_ref_links": [
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-25-single-node-mpi/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/history.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/notes/campaign_evidence_assessment_20261116/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/catalog.json"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-25-single-node-mpi/README.md#mpi-ranks--threads"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-15-baseline/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/FORMAT.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/scripts/performance/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/notes/scaling_migration_20261116/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/templates/pr-regression.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/notes/pr_regression_inputs_20261117/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/notes/campaign_evidence_assessment_20261116/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/notes/pr_regression_runtimes_20261117/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/scripts/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/scripts/performance/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/scripts/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/scripts/pr187_pr208/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/scripts/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/scripts/pr299_perlmutter/README.md"
+    },
+    {
+      "document": "psana/psana/gpu/scripts/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/tree/results/psana2-gpu-scaling/psana/psana/gpu/scripts"
+    },
+    {
+      "document": "psana/psana/gpu/scripts/performance/analysis/README.md",
+      "target": "https://github.com/slac-lcls/lcls2/blob/results/psana2-gpu-scaling/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/README.md"
+    }
+  ],
+  "unresolved_local_links": [
+    {
+      "document": "psana/psana/gpu/docs/performance/user_kernels.md",
+      "target": "../design.md#validation",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/input_group_bookkeeping.md",
+      "target": "../../../../../validation/input-bookkeeping-20261110/README.md",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/input_group_bookkeeping.md",
+      "target": "../../../../../validation/input-bookkeeping-20261110/perlmutter/receipts/native/attempt03/summary.json",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/input_group_bookkeeping.md",
+      "target": "../../../../../validation/input-bookkeeping-20261110/ada-10k/receipts/results.json",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/input_group_bookkeeping.md",
+      "target": "../../../../../validation/input-bookkeeping-20261110/ada-100k/receipts/results.json",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_input_group.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_producer.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_admission.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_group_schedule.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_input_window.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_result_lifetime.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/unit/test_gpu_bulk_read.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../../tests/gpu/README.md",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../gpu_kvikio_read.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/docs/performance/templates/component-regression.md",
+      "target": "../../../gpu_input_group.py",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "pr187_pr208.md#comparing-pr187-with-the-pre-pr-base",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "pr187_pr208.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "pr187_pr208.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "hardware.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "read_staging.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "user_kernels.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "history.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "manifest.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/plots/event-loop-order.png",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "../scripts/pr299_perlmutter/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/plots/paired-timings.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/campaign-summary.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/campaign-validation.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/campaign-storage-rollup.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/campaign-storage-progress.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/manifest.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/reviews/campaign-r1.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/campaign-job-61375111/",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/SOURCE_SHA256SUMS",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/archive-map.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "evidence/pr299_perlmutter_20261115/SHA256SUMS",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "campaigns/perlmutter/sim10-xpp-cube/2026-11-15-baseline/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "FORMAT.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "tools/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "sources/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "templates/manifest.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "validation.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "review/FINAL.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "IMPORTS.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/source-evidence.md",
+      "target": "sdf-input-availability.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/performance_campaign_organization_20261116/FINAL.md",
+      "target": "../../docs/proposals/performance_campaigns.md",
+      "status": "not_retained_in_import"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/gpu_xtc_parser.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/issue159_callpath_and_lifetime_walkthrough.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/limitations.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/performance/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/performance/hardware.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/performance/history.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/performance/read_staging.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/performance/user_kernels.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/complexity.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/proposals/ami_integration.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "docs/proposals/ami_integration.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "pr187_pr208.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "hardware.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "pr187_pr208.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/pr_campaign_import_20261116/context-02.md",
+      "target": "history.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../perlmutter/sim10-xpp-cube/2026-11-25-scaleout-closeout/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "runs.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "summary.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "validation.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../../../../notes/archives/sdf-sim10-scaleout-20261128-complete/",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../../../../scripts/campaigns/sdf-sim10-scaleout-20261125/cache_diagnostic/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../../../../scripts/campaigns/sdf-sim10-scaleout-20261125/resubmission/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../../../../scripts/campaigns/sdf-sim10-scaleout-20261125/reviews/complete-closeout-review-02.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "../../../../../../scripts/campaigns/sdf-sim10-scaleout-20261125/reviews/complete-closeout-responses-02.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/SDF-results.md",
+      "target": "supplemental-checks.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/C-results.md",
+      "target": "CUDA_PROFILE_ANALYSIS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/C-results.md",
+      "target": "final-nsys-audit.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/C-results.md",
+      "target": "../io_decoupling_20261125/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/C-results.md",
+      "target": "RESULTS_EXECUTION_HISTORY.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/io-decoupling-followup-20261128/C-results.md",
+      "target": "PROGRESS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/mfx_expand10_single_node_baseline_20261108.md",
+      "target": "jf_small_timeline_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/mfx_expand10_single_node_baseline_20261108.md",
+      "target": "jf_compute_overlap_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/mfx_expand10_single_node_baseline_20261108.md",
+      "target": "mfx_expand10_sections_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/jf_raw_cache_20261109/README.md",
+      "target": "../../psana/psana/gpu/docs/performance/read_staging.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/throughput.svg",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/relative_change.svg",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/repeat_spread.svg",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/resources.svg",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/tables.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/runs.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/summary.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/comparisons.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "SCHEMA.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "validation.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/heatmaps.pdf",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "artifacts/provenance.json",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../sim10_single_node_scaling_20261113/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../sim10_kvikio_tasksize_20261113/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../sim10_kvikio_bounce_20261113/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../sim10_storage_gpu_review_20261114/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../mfx_expand10_512k_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../mfx_expand10_capacity_20261106/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../mfx_expand10_baseline10k_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/psana_striping_pr298_20261111/selection-20261115/evidence/REPORT.md",
+      "target": "../mfx_expand10_single_node_baseline_20261108.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/legacy-root/notes/mfx_expand10_100k_20261109/README.md",
+      "target": "../../psana/psana/gpu/docs/proposals/small_dgram_scheduling_followup.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/latest/notes/sim10_compute_cube_plan_20261115/PLAN.md",
+      "target": "../sim10_single_node_scaling_20261113/summary.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/latest/notes/sim10_compute_cube_plan_20261115/PLAN.md",
+      "target": "../sim10_parameter_report_20261114/REPORT.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/latest/notes/sim10_compute_cube_plan_20261115/PLAN.md",
+      "target": "../mfx_expand10_stage2_20261105/adapter.py",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_compute_cube_plan_20261115/PLAN.md",
+      "target": "../sim10_single_node_scaling_20261113/summary.csv",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_kvikio_bounce_20261113/README.md",
+      "target": "../sim10_kvikio_tasksize_20261113/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_kvikio_bounce_20261113/README.md",
+      "target": "../sim10_single_node_scaling_20261113/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_kvikio_bounce_20261113/RESULTS.md",
+      "target": "../sim10_single_node_scaling_20261113/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_storage_gpu_review_20261114/RESULTS.md",
+      "target": "../mfx_expand10_single_node_baseline_20261108.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../sim10_single_node_scaling_20261113/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../sim10_kvikio_tasksize_20261113/RESULTS.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../mfx_expand10_512k_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../mfx_expand10_capacity_20261106/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../mfx_expand10_baseline10k_20261108/README.md",
+      "status": "unavailable_in_source_snapshot"
+    },
+    {
+      "document": "psana/psana/gpu/notes/archives/scaling-20261116/sources/sdf-20261115/reference/notes/sim10_parameter_report_20261114/REPORT.md",
+      "target": "../mfx_expand10_single_node_baseline_20261108.md",
+      "status": "unavailable_in_source_snapshot"
+    }
+  ]
+}
