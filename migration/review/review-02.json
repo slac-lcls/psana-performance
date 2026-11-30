@@ -1,0 +1,49 @@
+{
+  "reviewed_commit": "95f4a9ac28c3a946a804289d3494c557cdbcf36f",
+  "verdict": "pass",
+  "summary": "Pass. Both blocking findings from round 1 are fixed, and this round found no new blocking problems. R1-F1: check_campaign now requires every artifact hash in the prepared profile to appear among the published bundle or evidence hashes, and it requires each side's runtime receipt to match that side's prepared runtime hash (tools/check_records.py:144-154). Tests cover a swapped adapter that was rehashed, and a substitute receipt with the same commit while the original copy stays elsewhere. R1-F2: an ImportTests fixture now runs check(), check_import and the replay end to end, with tests rejecting unknown import/catalog/legacy/record schemas and types, an unindexed manifest, extra/missing/symlinked archive files, a blob or mode change, a wrong mapping or placement, changed replay output, a duplicate ID, and missing coverage. The non-blocking items are resolved as follows. R1-F3: README pins the 4b9bd37 handoff and forbids publishing from the old handoff before adoption. R1-F4: the evidence directory and the campaign root must match their inventory exactly. R1-F5: record-format.md now says H and the origin mapping are checked by reviewers, not by the tool. R1-F6: CI selects Python 3.11, and the deferred action-SHA pinning is accepted. The lcls2 handoff patch is the same content reviewed in round 1. It keeps the toolkit in lcls2, pins H/A/B separately, states that prepare does not copy the controller or discover dependencies, and claims no native acceptance. Two low, non-blocking hardening gaps remain: (1) prepared artifacts are matched by hash anywhere in the record, not to a specific bundle path; (2) the campaign README and legacy wrapper directories are not checked for symlinks or extra files. This pass covers the authored archive code and docs and the pinned lcls2 patch text only. It does not cover scientific results, native qualification or remote publication.",
+  "checks": [
+    "Read migration/validation-02.json: 31 tests OK under python3.11; check_records passed with 14 campaigns, 3518 imported files, and a legacy replay of 14 campaigns, 2584 hash checks and 275 arithmetic cases; diff_check pass. This is supplied evidence; I did not re-run it.",
+    "Read migration/review/response-01.md and review-01.json, and checked each of R1-F1 to R1-F6 against the current files.",
+    "Read all of tools/check_records.py. R1-F1 fix at lines 144-154: prepared artifact hash membership plus a side-specific runtime hash check. R1-F4 fix at lines 110 and 133-134: the campaign root and evidence directory must match their inventory exactly.",
+    "Read all of tests/test_records.py: 15 RecordTests and 16 ImportTests, which together match the 31 names in validation-02.json. The ImportTests fixture uses a stand-in checker script for replay and adds no generic machinery.",
+    "Compared the checker with the archived regression/campaign.py prepare()/validate() (lines 85-161). Required artifact keys include adapter, baseline_runtime and candidate_runtime. Frozen copies go to artifacts/<key><suffix>; plan.controller_sha256 = file_hash(__file__); the canonical digest matches the checker's computation.",
+    "Read README.md: the handoff link is SHA-pinned to 4b9bd37, the task branch is named, merge is not assumed, and publishing from the old handoff before adoption is forbidden. Ownership is consistent with the agreed design.",
+    "Read docs/record-format.md: it documents the prepared-hash binding, the runtime receipt rule, the directory inventory, and that H and origin mapping are reviewer-checked. It makes no claims of native acceptance.",
+    "Read docs/workflow.md: toolkit in lcls2, independent H/A/B pins, explicit freezing of the controller, the export procedure, and no new jobs authorized.",
+    "Read .github/workflows/archive.yml: Python 3.11 via setup-python@v5, read-only permissions; action tags not SHA-pinned (deferred by agreement).",
+    "Read .gitattributes: archives, bundle and evidence directories and the patch are marked -text -whitespace.",
+    "Read migration/README.md: import scope and limits are stated honestly, with no new raw-data audit claimed.",
+    "Read migration/lcls2-handoff.patch and lcls2-handoff.json: four files, base 328d46f, commit 4b9bd37. The content is consistent with round 1 and the agreed scope, and step 12 now publishes to psana-performance.",
+    "Globbed campaigns/: 14 directories, each with only a README.md/manifest.json pair, matching the 14 README table rows."
+  ],
+  "limitations": [
+    "Read-only review. I ran no tests, checker or hash computations; results come from migration/validation-02.json.",
+    "I did not recompute the SHA256s of the migration/lcls2-handoff snapshots, re-read the snapshots, or confirm that the patch applies byte-for-byte at 4b9bd37. The patch content was compared with my round-1 inspection.",
+    "I cannot see whether lcls2 commit 4b9bd37 or branch docs/psana-performance-handoff-20261130 has been pushed, so I cannot confirm that the README link currently resolves.",
+    "I did not re-read the 14 legacy wrapper manifests, catalog.json, source.json in full, links.json or the 3518 archived files this round. I relied on round-1 inspection and the supplied inventory and replay evidence.",
+    "R1-F3 remainder: the psana-performance origin URL cannot be filled into performance-repository.md until the user chooses owner and visibility. The handoff only says to verify origin, without an expected URL. This is acknowledged as pending a user decision.",
+    "No new paired-regression record exists yet. The new-record checks are exercised only by synthetic fixtures.",
+    "This verdict does not cover scientific results, external raw-data retention, native bundle compatibility or native qualification."
+  ],
+  "findings": [
+    {
+      "id": "R2-F1",
+      "severity": "low",
+      "blocking": false,
+      "file": "tools/check_records.py",
+      "line": 146,
+      "evidence": "Prepared artifact identities are checked by membership in the set of all published hashes (lines 146-149), not tied to a specific bundle path per key. In archived campaign.py prepare() (lines 139-144), each key is frozen to artifacts/<key><suffix>, so a key-to-path relation exists. A record could keep the true prepared adapter bytes in evidence/ while bundle/adapter.py holds different, rehashed bytes, and it would still pass. The executed bytes are always published somewhere, so no evidence is lost, but bundle/ could misrepresent which adapter ran. test_swapped_adapter_even_when_rehashed covers only the case with no surviving copy. Unlike the runtime receipt test, it does not keep the original elsewhere.",
+      "requested_change": "Optional hardening, no new framework: require each prepared code artifact (at least adapter and, when present, native_worker/native_contract/sdf_rank/native_site) to match a file under bundle/ specifically, not under evidence/. Add a variant of the adapter-swap test that keeps the original bytes in evidence/. Otherwise, state in record-format.md that the key-to-path mapping is checked by reviewers."
+    },
+    {
+      "id": "R2-F2",
+      "severity": "low",
+      "blocking": false,
+      "file": "tools/check_records.py",
+      "line": 173,
+      "evidence": "The campaign report is checked with (manifest.parent / 'README.md').is_file(), which follows symlinks. For new records, line 110 checks entry names only, not entry types. Legacy wrapper directories get no inventory check at all. A README.md symlink, or an extra unindexed file beside a legacy wrapper, would pass. That falls short of the stated 'no symlink' contract in record-format.md lines 3-4, though bundle/evidence members and manifests do go through path_in and are protected.",
+      "requested_change": "Resolve README.md through path_in (which rejects symlinks) and require it to be a regular file. Apply the {README.md, manifest.json} inventory rule to legacy wrapper directories. One small test is enough."
+    }
+  ]
+}

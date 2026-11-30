@@ -114,6 +114,14 @@ class RecordTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'prepared artifact not preserved: adapter'):
             self.check()
 
+    def test_swapped_adapter_original_in_evidence(self):
+        (self.evidence / 'old-adapter.py').write_bytes(self.adapter.read_bytes())
+        self.adapter.write_text('# another adapter\n')
+        self.record['bundle']['files'] = [self.receipt(self.controller), self.receipt(self.adapter)]
+        self.refresh_artifacts()
+        with self.assertRaisesRegex(ValueError, 'prepared code artifact missing from bundle: adapter'):
+            self.check()
+
     def test_substitute_runtime_same_commit_different_bytes(self):
         runtime = self.evidence / 'baseline.json'
         # Keep the original hash available elsewhere to test the side-specific check.
@@ -195,6 +203,18 @@ class ImportTests(unittest.TestCase):
 
     def test_valid_small_import_and_replay(self):
         self.assertEqual(self.check()['legacy_replay'], {'status': 'pass', 'cases': 1})
+
+    def test_symlink_report(self):
+        report = self.wrapper_path.parent / 'README.md'
+        report.unlink()
+        report.symlink_to(self.wrapper_path)
+        with self.assertRaisesRegex(ValueError, 'symlink forbidden'):
+            self.check()
+
+    def test_extra_legacy_wrapper_file(self):
+        (self.wrapper_path.parent / 'extra.txt').write_text('unindexed')
+        with self.assertRaisesRegex(ValueError, 'unexpected legacy wrapper directory'):
+            self.check()
 
     def test_unknown_catalog_schema(self):
         self.catalog['schema_version'] = 42

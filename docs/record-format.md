@@ -20,6 +20,7 @@ A legacy wrapper has exactly these fields:
 The original manifest alone supplies measured values, taxonomy, lifecycle and
 scientific review status. Wrappers never duplicate or upgrade these values. Their
 site/workload/date-study placement is checked against the original manifest/path.
+Each wrapper directory contains only its manifest and regular README.md file.
 `migration/source.json` records the exact imported path, Git blob, mode, byte size
 and SHA256 inventory. `migration/source-validation.json` records the original
 checker's result; replay must match it. The source branch remains maintained in
@@ -41,7 +42,10 @@ The following exact fields are required by `tools/check_records.py`:
 | `runtime_receipts` | `baseline` and `candidate` paths, indexed in artifacts; commit values must match profile and source pins. |
 
 Every artifact digest in the original prepared profile must match an indexed
-bundle file or evidence file. In particular, the two exported runtime receipts
+bundle file or evidence file. Code artifacts (`adapter`, `native_worker`,
+`native_contract`, `sdf_rank`, `native_site`) must match files inside `bundle/`.
+The key-to-path mapping within that bundle is checked by reviewers.
+In particular, the two exported runtime receipts
 must match the profile's `baseline_runtime` / `candidate_runtime` artifact hashes,
 not merely contain the same commit. This binds the exported adapter/helpers and
 receipts to the prepared execution profile without rewriting its original paths.

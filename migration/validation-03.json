@@ -1,0 +1,39 @@
+{
+  "checks": [
+    {
+      "command": [
+        "python3.11",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_changed_imported_blob_receipt (test_records.ImportTests.test_changed_imported_blob_receipt) ... ok\ntest_changed_imported_mode (test_records.ImportTests.test_changed_imported_mode) ... ok\ntest_duplicate_catalog_id (test_records.ImportTests.test_duplicate_catalog_id) ... ok\ntest_extra_imported_file (test_records.ImportTests.test_extra_imported_file) ... ok\ntest_extra_legacy_wrapper_file (test_records.ImportTests.test_extra_legacy_wrapper_file) ... ok\ntest_missing_imported_file (test_records.ImportTests.test_missing_imported_file) ... ok\ntest_missing_legacy_coverage (test_records.ImportTests.test_missing_legacy_coverage) ... ok\ntest_replay_output_changed (test_records.ImportTests.test_replay_output_changed) ... ok\ntest_symlink_in_archive (test_records.ImportTests.test_symlink_in_archive) ... ok\ntest_symlink_report (test_records.ImportTests.test_symlink_report) ... ok\ntest_unindexed_manifest (test_records.ImportTests.test_unindexed_manifest) ... ok\ntest_unknown_catalog_schema (test_records.ImportTests.test_unknown_catalog_schema) ... ok\ntest_unknown_import_schema (test_records.ImportTests.test_unknown_import_schema) ... ok\ntest_unknown_legacy_catalog_schema (test_records.ImportTests.test_unknown_legacy_catalog_schema) ... ok\ntest_unknown_record_schema_and_type (test_records.ImportTests.test_unknown_record_schema_and_type) ... ok\ntest_valid_small_import_and_replay (test_records.ImportTests.test_valid_small_import_and_replay) ... ok\ntest_wrong_legacy_mapping (test_records.ImportTests.test_wrong_legacy_mapping) ... ok\ntest_wrong_wrapper_placement (test_records.ImportTests.test_wrong_wrapper_placement) ... ok\ntest_changed_bundle_bytes (test_records.RecordTests.test_changed_bundle_bytes) ... ok\ntest_changed_profile_even_when_rehashed (test_records.RecordTests.test_changed_profile_even_when_rehashed) ... ok\ntest_harness_stays_in_lcls2 (test_records.RecordTests.test_harness_stays_in_lcls2) ... ok\ntest_legacy_wrapper_cannot_duplicate_status (test_records.RecordTests.test_legacy_wrapper_cannot_duplicate_status) ... ok\ntest_missing_bundle_member (test_records.RecordTests.test_missing_bundle_member) ... ok\ntest_mutable_source_ref (test_records.RecordTests.test_mutable_source_ref) ... ok\ntest_rehash_cannot_hide_changed_prepared_controller (test_records.RecordTests.test_rehash_cannot_hide_changed_prepared_controller) ... ok\ntest_runtime_revision_mismatch (test_records.RecordTests.test_runtime_revision_mismatch) ... ok\ntest_substitute_runtime_same_commit_different_bytes (test_records.RecordTests.test_substitute_runtime_same_commit_different_bytes) ... ok\ntest_swapped_adapter_even_when_rehashed (test_records.RecordTests.test_swapped_adapter_even_when_rehashed) ... ok\ntest_swapped_adapter_original_in_evidence (test_records.RecordTests.test_swapped_adapter_original_in_evidence) ... ok\ntest_traversal_and_symlink (test_records.RecordTests.test_traversal_and_symlink) ... ok\ntest_unexpected_campaign_file (test_records.RecordTests.test_unexpected_campaign_file) ... ok\ntest_unindexed_evidence (test_records.RecordTests.test_unindexed_evidence) ... ok\ntest_unlisted_bundle_helper (test_records.RecordTests.test_unlisted_bundle_helper) ... ok\ntest_valid_frozen_comparison (test_records.RecordTests.test_valid_frozen_comparison) ... ok\n\n----------------------------------------------------------------------\nRan 34 tests in 0.380s\n\nOK\n"
+    },
+    {
+      "command": [
+        "python3.11",
+        "-B",
+        "tools/check_records.py"
+      ],
+      "returncode": 0,
+      "stdout": "{\n  \"status\": \"pass\",\n  \"campaigns\": 14,\n  \"imported_files\": 3518,\n  \"scope\": \"Archive integrity and declared provenance only; no native qualification or scientific acceptance\",\n  \"legacy_replay\": {\n    \"status\": \"pass\",\n    \"campaigns\": 14,\n    \"file_hashes_checked\": 2584,\n    \"arithmetic_cases\": 275,\n    \"scope\": \"Archive hashes, authored links/tables, taxonomy, per-profile populations and arithmetic; no native raw-data re-audit\"\n  }\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

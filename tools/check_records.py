@@ -144,9 +144,13 @@ def check_campaign(root, manifest, record):
     prepared = profile.get('artifacts')
     require(isinstance(prepared, dict) and {'adapter', 'baseline_runtime', 'candidate_runtime'} <= set(prepared), 'prepared artifact identities missing')
     published_hashes = {item['sha256'] for item in receipts.values()}
+    bundle_hashes = {item['sha256'] for item in bundle['files']}
+    code_artifacts = {'adapter', 'native_worker', 'native_contract', 'sdf_rank', 'native_site'}
     for key, item in prepared.items():
         require(isinstance(item, dict) and isinstance(item.get('sha256'), str) and DIGEST.fullmatch(item['sha256']), 'invalid prepared artifact hash: ' + key)
         require(item['sha256'] in published_hashes, 'prepared artifact not preserved: ' + key)
+        if key in code_artifacts:
+            require(item['sha256'] in bundle_hashes, 'prepared code artifact missing from bundle: ' + key)
     for side in ('baseline', 'candidate'):
         require(receipts[record['runtime_receipts'][side]]['sha256'] == prepared[side + '_runtime']['sha256'], 'runtime receipt differs from prepared profile: ' + side)
         receipt = read(path_in(root, record['runtime_receipts'][side]))
@@ -170,8 +174,10 @@ def check(root, replay=True):
         manifests.add(manifest)
         record = read(manifest)
         require(type(record.get('schema_version')) is int and record['schema_version'] == 1 and record.get('id') == row['id'], 'manifest schema/ID mismatch')
-        require((manifest.parent / 'README.md').is_file(), 'campaign report missing')
+        report = path_in(root, (manifest.parent / 'README.md').relative_to(root).as_posix())
+        require(report.is_file(), 'campaign report missing')
         if record.get('type') == 'legacy':
+            require({p.name for p in manifest.parent.iterdir()} == {'README.md', 'manifest.json'}, 'unexpected legacy wrapper directory entries')
             check_legacy(root, manifest, record, source, archive, expected)
             legacy_ids.add(record['id'])
         elif record.get('type') == 'campaign':
