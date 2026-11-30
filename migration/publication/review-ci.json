@@ -1,0 +1,20 @@
+{
+  "reviewed_commit": "2578fe2494a7221e079faabce952047c314b991e",
+  "verdict": "pass",
+  "summary": "The fix stays within its stated scope and follows the policy as written. In .github/workflows/archive.yml, both steps that call third-party actions now point to full 40-character commit SHAs: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 (# v4) and actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 (# v5). Nothing else in the workflow changed: the triggers (push, pull_request), the read-only contents permission, Python 3.11, and both run commands are the same. migration/publication/action-pins.json records the failed run, the policy reason and the same two SHAs, which match the workflow exactly. archive.yml is the only workflow file, so no unpinned action reference is left. The new evidence file is outside every inventory that tools/check_records.py checks exhaustively, so it cannot change how the checker or the tests behave. This also closes the SHA-pinning hardening deferred in earlier rounds (R1-F6). No findings.",
+  "checks": [
+    "Read .github/workflows/archive.yml: both uses: steps are pinned to full 40-hex commit SHAs with tag comments. Triggers, permissions (contents: read), python-version 3.11 and the two run commands (unittest discover; tools/check_records.py) are unchanged.",
+    "Globbed .github/**: archive.yml is the only workflow file.",
+    "Grepped the repository for uses:, actions/checkout and setup-python: the only live action references are the two pinned lines. Other matches are historical review text describing the earlier tag-based state.",
+    "Read migration/publication/action-pins.json: the SHAs and tags match the workflow, and the file records the failed run URL, the policy reason, the tag-resolution claim and the scope statement.",
+    "Inspected the inventory checks in tools/check_records.py (lines 73-74, 110, 122-123, 133-134, 180): they cover the import archive, campaign bundle/evidence trees and wrapper directories only, so neither .github/ nor migration/publication/ is enforced and the new file cannot cause inventory failures.",
+    "Grepped tests/ for references to .github or migration/publication: none, so the unit tests do not depend on the changed files."
+  ],
+  "limitations": [
+    "Reviewed with file-reading tools only. I could not query the GitHub API, so I did not check myself that refs/tags/v4 of actions/checkout and refs/tags/v5 of actions/setup-python resolve to the recorded SHAs. That rests on the author's recorded evidence.",
+    "I could not view the diff against base ffaad23 with these tools. The 'only two files changed' claim was checked indirectly: the current workflow matches the described pre-fix content apart from the pins, and the earlier review text describes the tag-based state.",
+    "I did not run the 34 unit tests, the archive replay or the whitespace check. Those results are the author's.",
+    "Hosted GitHub Actions CI on the pinned workflow has not been observed. Do not assume it passed; it must be confirmed with a new run after publication."
+  ],
+  "findings": []
+}
