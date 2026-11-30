@@ -1,0 +1,23 @@
+{
+  "reviewed_commit": "718a057a45d86d58b42a880b29693885ba13c57a",
+  "verdict": "pass",
+  "summary": "Pass. Both optional findings from round 2 are fixed, and this final round found no new blocking or non-blocking problems. R2-F1: tools/check_records.py:147-153 now builds a set of hashes from bundle files only. Each prepared code artifact (adapter, native_worker, native_contract, sdf_rank, native_site) must match a hash in that set; a matching copy in evidence/ is no longer enough. New test test_swapped_adapter_original_in_evidence keeps the original adapter bytes in evidence/, swaps and rehashes the bundle adapter, and expects the 'missing from bundle' error. docs/record-format.md:45-47 states that the key-to-path mapping inside the bundle is checked by reviewers. R2-F2: check_records.py:177-178 resolves the campaign README.md through path_in, which rejects symlinks and traversal, and requires it to be a regular file. Lines 179-180 limit legacy wrapper directories to exactly {README.md, manifest.json}. New tests test_symlink_report and test_extra_legacy_wrapper_file cover both rules, and record-format.md:23 documents them. Supplied evidence in validation-03.json shows 34 tests OK, a check_records pass with 14 campaigns and 3518 imported files, a legacy replay that is unchanged (14 campaigns, 2584 hash checks, 275 arithmetic cases), and diff --check clean. The earlier fixes (R1-F1 to R1-F6) are still in place, and the lcls2 handoff at 4b9bd37 is unchanged. This pass covers the authored archive code and docs and the pinned lcls2 patch text only. It does not cover scientific results, native qualification, raw-data retention or remote publication, which still waits on the user's owner/visibility decision.",
+  "checks": [
+    "Read review-02.json, response-02.md and validation-03.json. The 34 test names cover every round-2 regression; the checker and legacy replay counts match earlier rounds; diff --check returned 0. This is supplied evidence; I did not re-run it.",
+    "Read all of tools/check_records.py. Lines 146-153: prepared hashes must be in the published set, and code-artifact keys must also be in the bundle-only hash set. Line 155: the side-specific runtime receipt check is kept. Line 110: the exact inventory of the new campaign directory is kept. Lines 141-143: the controller and canonical-profile binding is kept.",
+    "Lines 177-178: README.md goes through path_in, so a symlink anywhere in its path is rejected, and it must be a regular file. Lines 179-180: legacy wrapper directories must contain exactly README.md and manifest.json, checked before check_legacy runs.",
+    "tests/test_records.py:117-123: the original adapter is kept in evidence/, refresh_artifacts (lines 62-63) indexes it, and the expected error is 'prepared code artifact missing from bundle: adapter'. Lines 207-217: the report-symlink and extra-wrapper-file regressions.",
+    "docs/record-format.md lines 4, 23, 39, 45-47, 52 and 55-57 match the checker's behaviour. The H, origin-mapping and key-to-path checks are explicitly left to reviewers, with no overclaim.",
+    "Globbed campaigns/: exactly 14 legacy wrapper directories, each with only README.md and manifest.json, so the new exact-inventory rule holds on real data. This is consistent with the 14-campaign pass in validation-03.json.",
+    "Checked that a symlinked evidence/ or bundle/ directory is still rejected: the bundle root goes through path_in, and every artifact goes through hashed_file and path_in, which walk the parent directories and reject symlinks."
+  ],
+  "limitations": [
+    "Read-only review. I ran no tests, checker, hash computations or git commands; results come from migration/validation-03.json.",
+    "I did not re-read the lcls2 handoff patch or snapshots this round. response-02.md says they are unchanged at 4b9bd37, and they passed in rounds 1 and 2.",
+    "I did not re-read README.md, docs/workflow.md, the CI workflow, .gitattributes, catalog.json, source.json or the 3518 archived files this round. I relied on prior-round inspection and the supplied inventory and replay evidence.",
+    "The owner/visibility decision is still pending with the user. I cannot confirm that the remote repository exists or that the SHA-pinned handoff link resolves.",
+    "No real paired-regression record exists yet, so the new-record checks are exercised only by synthetic fixtures.",
+    "This verdict does not cover scientific results, external raw-data retention, native bundle compatibility or native qualification."
+  ],
+  "findings": []
+}
