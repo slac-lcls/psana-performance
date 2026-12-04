@@ -34,23 +34,25 @@ Execution, correctness, results review and archive verification remain separate.
 Imported without changing historical bytes from lcls2 commit
 `328d46f57dbed910e44fd3d06ce85c65469ac282`. The original scientific statements and limitations remain in
 the linked reports. The import is a snapshot, not a live mirror of the old branch.
+Campaign links open the archived reports directly; import mappings remain in
+`campaigns/` and are indexed by [catalog.json](catalog.json).
 
 | Campaign | Kind |
 | --- | --- |
-| [sdf-sim10-staging-20261114](campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/README.md) | scaling |
-| [perlmutter-cpp-stripes-20261111](campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/README.md) | scaling |
-| [perlmutter-psana-stripes-20261116](campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/README.md) | scaling |
-| [perlmutter-psana-gpus-20261116](campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/README.md) | scaling |
-| [perlmutter-sim10-xpp-cube-20261115](campaigns/perlmutter/sim10-xpp-cube/2026-11-15-baseline/README.md) | application |
-| [sdf-pr187-pr208-20261028](campaigns/sdf/pr187-pr208/2026-10-28-revision-study/README.md) | regression |
-| [perlmutter-pr187-pr208-20261028](campaigns/perlmutter/pr187-pr208/2026-10-28-startup-study/README.md) | regression |
-| [multi-site-pr187-pr208-20261028](campaigns/multi-site/pr187-pr208/2026-10-28-synthesis/README.md) | regression |
-| [perlmutter-pr299-20261115](campaigns/perlmutter/pr299-run51/2026-11-15-regression/README.md) | regression |
-| [perlmutter-sim10-xpp-cube-20261116-100k](campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/README.md) | application |
-| [perlmutter-pr331-20261124](campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/README.md) | regression |
-| [perlmutter-sim10-scaleout-20261125](campaigns/perlmutter/sim10-xpp-cube/2026-11-25-scaleout-closeout/README.md) | scaling |
-| [perlmutter-cpp-single-node-mpi-20261125](campaigns/perlmutter/cpp-read/2026-11-25-single-node-mpi/README.md) | scaling |
-| [perlmutter-sim10-io-decoupling-20261128](campaigns/perlmutter/sim10-staging/2026-11-28-io-decoupling/README.md) | diagnostic |
+| [sdf-sim10-staging-20261114](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/sdf/sim10-staging/2026-11-14-parameter-screen/README.md) | scaling |
+| [perlmutter-cpp-stripes-20261111](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-11-stripe-screen/README.md) | scaling |
+| [perlmutter-psana-stripes-20261116](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-stripe-screen/README.md) | scaling |
+| [perlmutter-psana-gpus-20261116](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-16-gpu-scaling/README.md) | scaling |
+| [perlmutter-sim10-xpp-cube-20261115](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-15-baseline/README.md) | application |
+| [sdf-pr187-pr208-20261028](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/sdf/pr187-pr208/2026-10-28-revision-study/README.md) | regression |
+| [perlmutter-pr187-pr208-20261028](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/pr187-pr208/2026-10-28-startup-study/README.md) | regression |
+| [multi-site-pr187-pr208-20261028](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/multi-site/pr187-pr208/2026-10-28-synthesis/README.md) | regression |
+| [perlmutter-pr299-20261115](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/pr299-run51/2026-11-15-regression/README.md) | regression |
+| [perlmutter-sim10-xpp-cube-20261116-100k](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-16-se-ec-ecc-100k/README.md) | application |
+| [perlmutter-pr331-20261124](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/README.md) | regression |
+| [perlmutter-sim10-scaleout-20261125](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-xpp-cube/2026-11-25-scaleout-closeout/README.md) | scaling |
+| [perlmutter-cpp-single-node-mpi-20261125](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/cpp-read/2026-11-25-single-node-mpi/README.md) | scaling |
+| [perlmutter-sim10-io-decoupling-20261128](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/sim10-staging/2026-11-28-io-decoupling/README.md) | diagnostic |
 
 See [the catalog](catalog.json), [import provenance](migration/README.md),
 [historical overview](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/README.md),
@@ -61,7 +63,8 @@ Historical dataset locations must be revalidated for each new campaign.
 
 - `lcls2`: live implementation, maintained campaign toolkit, profiles and execution
   templates; campaign-specific changes are developed/reviewed there.
-- `campaigns/`: reports and metadata; new records contain `bundle/` and `evidence/`.
+- `campaigns/`: import mapping manifests; new records contain reports, metadata,
+  `bundle/` and `evidence/`.
 - `archives/legacy/`: byte-identical historical records, scripts and replay support.
   Copies of maintained lcls2 tools here are frozen snapshots only.
 - `tools/`, `tests/`: offline archive checking and its tests.

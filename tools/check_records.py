@@ -91,6 +91,8 @@ def check_legacy(root, manifest, record, source, archive, expected):
     suffix = Path(expected[ident]['manifest']).relative_to('psana/psana/gpu/docs/performance')
     require(manifest.relative_to(root) == suffix, 'legacy wrapper placement mismatch')
     require(suffix.parts[1:3] == (old['site'], old['workload']), 'legacy taxonomy mismatch')
+    report = path_in(root, original.with_name('README.md').relative_to(root).as_posix())
+    require(report.is_file(), 'campaign report missing')
 
 
 def check_campaign(root, manifest, record):
@@ -107,6 +109,8 @@ def check_campaign(root, manifest, record):
     states = {'planned', 'pending', 'running', 'complete', 'pass', 'fail', 'failed', 'inconclusive', 'unavailable', 'not-performed'}
     require(all(isinstance(v, str) and v in states for v in record['lifecycle'].values()), 'unknown lifecycle state')
     directory = manifest.parent
+    report = path_in(root, (directory / 'README.md').relative_to(root).as_posix())
+    require(report.is_file(), 'campaign report missing')
     require({p.name for p in directory.iterdir()} == {'README.md', 'manifest.json', 'bundle', 'evidence'}, 'unexpected campaign directory entries')
     bundle = record['bundle']
     require(set(bundle) == {'root', 'controller', 'files'}, 'bundle fields mismatch')
@@ -174,10 +178,8 @@ def check(root, replay=True):
         manifests.add(manifest)
         record = read(manifest)
         require(type(record.get('schema_version')) is int and record['schema_version'] == 1 and record.get('id') == row['id'], 'manifest schema/ID mismatch')
-        report = path_in(root, (manifest.parent / 'README.md').relative_to(root).as_posix())
-        require(report.is_file(), 'campaign report missing')
         if record.get('type') == 'legacy':
-            require({p.name for p in manifest.parent.iterdir()} == {'README.md', 'manifest.json'}, 'unexpected legacy wrapper directory entries')
+            require({p.name for p in manifest.parent.iterdir()} == {'manifest.json'}, 'unexpected legacy wrapper directory entries')
             check_legacy(root, manifest, record, source, archive, expected)
             legacy_ids.add(record['id'])
         elif record.get('type') == 'campaign':

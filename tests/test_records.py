@@ -65,6 +65,18 @@ class RecordTests(unittest.TestCase):
     def test_valid_frozen_comparison(self):
         self.check()
 
+    def test_symlink_report(self):
+        report = self.folder / 'README.md'
+        report.unlink()
+        report.symlink_to(self.manifest)
+        with self.assertRaisesRegex(ValueError, 'symlink forbidden'):
+            self.check()
+
+    def test_missing_report(self):
+        (self.folder / 'README.md').unlink()
+        with self.assertRaisesRegex(ValueError, 'missing path'):
+            self.check()
+
     def test_changed_bundle_bytes(self):
         self.controller.write_text('# different source\n')
         with self.assertRaisesRegex(ValueError, 'size mismatch|hash mismatch'):
@@ -166,6 +178,8 @@ class ImportTests(unittest.TestCase):
         self.relative = 'campaigns/test/raw/2026-11-30-legacy/manifest.json'
         self.original = self.archive / self.base / self.relative
         self.write(self.original, {'schema_version': 2, 'id': 'legacy', 'kind': 'regression', 'site': 'test', 'workload': 'raw'})
+        self.report = self.original.with_name('README.md')
+        self.report.write_text('Archived report fixture')
         self.old_catalog = self.archive / self.base / 'catalog.json'
         self.write(self.old_catalog, {'schema_version': 2, 'campaigns': [{'id': 'legacy', 'manifest': self.base + self.relative}]})
         checker = self.archive / 'psana/psana/gpu/scripts/performance/analysis/check_catalog.py'
@@ -179,7 +193,6 @@ class ImportTests(unittest.TestCase):
         self.wrapper = {'schema_version': 1, 'type': 'legacy', 'id': 'legacy', 'archive_root': self.source['archive_root'],
                         'legacy_record': self.source['archive_root'] + '/' + self.base + self.relative}
         self.write(self.wrapper_path, self.wrapper)
-        (self.wrapper_path.parent / 'README.md').write_text('fixture')
         self.catalog = {'schema_version': 1, 'campaigns': [{'id': 'legacy', 'manifest': self.relative}]}
         self.write(self.root / 'catalog.json', self.catalog)
 
@@ -205,10 +218,15 @@ class ImportTests(unittest.TestCase):
         self.assertEqual(self.check()['legacy_replay'], {'status': 'pass', 'cases': 1})
 
     def test_symlink_report(self):
-        report = self.wrapper_path.parent / 'README.md'
-        report.unlink()
-        report.symlink_to(self.wrapper_path)
+        self.report.unlink()
+        self.report.symlink_to(self.original)
         with self.assertRaisesRegex(ValueError, 'symlink forbidden'):
+            self.check()
+
+    def test_missing_archived_report(self):
+        self.report.unlink()
+        self.refresh_inventory()
+        with self.assertRaisesRegex(ValueError, 'missing path'):
             self.check()
 
     def test_extra_legacy_wrapper_file(self):

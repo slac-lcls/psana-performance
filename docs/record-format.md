@@ -6,8 +6,8 @@ JSON source commit fields are full 40-character Git SHAs, with repository URLs.
 
 `catalog.json` contains `schema_version: 1` and `campaigns`, a list of objects with
 only `id` and `manifest`. IDs are unique lowercase letters/digits/hyphens. Each
-entry points to `campaigns/<site>/<workload>/<date>-<study>/manifest.json`, alongside
-`README.md`. Every campaign manifest must be indexed. Unknown versions/types fail.
+entry points to `campaigns/<site>/<workload>/<date>-<study>/manifest.json`.
+Every campaign manifest must be indexed. Unknown versions/types fail.
 
 ## Imported records
 
@@ -20,13 +20,17 @@ A legacy wrapper has exactly these fields:
 The original manifest alone supplies measured values, taxonomy, lifecycle and
 scientific review status. Wrappers never duplicate or upgrade these values. Their
 site/workload/date-study placement is checked against the original manifest/path.
-Each wrapper directory contains only its manifest and regular README.md file.
+Each wrapper directory contains only its manifest. The report is the regular
+`README.md` beside the archived manifest referenced by `legacy_record`; campaign
+links point directly to that report, without an intermediate landing page.
 `migration/source.json` records the exact imported path, Git blob, mode, byte size
 and SHA256 inventory. `migration/source-validation.json` records the original
 checker's result; replay must match it. The source branch remains maintained in
 lcls2, so its current HEAD is never an archive identity.
 
 ## New paired regression campaigns
+
+New records keep their report in `README.md` beside `manifest.json`.
 
 The following exact fields are required by `tools/check_records.py`:
 
