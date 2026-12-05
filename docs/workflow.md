@@ -1,5 +1,13 @@
 # Campaign workflow and ownership
 
+For a current reproduction/policy note on an imported record, use the optional
+checksummed README supplement in [record-format.md](record-format.md). The
+[common lcls2 guide](https://github.com/slac-lcls/lcls2/blob/9363faed0e85c636b2507d2e00c090da29f20e5f/psana/psana/gpu/docs/performance/templates/pr-regression.md)
+defines the compact publication policy. The workflow below describes the existing
+bundle-based new-campaign format; general compact campaign support remains in
+[lcls2#390](https://github.com/slac-lcls/lcls2/issues/390). Do not copy a full bundle
+merely to add a supplement to an existing import.
+
 The maintained execution toolkit lives together in `slac-lcls/lcls2`, currently on
 `results/psana2-gpu-scaling` under `psana/psana/gpu/scripts/performance/regression/`.
 The maintained handoff and templates live under `psana/psana/gpu/docs/performance/templates/`.

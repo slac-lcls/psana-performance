@@ -7,14 +7,12 @@ Performance records and frozen execution bundles for LCLS2 psana.
 bundles that produced reported results, compact evidence, and offline archive
 checks. Archived scripts are historical evidence, not a maintained installation.
 
-To start a new campaign, use the [updated lcls2 campaign handoff](https://github.com/slac-lcls/lcls2/blob/4b9bd37e3bf90dbf4825949ff3a16505239ba4d6/psana/psana/gpu/docs/performance/templates/pr-performance-handoff.md)
-at toolkit commit `4b9bd37e3bf90dbf4825949ff3a16505239ba4d6`, or a reviewed successor
-that retains its two-repository publication procedure. This handoff is proposed on
-`docs/psana-performance-handoff-20261130`; its merge is not assumed. Before it is
-available/adopted, do not start a new publication workflow from the old handoff,
-which still directs reports into lcls2. Resolve and record the full toolkit commit
-actually selected before use. See [the two-repository workflow](docs/workflow.md)
-and [new record format](docs/record-format.md).
+To start a new campaign, use the reviewed [common lcls2 guide](https://github.com/slac-lcls/lcls2/blob/9363faed0e85c636b2507d2e00c090da29f20e5f/psana/psana/gpu/docs/performance/templates/pr-regression.md)
+and record the toolkit revision separately from measured runtimes. The current
+policy favors compact results and reproduction notes. Existing bundle records
+remain supported; compact formats for entirely new campaigns remain under
+[lcls2#390](https://github.com/slac-lcls/lcls2/issues/390). See the
+[record format](docs/record-format.md) for the supported legacy-supplement extension.
 
 ## Check the archive
 
@@ -59,18 +57,21 @@ See [the catalog](catalog.json), [import provenance](migration/README.md),
 and [dataset locations at import time](archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/datasets.md).
 Historical dataset locations must be revalidated for each new campaign.
 
+[PR331 reproduction and current retention supplement](campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/README.md)
+accompanies its unchanged historical report.
+
 ## Ownership
 
 - `lcls2`: live implementation, maintained campaign toolkit, profiles and execution
   templates; campaign-specific changes are developed/reviewed there.
-- `campaigns/`: import mapping manifests; new records contain reports, metadata,
-  `bundle/` and `evidence/`.
+- `campaigns/`: import mapping manifests with optional checked supplements;
+  existing bundle-format records contain reports, metadata, `bundle/` and `evidence/`.
 - `archives/legacy/`: byte-identical historical records, scripts and replay support.
   Copies of maintained lcls2 tools here are frozen snapshots only.
 - `tools/`, `tests/`: offline archive checking and its tests.
-- Large datasets, raw logs, profiler traces and installs remain in retained site
-  storage with hashes, access/retention information and explicit availability limits.
+- Record input access and availability limits. Raw working logs, profiler traces
+  and installs are not blanket publication requirements under the compact policy.
 
 No source scripts have been removed from lcls2, and its results branch has not
 been frozen or deleted. Existing historical links remain available. New campaign
-publication uses this repository once the lcls2 handoff update is adopted.
+results and reproduction notes are published in this repository.

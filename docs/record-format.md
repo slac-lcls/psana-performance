@@ -11,7 +11,7 @@ Every campaign manifest must be indexed. Unknown versions/types fail.
 
 ## Imported records
 
-A legacy wrapper has exactly these fields:
+A legacy wrapper has these required fields:
 
 - `schema_version: 1`, `type: "legacy"`, and the original `id`.
 - `archive_root`: `archives/legacy/<source-sha>`.
@@ -20,13 +20,35 @@ A legacy wrapper has exactly these fields:
 The original manifest alone supplies measured values, taxonomy, lifecycle and
 scientific review status. Wrappers never duplicate or upgrade these values. Their
 site/workload/date-study placement is checked against the original manifest/path.
-Each wrapper directory contains only its manifest. The report is the regular
+Without a supplement, each wrapper directory contains only its manifest. The report is the regular
 `README.md` beside the archived manifest referenced by `legacy_record`; campaign
 links point directly to that report, without an intermediate landing page.
 `migration/source.json` records the exact imported path, Git blob, mode, byte size
 and SHA256 inventory. `migration/source-validation.json` records the original
 checker's result; replay must match it. The source branch remains maintained in
 lcls2, so its current HEAD is never an archive identity.
+
+### Optional current supplement
+
+A legacy wrapper may additionally contain `README.md` for current reproduction
+instructions, policy clarifications and issue links. Add exactly one optional
+`supplement` object to its mapping manifest with `path` (repository-root-relative
+path to that same directory's README.md), `bytes` and `sha256`. The checker verifies
+the file, size and digest and rejects symlinks, missing/unindexed files, a different
+path or extra receipt fields. No other wrapper files are allowed.
+
+The supplement is separate from the archived report. It must link to that report,
+preserve measured source identities and distinguish newer toolkit recipes from
+historical execution. It can explain an updated retention policy, but cannot
+rewrite historical outcomes or claim raw data were archived or a rerun passed.
+The wrapper still cannot add scientific values or lifecycle/status overrides;
+those remain solely in the frozen original record. Integrity checking does not
+verify the scientific truth of prose or fetch external links.
+
+This supports compact supplements to existing imports. The general compact format
+for new campaigns remains follow-up in
+[lcls2#390](https://github.com/slac-lcls/lcls2/issues/390); the bundle-based format
+below retains its existing validation requirements.
 
 ## New paired regression campaigns
 

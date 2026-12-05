@@ -3,5 +3,10 @@
   "type": "legacy",
   "id": "perlmutter-pr331-20261124",
   "archive_root": "archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282",
-  "legacy_record": "archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/manifest.json"
+  "legacy_record": "archives/legacy/328d46f57dbed910e44fd3d06ce85c65469ac282/psana/psana/gpu/docs/performance/campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/manifest.json",
+  "supplement": {
+    "path": "campaigns/perlmutter/pr331-run51/2026-11-24-raw-ab/README.md",
+    "bytes": 7532,
+    "sha256": "cfc83cc38d938bdad585cef9e03a165c4a68fbe70865db308f2e05ca2c9def23"
+  }
 }

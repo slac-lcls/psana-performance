@@ -19,8 +19,9 @@ value or historical review state was rewritten. Uncataloged material inside the
 selected roots is retained as frozen support, not newly approved campaigns.
 
 The campaign index now links directly to the archived reports. The redundant
-landing READMEs have been removed; each wrapper retains only `manifest.json` for
-the original-manifest mapping. Archived reports and their supporting files remain
+landing READMEs were removed at import; each wrapper then retained only
+`manifest.json` for the original-manifest mapping. Current supplements may be
+added under the [record format](../docs/record-format.md), outside the frozen archive. Archived reports and their supporting files remain
 at their imported paths with unchanged bytes.
 
 The unchanged source checker passed with 14 campaigns, 2,584 hash checks and 275

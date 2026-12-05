@@ -234,6 +234,67 @@ class ImportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unexpected legacy wrapper directory'):
             self.check()
 
+    def add_supplement(self):
+        note = self.wrapper_path.with_name('README.md')
+        note.write_text('Reproduction and current policy; historical results are unchanged.\n')
+        data = note.read_bytes()
+        self.wrapper['supplement'] = {'path': note.relative_to(self.root).as_posix(),
+                                      'bytes': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
+        self.write(self.wrapper_path, self.wrapper)
+        return note
+
+    def test_hashed_supplement_preserves_import_and_replay(self):
+        original = self.original.read_bytes()
+        self.add_supplement()
+        self.assertEqual(self.check()['legacy_replay'], {'status': 'pass', 'cases': 1})
+        self.assertEqual(self.original.read_bytes(), original)
+
+    def test_supplement_corruption_rejected(self):
+        note = self.add_supplement()
+        note.write_bytes(b'X' + note.read_bytes()[1:])
+        with self.assertRaisesRegex(ValueError, 'hash mismatch'):
+            self.check()
+
+    def test_missing_supplement_rejected(self):
+        self.add_supplement().unlink()
+        with self.assertRaisesRegex(ValueError, 'missing path'):
+            self.check()
+
+    def test_unindexed_readme_rejected(self):
+        self.wrapper_path.with_name('README.md').write_text('unindexed')
+        with self.assertRaisesRegex(ValueError, 'unexpected legacy wrapper directory'):
+            self.check()
+
+    def test_supplement_must_be_local_readme(self):
+        note = self.add_supplement()
+        other = self.root/'elsewhere.md'
+        note.rename(other)
+        self.wrapper['supplement']['path'] = 'elsewhere.md'
+        self.write(self.wrapper_path, self.wrapper)
+        with self.assertRaisesRegex(ValueError, 'wrapper README'):
+            self.check()
+
+    def test_supplement_symlink_rejected(self):
+        note = self.add_supplement()
+        other = self.root/'elsewhere.md'
+        note.rename(other)
+        note.symlink_to(other)
+        with self.assertRaisesRegex(ValueError, 'symlink forbidden'):
+            self.check()
+
+    def test_supplement_cannot_add_status_metadata(self):
+        self.add_supplement()
+        self.wrapper['supplement']['lifecycle'] = {'results_review': 'pass'}
+        self.write(self.wrapper_path, self.wrapper)
+        with self.assertRaisesRegex(ValueError, 'supplement requires only'):
+            self.check()
+
+    def test_supplement_cannot_mask_changed_legacy_blob(self):
+        self.add_supplement()
+        self.original.write_text('{}')
+        with self.assertRaisesRegex(ValueError, 'size mismatch|hash mismatch'):
+            self.check()
+
     def test_unknown_catalog_schema(self):
         self.catalog['schema_version'] = 42
         self.write(self.root / 'catalog.json', self.catalog)

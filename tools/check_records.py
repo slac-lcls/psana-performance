@@ -80,7 +80,19 @@ def check_import(root):
 
 
 def check_legacy(root, manifest, record, source, archive, expected):
-    require(set(record) == {'schema_version', 'type', 'id', 'archive_root', 'legacy_record'}, 'legacy wrapper has duplicate scientific or unsupported metadata')
+    fields = {'schema_version', 'type', 'id', 'archive_root', 'legacy_record'}
+    require(set(record) in (fields, fields | {'supplement'}),
+            'legacy wrapper has duplicate scientific or unsupported metadata')
+    entries = {'manifest.json'}
+    if 'supplement' in record:
+        receipt = record['supplement']
+        require(isinstance(receipt, dict) and set(receipt) == {'path', 'bytes', 'sha256'},
+                'supplement requires only path, bytes and sha256')
+        target = hashed_file(root, receipt)
+        require(target == manifest.parent / 'README.md', 'supplement must be the wrapper README.md')
+        entries.add('README.md')
+    require({p.name for p in manifest.parent.iterdir()} == entries,
+            'unexpected legacy wrapper directory entries')
     ident = record['id']
     require(ident in expected, 'legacy ID not in imported catalog')
     require(record['archive_root'] == source['archive_root'], 'legacy archive mismatch')
@@ -179,7 +191,6 @@ def check(root, replay=True):
         record = read(manifest)
         require(type(record.get('schema_version')) is int and record['schema_version'] == 1 and record.get('id') == row['id'], 'manifest schema/ID mismatch')
         if record.get('type') == 'legacy':
-            require({p.name for p in manifest.parent.iterdir()} == {'manifest.json'}, 'unexpected legacy wrapper directory entries')
             check_legacy(root, manifest, record, source, archive, expected)
             legacy_ids.add(record['id'])
         elif record.get('type') == 'campaign':
