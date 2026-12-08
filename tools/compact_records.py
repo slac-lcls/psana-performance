@@ -79,6 +79,9 @@ def load_samples(path, cohorts):
             require(row['seconds'] is None, 'failed/not-run sample cannot supply a rate')
         if row['status'] == 'included':
             require(cohorts[row['cohort']]['execution'] == 'complete', 'included sample from incomplete cohort')
+    covered = {row['cohort'] for row in rows}
+    require(all(key in covered for key, cohort in cohorts.items() if cohort['execution'] == 'complete'),
+            'complete cohort missing sample rows')
     return rows
 
 

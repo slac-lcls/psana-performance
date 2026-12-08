@@ -52,9 +52,9 @@ for starting new runs. Do not execute relocated historical launchers directly.
    then publish within the campaign's authorization. Do not also append the report
    to the old lcls2 results catalog. Keep source/runtime changes in lcls2.
 
-The current new-record schema supports paired regression campaigns. New types can
-extend the schema deliberately; imported scaling/application/diagnostic records
-retain their original schemas and limits. Full raw artifacts stay outside Git with
+The bundled `campaign` schema supports paired regression campaigns. For compact
+scaling, application and diagnostic studies, use `compact_campaign` below. Imported
+records retain their original schemas and limits. Full raw artifacts stay outside Git with
 owner, retention/access information, hashes, and unavailable-data declarations.
 
 A rerun gets a new campaign ID. Corrections preserve original receipts and reviews

@@ -147,7 +147,9 @@ never encode failure as zero throughput. Included rows require a complete cohort
 `unit` describes work (for example `events` or `bytes`); rate is work/seconds.
 Pairing, stage semantics, timing brackets, work definition, sample-selection rule
 and deviations belong in the recipe/configuration, not inferred from column names.
-An empty table is allowed for a campaign with no measured results.
+Every complete cohort must have at least one sample row of any status. Coverage
+of all expected cases/repeats within each cohort remains reviewer-checked. An empty
+table is allowed only when no cohort is marked complete.
 
 `median-rate-v1` groups **all** included rows by `(cohort, case)`, sorted by that
 key. Samples within each group remain in CSV order. The exact summary JSON is:
