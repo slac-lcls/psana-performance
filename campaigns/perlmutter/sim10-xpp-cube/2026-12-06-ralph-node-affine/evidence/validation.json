@@ -680,5 +680,91 @@
     "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/evidence/validation16-failures.json",
     "bytes": 322,
     "sha256": "3220ea3b2d826a261737948afee66bbbc57ee6a70ee2c0f508a7e581bd4583a8"
-  }
+  },
+  "preflight_jobs": [
+    {
+      "job": "62614257",
+      "outcome": "failed",
+      "reason": "Slurm-spooled wrapper path, corrected in validation16.sh",
+      "source_receipt": "validation16-failures.json"
+    },
+    {
+      "job": "62614645",
+      "outcome": "failed",
+      "reason": "Shared calibration ownership charge missing from ordinary allocation inventory; reconciled explicitly in contracts16.py",
+      "source_receipt": "validation16-failures.json"
+    },
+    {
+      "job": "62615135",
+      "outcome": "pass",
+      "scheduler": [
+        "62615135|COMPLETED|0:0|00:03:01|nid001180",
+        "62615135.batch|COMPLETED|0:0|00:03:01|nid001180",
+        "62615135.extern|COMPLETED|0:0|00:03:08|nid001180",
+        "62615135.0|COMPLETED|0:0|00:00:04|nid001180",
+        "62615135.1|COMPLETED|0:0|00:00:15|nid001180",
+        "62615135.2|COMPLETED|0:0|00:00:52|nid001180",
+        "62615135.3|COMPLETED|0:0|00:01:32|nid001180"
+      ],
+      "source_receipt": "qualification16-summary.json"
+    },
+    {
+      "job": "62615364",
+      "outcome": "pass",
+      "scheduler": [
+        "62615364|COMPLETED|0:0|00:07:00|nid[001360,001412,003032-003033]",
+        "62615364.batch|COMPLETED|0:0|00:07:00|nid001360",
+        "62615364.extern|COMPLETED|0:0|00:07:06|nid[001360,001412,003032-003033]",
+        "62615364.0|COMPLETED|0:0|00:00:09|nid[001360,001412]",
+        "62615364.1|COMPLETED|0:0|00:02:12|nid[001360,001412]",
+        "62615364.2|COMPLETED|0:0|00:00:08|nid[001360,001412,003032-003033]",
+        "62615364.3|COMPLETED|0:0|00:00:16|nid[001360,001412,003032-003033]",
+        "62615364.4|COMPLETED|0:0|00:00:57|nid[001360,001412,003032-003033]",
+        "62615364.5|COMPLETED|0:0|00:03:02|nid[001360,001412,003032-003033]"
+      ],
+      "source_receipt": "qualification16-summary.json"
+    }
+  ],
+  "failed_cohorts": [
+    {
+      "cohort": "candidate16-affine-01-n01",
+      "job": "62713058",
+      "hosts": [
+        "nid003176"
+      ],
+      "reason": "ValueError('S-anchor drift exceeds 5%')",
+      "plan": {
+        "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/plan.json",
+        "bytes": 154970,
+        "sha256": "014cdf40fd464d233fbf00e780a1242b19f4343cfb6e3104eac24d89f4a9434e"
+      }
+    },
+    {
+      "cohort": "candidate16-affine-02-n02",
+      "job": "62714954",
+      "hosts": [
+        "nid003345",
+        "nid003348"
+      ],
+      "reason": "ValueError('S-anchor drift exceeds 5%')",
+      "plan": {
+        "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/plan.json",
+        "bytes": 154976,
+        "sha256": "0b5c4f78bb9bcd2e9f21557364dd1227802275eb0e692446e4a5f906ee616b02"
+      }
+    },
+    {
+      "cohort": "candidate16-affine-03-n01",
+      "job": "62717241",
+      "hosts": [
+        "nid001049"
+      ],
+      "reason": "ValueError('S-anchor drift exceeds 5%')",
+      "plan": {
+        "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/plan.json",
+        "bytes": 154979,
+        "sha256": "c5d0ac2ce792546fb8dad26527462283d907c140abf4d8a46439eb8d92535621"
+      }
+    }
+  ]
 }

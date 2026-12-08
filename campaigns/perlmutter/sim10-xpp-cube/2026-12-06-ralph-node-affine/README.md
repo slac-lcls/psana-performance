@@ -25,6 +25,14 @@ Total events/s, median of three clean full-stage samples in each accepted alloca
 
 v4b improves four-node ECC throughput by 61.0% over control and has no median-rate regression at one or four nodes. Its Stage S ratio is 3.791×; S is staging only and must not be substituted for ECC target acceptance.
 
+The full target required both 3.8× scaling and no median regression against control at one and four nodes. v2 and v3 also fail the one-node no-regression criterion (3.7% and 2.4% below control). v4b passes the two no-regression comparisons but misses scaling.
+
+| Candidate | ECC R4/R1 (required ≥3.8) | n01 / control (required ≥1) | n04 / control (required ≥1) | Target |
+|:---|---:|---:|---:|:---|
+| v2 | 3.549 | 0.9635 | 1.4866 | Missed |
+| v3 | 3.756 | 0.9763 | 1.5938 | Missed |
+| v4b | 3.685 | 1.0051 | 1.6099 | Missed |
+
 The published CSV contains 384 planned case slots across 24 cohorts: 156 included primary samples, 52 acceptance/anchor diagnostics, 28 measured samples excluded with their failed allocations, and 148 cases not run. The valid v1 one-node cohort is retained in the machine-readable samples and summaries even though it did not lead to an accepted multi-node comparison. No missing case is a zero-rate observation.
 
 ## Candidate progression and all attempts
@@ -62,7 +70,9 @@ The published CSV contains 384 planned case slots across 24 cohorts: 156 include
 | candidate16-affine-07-n02 | 2 | 62734401 | complete |
 | candidate16-affine-07-n04 | 4 | 62735768 | complete |
 
-Three allocations failed the S-anchor drift gate: affine-01/n01, affine-02/n02 and affine-03/n01. Their available measurements remain excluded, and subsequent fresh cohorts are separate records. Qualification before the loop also had two failures: job 62614257 failed during launch; job 62614645 exposed shared-constant memory-accounting differences. Later qualification jobs 62615135/62615364 passed. These preflight failures are referenced in validation.json; they supply no primary throughput.
+Three allocations failed the S-anchor drift gate: affine-01/n01, affine-02/n02 and affine-03/n01. Their available measurements remain excluded, and subsequent fresh cohorts are separate records. Qualification before the loop also had two failures: job 62614257 failed during launch; job 62614645 exposed shared-constant memory-accounting differences. Later qualification jobs 62615135/62615364 passed. Preflight job IDs/outcomes and their retained source receipts are indexed in validation.json; they supply no primary throughput.
+
+The retained prompt required preserving failures and forbade resubmission of an existing intent, but specified no fixed retry count or predeclared rule for selecting fresh retries. Same-runtime retries after gate failures were adaptive decisions (journal iterations 7 and 10). Accepted medians therefore describe allocations that passed the quality gates; adaptive retries and candidate selection limit confirmatory inference, alongside the continuation override below.
 
 **Protocol deviation:** before v4b n04, the agent overrode its n02 continuation rule. n02 ECC/node was about 2706 rather than the required 2712 events/s, and ECC RX/input reached 1.087 against a 1.08 threshold. The agent cited variability and remaining iteration budget. The n04 results are retained as exploratory continuation; this is not a claim that the gate passed. The final 3.8× criterion remained unchanged and failed. See [deviations](evidence/deviations.json).
 

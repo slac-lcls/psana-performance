@@ -1097,6 +1097,54 @@
         "case": "ecc"
       },
       "ratio": 1.6099490865972745
+    },
+    {
+      "id": "v2-vs-control-n01-ecc",
+      "numerator": {
+        "cohort": "candidate16-affine-04-n01",
+        "case": "ecc"
+      },
+      "denominator": {
+        "cohort": "control16-01-n01",
+        "case": "ecc"
+      },
+      "ratio": 0.9634874854944229
+    },
+    {
+      "id": "v2-vs-control-n04-ecc",
+      "numerator": {
+        "cohort": "candidate16-affine-04-n04",
+        "case": "ecc"
+      },
+      "denominator": {
+        "cohort": "control16-01-n04",
+        "case": "ecc"
+      },
+      "ratio": 1.48656693865758
+    },
+    {
+      "id": "v3-vs-control-n01-ecc",
+      "numerator": {
+        "cohort": "candidate16-affine-05-n01",
+        "case": "ecc"
+      },
+      "denominator": {
+        "cohort": "control16-01-n01",
+        "case": "ecc"
+      },
+      "ratio": 0.9762730196814371
+    },
+    {
+      "id": "v3-vs-control-n04-ecc",
+      "numerator": {
+        "cohort": "candidate16-affine-05-n04",
+        "case": "ecc"
+      },
+      "denominator": {
+        "cohort": "control16-01-n04",
+        "case": "ecc"
+      },
+      "ratio": 1.5938458700758569
     }
   ]
 }

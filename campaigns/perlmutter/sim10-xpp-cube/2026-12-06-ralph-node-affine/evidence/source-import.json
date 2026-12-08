@@ -1,0 +1,86 @@
+{
+  "scope": "Import provenance, not upstream Ralph attribution.",
+  "original_receipt": {
+    "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/evidence/source-import.json",
+    "bytes": 1842,
+    "sha256": "3efeeb76e1b7091fbc4a6262662ba3a30d9090c1f997c4976777c0173e6999af"
+  },
+  "import_base": {
+    "repository": "/sdf/scratch/users/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-20261201",
+    "base_commit": "bfd7d5e79173be2ab99ecf3db4cd37d8106d9b41",
+    "branch": "monarin/xpp-cube-5khz",
+    "files": {
+      "ralph/XPP_PROGRESS.md": "425b0e913abadf43833d35392201bd0aebcd16ed4cef0b173a45a69a89ba440f",
+      "ralph/XPP_PROMPT.md": "a25b9f43c504d362b2761814ac507a17ed04430680269b641005ac0c4b93c783",
+      "xpp_cpu/LAUNCH.md": "0b0abb004dd23dd3dcaf8f229a5a5563112a8b88fb6dcd15d6d16aa7b4e865e9",
+      "xpp_cpu/ralph_xpp.py": "ec002d1763b2b91fe2067a187834d70dacce897c74e421dcd98ddf3c343b4693",
+      "xpp_cpu/test_ralph_xpp.py": "f337cc2cae454278ec7167dbfcc46d2760d4f2b1cc0e6e4506ed2a4efcd7bbde",
+      "xpp_gpu/README.md": "e4cc89467e90df81e55d085dc17383aa62e39dac7734b172888e68c306789e02",
+      "xpp_gpu/evidence/network-gate-20261202/probe-crosscheck.json": "5663416ee77ec1a467922f2f3ecae270865ebe22e0c2954487f45517d945dcc4",
+      "xpp_gpu/network_overlay.py": "c2c62f47908fdec9cf85470aa2c403f11025d4601e6ff9b2d4b97a83d3b57f24",
+      "xpp_gpu/physical_network.py": "3e78b10dfe79f23ad486ce450afae076a5d1afc4288ece7d11b3a080ba37d8b1",
+      "xpp_gpu/sdf_collect.py": "9ad4b936dc17b1835a11c014aaa3e7645ad6272f1d8425957fc294f2b4c12c07",
+      "xpp_gpu/sdf_repro.py": "af4ff36799da5de15a833d4fda9b1ef2d85f2681af7c6736bd7b2345d5590a49",
+      "xpp_gpu/test_physical_network.py": "5f808e89a6cdfc1c18ee2cfe8b571a86f5c4fef61f0f7ea7cfd173460aecd4dc",
+      "xpp_gpu/test_sdf_collect.py": "ef568670c921b10294d8d84f13fc0e52f3d65c408e6fc8305a962194d678a27f",
+      "xpp_gpu/test_sdf_repro.py": "f53218d22a8213327625b1fb1fe9bca688e19b236233af4aa11030cb7e51649f"
+    },
+    "validation": {
+      "gpu_harness_offline_tests": 21,
+      "controller_tests": 10,
+      "probe_gate_replay": [
+        "pass",
+        "fail",
+        "pass"
+      ],
+      "gpu_campaign_restarted": false
+    }
+  },
+  "git_bundle": {
+    "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/perlmutter-handoff-20261202/campaign.bundle",
+    "bytes": 563021,
+    "sha256": "355c57f01e17eaefb6c35958da4d413bb87f4e42d5c14bcd4b0d6626b49d0c20"
+  },
+  "retained_repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+  "ancestry_verification": {
+    "method": "git merge-base --is-ancestor against retained task Git history; exit 0 for every listed source",
+    "sources": {
+      "ralph-final": {
+        "commit": "4c764f031b8705fea058c14a70afbb474d513a03",
+        "import_base_is_ancestor": true
+      },
+      "harness-da42e3c0d3ad": {
+        "commit": "da42e3c0d3ad16f58e1dfb6b72b74e12af107d36",
+        "import_base_is_ancestor": true
+      },
+      "harness-c297f10a5b43": {
+        "commit": "c297f10a5b432cb906a0d10cb78ccc3b10d7ee21",
+        "import_base_is_ancestor": true
+      },
+      "harness-515ad70c8124": {
+        "commit": "515ad70c81245ae830b12801101afb125c2700f6",
+        "import_base_is_ancestor": true
+      },
+      "harness-d148c801a1b1": {
+        "commit": "d148c801a1b18589d02f2eb8da4839e005739676",
+        "import_base_is_ancestor": true
+      },
+      "harness-76a158c6cf5b": {
+        "commit": "76a158c6cf5bd9095d0217a1b4e60fe8b5573b73",
+        "import_base_is_ancestor": true
+      },
+      "harness-5a89cb43ee77": {
+        "commit": "5a89cb43ee776f7400fbbcbcb41ee87de76ae292",
+        "import_base_is_ancestor": true
+      },
+      "harness-06a6532be36d": {
+        "commit": "06a6532be36df1bf4254a4803d491e84c17cacbf",
+        "import_base_is_ancestor": true
+      },
+      "harness-863395107c17": {
+        "commit": "863395107c17765cad0456d0303b0678f548acd6",
+        "import_base_is_ancestor": true
+      }
+    }
+  }
+}

@@ -23,12 +23,18 @@ of unpublished native logs or generate another agent's optimization trajectory.
 
 ## Upstream Ralph and our adaptations
 
-The user's attribution is to Amanda's original Ralph-loop repository. Its exact
-URL/commit has not yet been confirmed, so this draft does not invent an upstream
-link or claim an upstream version matches the executed driver. The actual source
-we can identify is the retained task Git repository below, imported from the SDF
-campaign at commit `bfd7d5e79173be2ab99ecf3db4cd37d8106d9b41` via a Git bundle.
-This unresolved attribution is distinct from the recorded execution identities.
+Upstream attribution to Amanda's Ralph-loop repository remains **unconfirmed**:
+no URL, revision or derivation from that upstream is asserted here. The executed
+controller and cohort harnesses are pinned independently below. Confirming upstream
+credit remains a follow-up; it is not a prerequisite for offline numerical replay.
+
+The retained task repository was imported from an earlier campaign at SLAC's SDF
+computing facility, at `sdf-import-base` commit
+`bfd7d5e79173be2ab99ecf3db4cd37d8106d9b41`. The original source-import receipt and
+Git bundle path/size/SHA256 are indexed in [source-import.json](evidence/source-import.json).
+The retained Git history confirms that this import base is an ancestor of every
+recorded cohort harness revision and of `ralph-final`; it is not the executed
+revision for every allocation and is not Amanda's confirmed upstream revision.
 
 Our adaptations were the XPP/Jungfrau stage workload, Perlmutter Slurm launches,
 16 BDs/node, GPU-resident 25-bin cube, input/cache/network/memory/numerical gates,
@@ -85,7 +91,9 @@ not evidence that an arbitrary current runner can reproduce the historical run.
    KvikIO26.10 uses POSIX compatibility, four reader threads, 1 MiB tasks, 16 MiB
    bounce/thread, bulk ON/512 KiB target and automatic direct I/O OFF; output
    pinned budget is 64 MiB/BD. MPI GPU support and optional derived/geometry sharing
-   are OFF; CPU math threads=1. See original frozen runtime.sh for complete setup.
+   are OFF; CPU math threads=1. See [setup-provenance.json](evidence/setup-provenance.json) for the per-cohort
+   frozen runtime.sh, runner.py and dependency receipt paths/hashes. runtime.sh sets
+   the environment; runner.py sets bulk/direct/pinned behavior.
 5. Preserve original timing and observer behavior: separate acceptance, three
    rotated stage repeats with S anchors, fresh MPI per case, compile/setup outside
    timing, owner-scoped cache eviction (two zero-residency scans, at most three
@@ -96,6 +104,8 @@ not evidence that an arbitrary current runner can reproduce the historical run.
    and paths first. Original allocations used lcls_g, premium, exclusive
    gpu&hbm40g nodes, scratch license and 03:16:00 limits; these are historical
    settings, not a new authorization or a guarantee of current site availability.
+   Each submitted cohort's launch-command.json is hashed in setup-provenance.json;
+   it records the actual sbatch arguments.
    Preserve required qualification and predecessor checks before 1→2→4 nodes.
 7. Retain every attempt and report the target and gates without relaxation. Treat
    an agent-loop rerun as a new study: it may produce different candidates and

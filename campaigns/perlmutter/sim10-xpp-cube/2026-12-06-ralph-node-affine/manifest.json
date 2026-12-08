@@ -95,6 +95,12 @@
       "commit": "863395107c17765cad0456d0303b0678f548acd6",
       "availability": "local-only",
       "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "sdf-import-base": {
+      "repository": "/sdf/scratch/users/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-20261201",
+      "commit": "bfd7d5e79173be2ab99ecf3db4cd37d8106d9b41",
+      "availability": "local-only",
+      "note": "Import base from the earlier SLAC SDF campaign; retained in the Perlmutter task repository and ancestor of all recorded harness commits and ralph-final. The Git bundle and source-import receipt are indexed in evidence/source-import.json. This is not a confirmed upstream Ralph identity."
     }
   },
   "lifecycle": {
@@ -110,8 +116,8 @@
   "files": [
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
-      "bytes": 8505,
-      "sha256": "f06f816c494d9fea76d06684046adc5bc1af4209ab00540b63392b7379998d38"
+      "bytes": 9544,
+      "sha256": "0d45a978d8b20ca9181b2e1cca808c87d2d9f3506084ffd2456ab71f79cc2640"
     },
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/attempt-history.json",
@@ -174,24 +180,34 @@
       "sha256": "2637412547668fb1be04faa4187876c653b23f86db68da0f5c718c18c1afefec"
     },
     {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/setup-provenance.json",
+      "bytes": 48679,
+      "sha256": "6b3d62bae36eeed69f681665ad1af5d52d289d726516ae4d3650d193b1092c11"
+    },
+    {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/source-changes.json",
       "bytes": 3390,
       "sha256": "4beb9a436f4e240d9d53927b3f340c580a99783d827bbed6c19ee67da99e1a06"
     },
     {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/source-import.json",
+      "bytes": 4047,
+      "sha256": "e51835e6ebbe592691b588e01c94669f6dd69c1ba0a5ed4df552c3fa9c9a131b"
+    },
+    {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/summary.json",
-      "bytes": 29625,
-      "sha256": "88b1c0e87bfc94aff790c5b29faa388665a2b85c4c94c71e617951aab68ffff9"
+      "bytes": 30723,
+      "sha256": "68403615eb62a2f56e133032707226302972b5be23c4c6d4180581b9af8d203e"
     },
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/validation.json",
-      "bytes": 32622,
-      "sha256": "2b2e69761717739b4e471a8746a47d05eb066d1350d9cd18febb9d07ffb6376c"
+      "bytes": 35909,
+      "sha256": "d3423cae5b36dfe7169bf0940a5fd160142f84a737ecb7ead59bc91ef7ed76ad"
     },
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
-      "bytes": 6895,
-      "sha256": "b19e7645a048a8819b7c2fc4a96aa9dab42ab7fe904efbbe7ffbd7615f2e5de6"
+      "bytes": 7587,
+      "sha256": "a047d8af1d1ce7cce6540a835f548d9f3bf7315db3287d4b34d29f9c728c3a37"
     }
   ],
   "analysis": {
@@ -205,7 +221,8 @@
     "Different cohorts use different allocations/hosts; storage backend cache/load uncontrolled.",
     "Source/harness history remains locally retained, not newly published in lcls2.",
     "Native correctness was sampled and bounded; archive arithmetic does not establish fresh native acceptance.",
-    "Independent results review pending at preparation."
+    "Independent results review pending at preparation.",
+    "Fresh same-runtime retries after quality-gate failures were adaptive; no fixed retry count/selection rule is established by the retained prompt. Accepted medians are conditional on passing gates."
   ],
   "report": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
   "recipe": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
