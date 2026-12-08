@@ -1,0 +1,21 @@
+{
+  "reviewed_commit": "7e994f8cde8e119bea2afb825453e56af86e70a6",
+  "response_commit": "b9f64f5b88ee1101b28dcff30babfc9dda7647ba",
+  "responses": [
+    {
+      "id": "PR1-R1-F1",
+      "status": "fixed",
+      "response": "Complete cohorts now require at least one sample row; per-case/repeat completeness remains reviewer-checked. Added positive empty-unrun and negative empty-complete tests."
+    },
+    {
+      "id": "PR1-R1-F2",
+      "status": "fixed",
+      "response": "Added rejection tests for comparison ratios, CV and median seconds, singleton CV, reordered/extra groups, comparison units, indexed layout/containment and duplicate references. Layout containment plus distinct references prevents data outside evidence."
+    },
+    {
+      "id": "PR1-R1-F3",
+      "status": "fixed",
+      "response": "Workflow now scopes paired regression to bundled campaign and links compact studies separately."
+    }
+  ]
+}
