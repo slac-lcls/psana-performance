@@ -4,7 +4,7 @@ For a current reproduction/policy note on an imported record, use the optional
 checksummed README supplement in [record-format.md](record-format.md). The
 [common lcls2 guide](https://github.com/slac-lcls/lcls2/blob/9363faed0e85c636b2507d2e00c090da29f20e5f/psana/psana/gpu/docs/performance/templates/pr-regression.md)
 defines the compact publication policy. The workflow below describes the existing
-bundle-based new-campaign format; general compact campaign support remains in
+bundle-based new-campaign format; new compact campaign support is described below, addressing
 [lcls2#390](https://github.com/slac-lcls/lcls2/issues/390). Do not copy a full bundle
 merely to add a supplement to an existing import.
 
@@ -52,12 +52,39 @@ for starting new runs. Do not execute relocated historical launchers directly.
    then publish within the campaign's authorization. Do not also append the report
    to the old lcls2 results catalog. Keep source/runtime changes in lcls2.
 
-The current new-record schema supports paired regression campaigns. New types can
-extend the schema deliberately; imported scaling/application/diagnostic records
-retain their original schemas and limits. Full raw artifacts stay outside Git with
+The bundled `campaign` schema supports paired regression campaigns. For compact
+scaling, application and diagnostic studies, use `compact_campaign` below. Imported
+records retain their original schemas and limits. Full raw artifacts stay outside Git with
 owner, retention/access information, hashes, and unavailable-data declarations.
 
 A rerun gets a new campaign ID. Corrections preserve original receipts and reviews
 and are recorded as explicit dated errata or separately identified derivative
 records. A historical review does not approve a later analysis or changed bundle.
 No permanent shared baseline index is required: pin baseline identity per campaign.
+
+## Publishing a compact campaign
+
+Use the `compact_campaign` format in [record-format.md](record-format.md) for a
+new compact study, including multi-candidate scaling experiments. This implements
+the compact publication part of lcls2#390. The bundle workflow above remains for
+existing bundled records; do not fabricate a profile or export a full workspace
+to make an older campaign fit it.
+
+1. Preserve the actual campaign source identities and cohort history. Link external
+   upstream code at immutable commits and explain adaptations. Record local-only
+   history honestly; the schema does not require campaign-specific code in lcls2.
+   Reusable templates may continue on `results/psana2-gpu-scaling`; cleaning that
+   branch is independent of publishing measurements here.
+2. Distill a report, recipe, sample table, configuration, cohort list and summaries.
+   Include unsuccessful/unsubmitted cohorts, exclusions, missing checks and
+   protocol deviations. Separate target outcome from execution and correctness.
+3. Inventory/hash the compact files and register the manifest. Run
+   `python3 -B tools/check_records.py` and
+   `python3 -B -m unittest discover -s tests -v`. The checker verifies arithmetic
+   from all included samples without running campaign code or accessing the site.
+4. Independently review scientific claims and source/evidence mapping. Identify
+   the reviewed commit and preserve findings/responses; subsequent review-only
+   additions do not retroactively change the reviewed implementation. Record
+   remaining limitations and link follow-up issues. Publish within authorization.
+
+No benchmark run, source/runtime merge, raw-log export or deletion is implied.

@@ -195,6 +195,9 @@ def check(root, replay=True):
             legacy_ids.add(record['id'])
         elif record.get('type') == 'campaign':
             check_campaign(root, manifest, record)
+        elif record.get('type') == 'compact_campaign':
+            from compact_records import check_compact
+            check_compact(root, manifest, record)
         else:
             raise ValueError('unknown record type')
     require(legacy_ids == set(expected), 'legacy catalog coverage changed')
