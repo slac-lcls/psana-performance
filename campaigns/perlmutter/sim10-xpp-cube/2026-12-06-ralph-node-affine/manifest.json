@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "type": "compact_campaign",
+  "id": "perlmutter-ralph-node-affine-20261206",
+  "kind": "scaling",
+  "site": "perlmutter",
+  "workload": "sim10-xpp-cube",
+  "sources": {
+    "runtime-control": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+      "availability": "restricted",
+      "note": "Historical baseline; retained build/source receipt identifies the installed runtime. Public commit reachability is not established by this export."
+    },
+    "ralph-final": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "4c764f031b8705fea058c14a70afbb474d513a03",
+      "availability": "local-only",
+      "note": "Final campaign Git history, not a claim of public availability. Per-allocation harness commits below are the measured identities."
+    },
+    "harness-da42e3c0d3ad": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "da42e3c0d3ad16f58e1dfb6b72b74e12af107d36",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "runtime-v1": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "3b63acac0fafb08e8b7654e103aaacb7cf1d0b66",
+      "availability": "local-only",
+      "note": "Retained source /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-20261205/source; build receipt /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-20261205/build-complete.json. Candidate patch supplied; commit is not claimed to be published."
+    },
+    "harness-c297f10a5b43": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "c297f10a5b432cb906a0d10cb78ccc3b10d7ee21",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "harness-515ad70c8124": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "515ad70c81245ae830b12801101afb125c2700f6",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "runtime-v2": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "9af73343cc1fe18a529d10d1f05241bf423451b1",
+      "availability": "local-only",
+      "note": "Retained source /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v2-20261205/source; build receipt /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v2-20261205/build-complete.json. Candidate patch supplied; commit is not claimed to be published."
+    },
+    "harness-d148c801a1b1": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "d148c801a1b18589d02f2eb8da4839e005739676",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "harness-76a158c6cf5b": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "76a158c6cf5bd9095d0217a1b4e60fe8b5573b73",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "runtime-v3": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "cd2d626a0d5d2d91071406637d162bcab186bc2a",
+      "availability": "local-only",
+      "note": "Retained source /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v3-20261206/source; build receipt /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v3-20261206/build-complete.json. Candidate patch supplied; commit is not claimed to be published."
+    },
+    "harness-5a89cb43ee77": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "5a89cb43ee776f7400fbbcbcb41ee87de76ae292",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "runtime-v4-unsubmitted": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "8e3ac50646a2af43fc3e35d0c2edbb05a8d50e29",
+      "availability": "local-only",
+      "note": "Retained source /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4-20261206/source; build receipt /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4-20261206/build-complete.json. Candidate patch supplied; commit is not claimed to be published."
+    },
+    "harness-06a6532be36d": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "06a6532be36df1bf4254a4803d491e84c17cacbf",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    },
+    "runtime-v4b": {
+      "repository": "https://github.com/slac-lcls/lcls2",
+      "commit": "7f4365bbda9ed0e7ebe1bd6775c0c4ce9f7202c7",
+      "availability": "local-only",
+      "note": "Retained source /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4b-20261206/source; build receipt /pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4b-20261206/build-complete.json. Candidate patch supplied; commit is not claimed to be published."
+    },
+    "harness-863395107c17": {
+      "repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+      "commit": "863395107c17765cad0456d0303b0678f548acd6",
+      "availability": "local-only",
+      "note": "Actual prepared harness commit; source remains in the retained task repository. No substitute current template SHA."
+    }
+  },
+  "lifecycle": {
+    "execution": "complete",
+    "correctness": "pass",
+    "results_review": "pending",
+    "archive_verification": "pass"
+  },
+  "target": {
+    "status": "missed",
+    "criteria": "ECC R4/R1 >= 3.8 against the candidate own one-node median, with no median throughput regression against control at one and four nodes."
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 8505,
+      "sha256": "f06f816c494d9fea76d06684046adc5bc1af4209ab00540b63392b7379998d38"
+    },
+    {
+      "path": "evidence/attempt-history.json",
+      "bytes": 23658,
+      "sha256": "130626ad0a63a45617e5a26e49d2c87cc591855d12ec25fa6a5549622a7177a9"
+    },
+    {
+      "path": "evidence/cohorts.json",
+      "bytes": 5291,
+      "sha256": "e38e18f08e7a3bd28dc590d3ba40e65f118173d12147a8e3e20e063d09bd0ed8"
+    },
+    {
+      "path": "evidence/configuration.json",
+      "bytes": 21805,
+      "sha256": "e46b7bb165cedc0d49ae88ac3a1840039d4bed7714502ba19212521a2a57c2cf"
+    },
+    {
+      "path": "evidence/deviations.json",
+      "bytes": 1085,
+      "sha256": "116a73d678cb63f83f67fcd52096e73ae33bb7d9cecc26934f929a55b9a983c0"
+    },
+    {
+      "path": "evidence/external-artifacts.json",
+      "bytes": 1063,
+      "sha256": "ed8f633e27ecd03c710695d1e09a23d821937fa481df12b083e60af0740d0dd9"
+    },
+    {
+      "path": "evidence/patches/v1.patch",
+      "bytes": 9382,
+      "sha256": "e667556b58ea6f68da23453442a25e057095e6e965bb05d2accb70bca27b383e"
+    },
+    {
+      "path": "evidence/patches/v2.patch",
+      "bytes": 11653,
+      "sha256": "2b1ceb0fa36505b03f540cd668d09a2d752bf8cf9d5c6ba9faecaba572dbbfb1"
+    },
+    {
+      "path": "evidence/patches/v3.patch",
+      "bytes": 11810,
+      "sha256": "14e8bac30ce70a0cd60b52fd97f1dbb54a68ff2e10fa4cee2b7f78c32f5d371b"
+    },
+    {
+      "path": "evidence/patches/v4-unsubmitted.patch",
+      "bytes": 13419,
+      "sha256": "354957afd76584c3a9bd075dfabbf96b81c1d867ca8505773a9826f941a0b394"
+    },
+    {
+      "path": "evidence/patches/v4b.patch",
+      "bytes": 13565,
+      "sha256": "8a83ba892efdf00c74896a52fa92ba2bc1010ec29febaac2de443dd8a7bb1864"
+    },
+    {
+      "path": "evidence/sample-provenance.json",
+      "bytes": 200237,
+      "sha256": "111822fe0364b8031a8f6db085b877d1f287b03233dea9c2b17aa20df27088a8"
+    },
+    {
+      "path": "evidence/samples.csv",
+      "bytes": 49108,
+      "sha256": "2637412547668fb1be04faa4187876c653b23f86db68da0f5c718c18c1afefec"
+    },
+    {
+      "path": "evidence/source-changes.json",
+      "bytes": 3390,
+      "sha256": "4beb9a436f4e240d9d53927b3f340c580a99783d827bbed6c19ee67da99e1a06"
+    },
+    {
+      "path": "evidence/summary.json",
+      "bytes": 29625,
+      "sha256": "88b1c0e87bfc94aff790c5b29faa388665a2b85c4c94c71e617951aab68ffff9"
+    },
+    {
+      "path": "evidence/validation.json",
+      "bytes": 32622,
+      "sha256": "2b2e69761717739b4e471a8746a47d05eb066d1350d9cd18febb9d07ffb6376c"
+    },
+    {
+      "path": "recipe.md",
+      "bytes": 6895,
+      "sha256": "b19e7645a048a8819b7c2fc4a96aa9dab42ab7fe904efbbe7ffbd7615f2e5de6"
+    }
+  ],
+  "analysis": {
+    "method": "median-rate-v1",
+    "command": "python3 -B tools/check_records.py",
+    "note": "Total events / processing seconds; median of three included primaries per stage/cohort; rate CV is sample stddev/mean. Original cohort gate used time CV, separately retained in validation.json. Ratios are weak scaling, not fixed-work speedup."
+  },
+  "limitations": [
+    "20 iterations ended without meeting the target.",
+    "Multi-candidate exploratory selection and the documented continuation-gate override limit confirmatory inference.",
+    "Different cohorts use different allocations/hosts; storage backend cache/load uncontrolled.",
+    "Source/harness history remains locally retained, not newly published in lcls2.",
+    "Native correctness was sampled and bounded; archive arithmetic does not establish fresh native acceptance.",
+    "Independent results review pending at preparation."
+  ],
+  "report": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+  "recipe": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+  "samples": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/samples.csv",
+  "summary": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/summary.json",
+  "configuration": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/configuration.json",
+  "cohorts": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/cohorts.json"
+}

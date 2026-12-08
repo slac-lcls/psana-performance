@@ -1,0 +1,286 @@
+diff --git a/psana/psana/psexp/node.py b/psana/psana/psexp/node.py
+index fa1d54946..c413f3e26 100644
+--- a/psana/psana/psexp/node.py
++++ b/psana/psana/psexp/node.py
+@@ -153,6 +153,7 @@ class Communicators(object):
+     numa_rank = -1
+     numa_size = 0
+     numa_id = -1
++    psana_hostnames = None
+ 
+     def __init__(self):
+         self.logger = utils.get_logger(name="Communicators")
+@@ -272,6 +273,7 @@ class Communicators(object):
+ 
+         hostname = MPI.Get_processor_name()
+         hostnames = self.psana_comm.allgather(hostname)
++        self.psana_hostnames = list(hostnames)
+         color_map = {}
+         colors = []
+         for idx, host in enumerate(hostnames):
+@@ -1034,7 +1036,14 @@ class EventBuilderNode(object):
+ 
+         bypass_bd = bool(int(os.environ.get("PS_EB_BYPASS_BD", "0")))
+ 
+-        for eb_man in self._batch_managers():
++        affine = self._node_affine_layout(n_bd_nodes, bypass_bd)
++        if affine is not None:
++            chunk_id = self._dispatch_node_affine(rankreq, waiting_bds, affine, n_bd_nodes)
++            batch_managers = ()
++        else:
++            batch_managers = self._batch_managers()
++
++        for eb_man in batch_managers:
+             if not bypass_bd and not self.dsparms.smd_callback:
+                 self._prepare_bd_read_stats(chunk_id - 1, n_bd_nodes)
+             self.logger.debug(
+@@ -1301,6 +1310,249 @@ class EventBuilderNode(object):
+         # Send empty array to signal termination
+         bd_comm.bcast(np.array([], dtype='B'), root=0)
+ 
++    def _node_affine_layout(self, n_bd_nodes, bypass_bd):
++        """Host index of every bd_comm rank when node-affine dispatch applies.
++
++        Lustre client readahead on the node that reads a 50-event batch also
++        fetches the neighbouring batches.  Pull dispatch hands those neighbours
++        to BDs on other nodes, so with several nodes most of that readahead is
++        wasted.  Handing runs of consecutive batches to the BDs of one node makes
++        it land on the same node's next batches.  Only multi-host BD groups with
++        a single EB and undirected batches use this path; one host keeps the
++        original dispatch unchanged.
++        """
++        # Maximum run of 256 batches; with guided runs (below) the length shrinks
++        # as the remaining input shrinks, so the tail stays short (pm16 iteration 16).
++        raw = os.environ.get("PS_EB_NODE_AFFINE_RUN", "256")
++        try:
++            run = int(raw)
++        except ValueError:
++            raise RuntimeError("PS_EB_NODE_AFFINE_RUN must be an integer, got %r" % raw)
++        raw = os.environ.get("PS_EB_NODE_AFFINE_GUIDED", "2")
++        try:
++            guided = int(raw)
++        except ValueError:
++            raise RuntimeError("PS_EB_NODE_AFFINE_GUIDED must be an integer, got %r" % raw)
++        if guided < 0:
++            raise RuntimeError("PS_EB_NODE_AFFINE_GUIDED must be >= 0, got %d" % guided)
++        if (run <= 0 or bypass_bd or self.dsparms.smd_callback or n_bd_nodes < 2
++                or self.comms.n_smd_nodes != 1):
++            return None
++        names = self.comms.psana_hostnames
++        if not names:
++            return None
++        bd_group = self.comms.bd_comm.Get_group()
++        ps_group = self.comms.psana_comm.Get_group()
++        try:
++            ranks = MPI.Group.Translate_ranks(bd_group, list(range(1, n_bd_nodes + 1)), ps_group)
++        finally:
++            bd_group.Free()
++            ps_group.Free()
++        index = {}
++        host_of = [None] * (n_bd_nodes + 1)
++        for bd, rank in enumerate(ranks, start=1):
++            if rank == MPI.UNDEFINED or rank < 0:
++                raise RuntimeError("BigData rank %d is outside the psana communicator" % bd)
++            host_of[bd] = index.setdefault(names[rank], len(index))
++        if len(index) < 2:
++            return None
++        max_events = int(getattr(self.dsparms, "max_events", 0) or 0)
++        batch_size = int(getattr(self.dsparms, "batch_size", 0) or 0)
++        if max_events <= 0 or batch_size <= 0:
++            guided = 0
++        self.logger.info(
++            "[EB] node-affine dispatch: run=%d batches, guided=%d, max_events=%d, batch_size=%d, hosts=%d, bd ranks=%d",
++            run, guided, max_events, batch_size, len(index), n_bd_nodes,
++        )
++        return host_of, run, len(index), guided, max_events, batch_size
++
++    def _node_affine_batches(self, n_bd_nodes, state):
++        for eb_man in self._batch_managers():
++            self._prepare_bd_read_stats(state["chunk_id"] - 1, n_bd_nodes)
++            for smd_batch_dict, gpu_batch_dict, step_batch_dict in eb_man.batches_with_gpu():
++                if list(smd_batch_dict) != [0]:
++                    raise RuntimeError("Node-affine dispatch requires undirected batches")
++                smd_batch, sizes = smd_batch_dict[0]
++                step_batch, _ = step_batch_dict[0]
++                gpubat1_bytes = bytearray()
++                for _gpubat1, _ in gpu_batch_dict.values():
++                    gpubat1_bytes = bytearray(_gpubat1)
++                    break
++                # Own copies: a batch may be dispatched after later batches are built.
++                yield bytes(smd_batch), bytes(step_batch), gpubat1_bytes, len(sizes)
++            self._log_chunk_stats(state["chunk_id"])
++            state["chunk_id"] += 1
++            self._reset_eb_chunk_stats()
++
++    def _dispatch_node_affine(self, rankreq, waiting_bds, affine, n_bd_nodes):
++        """Dispatch every batch with node-affine runs; returns the chunk count.
++
++        Each host owns at most one open run of consecutive batches claimed from
++        the global frontier; its BDs consume it in order.  Batches carrying a
++        transition other than SlowUpdate are ordering barriers: every earlier
++        batch is dispatched before them, exactly as with the original sequential
++        dispatch.  When no new run can be claimed (barrier pending or input
++        exhausted), an idle BD may take another host's next eligible batch.
++        Every BD receives strictly increasing batch positions, so per-rank event
++        order is preserved.
++
++        Transitions are appended to the step history in claim (= global) order
++        and every batch records the log offsets before and after its own
++        transitions.  A BD receiving batch p gets exactly the logged transitions
++        it has not seen from batches before p, then skips p's own (carried
++        inline), so each BD sees every transition once and in global order, the
++        same as with sequential dispatch.  SlowUpdates (about one per 120 events
++        in the sim10 data) therefore need no barrier.
++        """
++        from collections import deque
++
++        host_of, run, n_hosts, guided, max_events, batch_size = affine
++        min_run = min(run, 16)
++        bd_comm = self.comms.bd_comm
++        state = dict(chunk_id=0)
++        source = self._node_affine_batches(n_bd_nodes, state)
++        runs = [deque() for _ in range(n_hosts)]
++        last = [-1] * (n_bd_nodes + 1)
++        batches = {}
++        counts = dict(own=0, stolen=0, barrier=0, runs=0, transition_batches=0)
++        ctl = dict(pos=0, exhausted=False, barrier=None, events=0)
++        run_lengths = []
++        hist = self.step_hist
++        slow_update = int(TransitionId.SlowUpdate)
++
++        def log_offsets():
++            return tuple(memoryview(buf).nbytes for buf in hist.bufs)
++
++        def log_steps(step_batch):
++            """Append a batch's transitions to the step log; True if it is a barrier."""
++            if not step_batch:
++                return False
++            counts["transition_batches"] += 1
++            barrier = False
++            for evt_bytes in PacketFooter(view=step_batch).split_packets():
++                pf = PacketFooter(view=evt_bytes)
++                if pf.n_packets != hist.n_smds:
++                    raise RuntimeError("Node-affine step event has %d packets, expected %d"
++                                       % (pf.n_packets, hist.n_smds))
++                services = set()
++                for i_smd, dg_bytes in enumerate(pf.split_packets()):
++                    hist.bufs[i_smd].extend(dg_bytes)
++                    if dg_bytes.nbytes >= 12:
++                        env = int.from_bytes(bytes(dg_bytes[8:12]), "little")
++                        services.add((env >> 24) & 0xF)
++                if services != {slow_update}:
++                    barrier = True
++            return barrier
++
++        def run_length():
++            """Guided self-scheduling: long runs early, short runs near the end."""
++            if not guided:
++                return run
++            remaining = max(0, max_events - ctl["events"])
++            remaining_batches = -(-remaining // batch_size)
++            target = max(min_run, min(run, remaining_batches // (guided * n_hosts)))
++            # Ramp up from 64 (v3) so the first claims, built synchronously while every
++            # host waits for its first run, stay as short as before.
++            return min(target, max(min_run, 64 + ctl["pos"] // n_hosts))
++
++        def claim(host):
++            queue = runs[host]
++            target = run_length()
++            run_lengths.append(target)
++            while len(queue) < target and ctl["barrier"] is None and not ctl["exhausted"]:
++                try:
++                    item = next(source)
++                except StopIteration:
++                    ctl["exhausted"] = True
++                    break
++                before = log_offsets()
++                barrier = log_steps(item[1])
++                entry = (ctl["pos"],) + item + (before, log_offsets())
++                ctl["pos"] += 1
++                ctl["events"] += item[3]
++                if barrier:
++                    ctl["barrier"] = entry
++                    break
++                queue.append(entry)
++            if queue:
++                counts["runs"] += 1
++
++        def take(bd):
++            host = host_of[bd]
++            queue = runs[host]
++            if not queue and ctl["barrier"] is None and not ctl["exhausted"]:
++                claim(host)
++            if queue:
++                if queue[0][0] <= last[bd]:
++                    raise RuntimeError("Node-affine dispatch order violation for BD %d" % bd)
++                counts["own"] += 1
++                return queue.popleft()
++            if ctl["barrier"] is not None and not any(runs):
++                entry, ctl["barrier"] = ctl["barrier"], None
++                if entry[0] <= last[bd]:
++                    raise RuntimeError("Node-affine barrier order violation for BD %d" % bd)
++                counts["barrier"] += 1
++                return entry
++            best = None
++            for other in runs:
++                if other and other[-1][0] > last[bd] and (best is None or len(other) > len(best)):
++                    best = other
++            if best is None:
++                return None
++            for i, entry in enumerate(best):
++                if entry[0] > last[bd]:
++                    del best[i]
++                    counts["stolen"] += 1
++                    return entry
++            return None
++
++        def send(bd, entry):
++            position, smd_batch, step_batch, gpubat1_bytes, records, before, after = entry
++            last[bd] = position
++            missing_step_views = []
++            if hist.n_smds:
++                seen = hist.send_history[bd - 1]
++                missing_step_views = [bytearray() for _ in range(hist.n_smds)]
++                for i_smd, buf in enumerate(hist.bufs):
++                    if seen[i_smd] > before[i_smd]:
++                        raise RuntimeError("Node-affine step order violation for BD %d" % bd)
++                    missing_step_views[i_smd].extend(buf[seen[i_smd]:before[i_smd]])
++                    seen[i_smd] = after[i_smd]
++            _smd_packed = repack_for_bd(
++                smd_batch, missing_step_views, self.configs, client=bd
++            )
++            self.requests[bd - 1].Wait()
++            batches[bd] = self.pack(_smd_packed, gpubat1_bytes)
++            self.requests[bd - 1] = bd_comm.Isend(batches[bd], dest=bd)
++
++        def finished():
++            return ctl["exhausted"] and ctl["barrier"] is None and not any(runs)
++
++        while True:
++            self._drain_waiting_bds(rankreq, waiting_bds)
++            for bd in list(waiting_bds):
++                entry = take(bd)
++                if entry is not None:
++                    waiting_bds.remove(bd)
++                    send(bd, entry)
++            if finished():
++                break
++            self._request_rank(rankreq)
++            bd = int(rankreq[0])
++            entry = take(bd)
++            if entry is None:
++                waiting_bds.append(bd)
++            else:
++                send(bd, entry)
++        wait_for(self.requests)
++        self.logger.info(
++            "[EB] node-affine dispatch done: batches=%d own=%d stolen=%d barrier=%d runs=%d transition_batches=%d "
++            "run_length_max=%d run_length_min=%d",
++            ctl["pos"], counts["own"], counts["stolen"], counts["barrier"], counts["runs"],
++            counts["transition_batches"], max(run_lengths or [0]), min(run_lengths or [0]),
++        )
++        return state["chunk_id"]
++
+     def _batch_managers(self, broadcast=False):
+         def chunks():
+             finished = False

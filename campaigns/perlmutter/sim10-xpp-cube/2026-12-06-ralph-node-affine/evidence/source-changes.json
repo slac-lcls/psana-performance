@@ -1,0 +1,62 @@
+{
+  "runtime-v1": {
+    "base_commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+    "candidate_commit": "3b63acac0fafb08e8b7654e103aaacb7cf1d0b66",
+    "patch": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v1.patch",
+    "sha256": "e667556b58ea6f68da23453442a25e057095e6e965bb05d2accb70bca27b383e",
+    "source": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-20261205/source",
+    "build_receipt": {
+      "path": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-20261205/build-complete.json",
+      "bytes": 137231,
+      "sha256": "6fc9e6610b1a2b75259702927e2bc7494ca906276328cf27497c143e5d942e0e"
+    }
+  },
+  "runtime-v2": {
+    "base_commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+    "candidate_commit": "9af73343cc1fe18a529d10d1f05241bf423451b1",
+    "patch": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v2.patch",
+    "sha256": "2b1ceb0fa36505b03f540cd668d09a2d752bf8cf9d5c6ba9faecaba572dbbfb1",
+    "source": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v2-20261205/source",
+    "build_receipt": {
+      "path": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v2-20261205/build-complete.json",
+      "bytes": 137255,
+      "sha256": "8e1f2fc0b440244a9d66d986d97b6525b4b4a7c07d4ec9da7ae88b388363db04"
+    }
+  },
+  "runtime-v3": {
+    "base_commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+    "candidate_commit": "cd2d626a0d5d2d91071406637d162bcab186bc2a",
+    "patch": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v3.patch",
+    "sha256": "14e8bac30ce70a0cd60b52fd97f1dbb54a68ff2e10fa4cee2b7f78c32f5d371b",
+    "source": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v3-20261206/source",
+    "build_receipt": {
+      "path": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v3-20261206/build-complete.json",
+      "bytes": 137255,
+      "sha256": "2491989ed7f2cf528ae11c4813865b9dd8237ebdfb240f1db2b6ac77390be299"
+    }
+  },
+  "runtime-v4-unsubmitted": {
+    "base_commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+    "candidate_commit": "8e3ac50646a2af43fc3e35d0c2edbb05a8d50e29",
+    "patch": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v4-unsubmitted.patch",
+    "sha256": "354957afd76584c3a9bd075dfabbf96b81c1d867ca8505773a9826f941a0b394",
+    "source": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4-20261206/source",
+    "build_receipt": {
+      "path": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4-20261206/build-complete.json",
+      "bytes": 137255,
+      "sha256": "86b2736a686bd429da608418ab6b3197a189407cdf7d1868e27739163b2bf630"
+    }
+  },
+  "runtime-v4b": {
+    "base_commit": "5bd5c7ba300cf0a0894b5b904d3975d5ba0b3cad",
+    "candidate_commit": "7f4365bbda9ed0e7ebe1bd6775c0c4ce9f7202c7",
+    "patch": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v4b.patch",
+    "sha256": "8a83ba892efdf00c74896a52fa92ba2bc1010ec29febaac2de443dd8a7bb1864",
+    "source": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4b-20261206/source",
+    "build_receipt": {
+      "path": "/pscratch/sd/m/monarin/agent-work/lcls2/pm16-affine-eb-v4b-20261206/build-complete.json",
+      "bytes": 137263,
+      "sha256": "c881f06cf688142a1ccadcbdd4dfc9cbefcbe404211fe629952411f93fafba2f"
+    }
+  }
+}

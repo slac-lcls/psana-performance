@@ -1,0 +1,385 @@
+sample_id,cohort,case,order,status,reason,seconds,work,unit
+control16-01-n01-accept-ecc,control16-01-n01,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,9.244450988946483,16003,events
+control16-01-n01-r1-s,control16-01-n01,s,2,included,,34.10829350212589,100000,events
+control16-01-n01-r1-e,control16-01-n01,e,3,included,,32.94651671499014,100000,events
+control16-01-n01-r1-ec,control16-01-n01,ec,4,included,,33.76296916184947,100000,events
+control16-01-n01-r1-ecc,control16-01-n01,ecc,5,included,,37.026160640176386,100000,events
+control16-01-n01-r1-anchor-s,control16-01-n01,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,34.03231667308137,100000,events
+control16-01-n01-r2-s,control16-01-n01,s,7,included,,32.67696443386376,100000,events
+control16-01-n01-r2-ec,control16-01-n01,ec,8,included,,34.839907210087404,100000,events
+control16-01-n01-r2-ecc,control16-01-n01,ecc,9,included,,35.2103115580976,100000,events
+control16-01-n01-r2-e,control16-01-n01,e,10,included,,33.63664748589508,100000,events
+control16-01-n01-r2-anchor-s,control16-01-n01,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,33.21862232289277,100000,events
+control16-01-n01-r3-s,control16-01-n01,s,12,included,,33.13556440989487,100000,events
+control16-01-n01-r3-ecc,control16-01-n01,ecc,13,included,,34.69572712597437,100000,events
+control16-01-n01-r3-e,control16-01-n01,e,14,included,,34.46752148400992,100000,events
+control16-01-n01-r3-ec,control16-01-n01,ec,15,included,,33.59824090707116,100000,events
+control16-01-n01-r3-anchor-s,control16-01-n01,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,34.26465297001414,100000,events
+control16-01-n02-accept-ecc,control16-01-n02,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,18.906730697024614,32006,events
+control16-01-n02-r1-s,control16-01-n02,s,2,included,,46.602944378042594,200000,events
+control16-01-n02-r1-e,control16-01-n02,e,3,included,,46.44658102793619,200000,events
+control16-01-n02-r1-ec,control16-01-n02,ec,4,included,,48.922550444025546,200000,events
+control16-01-n02-r1-ecc,control16-01-n02,ecc,5,included,,50.66617902205326,200000,events
+control16-01-n02-r1-anchor-s,control16-01-n02,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,47.04826781502925,200000,events
+control16-01-n02-r2-s,control16-01-n02,s,7,included,,47.09581415494904,200000,events
+control16-01-n02-r2-ec,control16-01-n02,ec,8,included,,48.14428179198876,200000,events
+control16-01-n02-r2-ecc,control16-01-n02,ecc,9,included,,51.57762001990341,200000,events
+control16-01-n02-r2-e,control16-01-n02,e,10,included,,46.88666565902531,200000,events
+control16-01-n02-r2-anchor-s,control16-01-n02,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,46.61130364402197,200000,events
+control16-01-n02-r3-s,control16-01-n02,s,12,included,,46.78832855587825,200000,events
+control16-01-n02-r3-ecc,control16-01-n02,ecc,13,included,,50.51277397503145,200000,events
+control16-01-n02-r3-e,control16-01-n02,e,14,included,,47.342517058132216,200000,events
+control16-01-n02-r3-ec,control16-01-n02,ec,15,included,,49.60638731601648,200000,events
+control16-01-n02-r3-anchor-s,control16-01-n02,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,46.480825941078365,200000,events
+control16-01-n04-accept-ecc,control16-01-n04,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,13.535023528849706,64012,events
+control16-01-n04-r1-s,control16-01-n04,s,2,included,,56.972185781924054,400000,events
+control16-01-n04-r1-e,control16-01-n04,e,3,included,,58.37016997789033,400000,events
+control16-01-n04-r1-ec,control16-01-n04,ec,4,included,,58.51054082904011,400000,events
+control16-01-n04-r1-ecc,control16-01-n04,ecc,5,included,,60.36461874609813,400000,events
+control16-01-n04-r1-anchor-s,control16-01-n04,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,59.12838112702593,400000,events
+control16-01-n04-r2-s,control16-01-n04,s,7,included,,58.284100429853424,400000,events
+control16-01-n04-r2-ec,control16-01-n04,ec,8,included,,59.82697712001391,400000,events
+control16-01-n04-r2-ecc,control16-01-n04,ecc,9,included,,61.222841672832146,400000,events
+control16-01-n04-r2-e,control16-01-n04,e,10,included,,58.01746391202323,400000,events
+control16-01-n04-r2-anchor-s,control16-01-n04,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,57.60062064207159,400000,events
+control16-01-n04-r3-s,control16-01-n04,s,12,included,,57.920679844217375,400000,events
+control16-01-n04-r3-ecc,control16-01-n04,ecc,13,included,,61.99117832700722,400000,events
+control16-01-n04-r3-e,control16-01-n04,e,14,included,,57.876397382002324,400000,events
+control16-01-n04-r3-ec,control16-01-n04,ec,15,included,,59.29099102388136,400000,events
+control16-01-n04-r3-anchor-s,control16-01-n04,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,56.76210837694816,400000,events
+candidate16-affine-01-n01-accept-ecc,candidate16-affine-01-n01,accept-ecc,1,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),9.586063327966258,16003,events
+candidate16-affine-01-n01-r1-s,candidate16-affine-01-n01,s,2,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),34.170028996886685,100000,events
+candidate16-affine-01-n01-r1-e,candidate16-affine-01-n01,e,3,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),33.87325111008249,100000,events
+candidate16-affine-01-n01-r1-ec,candidate16-affine-01-n01,ec,4,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),35.584642868023366,100000,events
+candidate16-affine-01-n01-r1-ecc,candidate16-affine-01-n01,ecc,5,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),36.05910627706908,100000,events
+candidate16-affine-01-n01-r1-anchor-s,candidate16-affine-01-n01,anchor-s,6,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),32.5295779730659,100000,events
+candidate16-affine-01-n01-r2-s,candidate16-affine-01-n01,s,7,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r2-ec,candidate16-affine-01-n01,ec,8,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r2-ecc,candidate16-affine-01-n01,ecc,9,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r2-e,candidate16-affine-01-n01,e,10,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r2-anchor-s,candidate16-affine-01-n01,anchor-s,11,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r3-s,candidate16-affine-01-n01,s,12,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r3-ecc,candidate16-affine-01-n01,ecc,13,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r3-e,candidate16-affine-01-n01,e,14,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r3-ec,candidate16-affine-01-n01,ec,15,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n01-r3-anchor-s,candidate16-affine-01-n01,anchor-s,16,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-01-n02-accept-ecc,candidate16-affine-01-n02,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r1-s,candidate16-affine-01-n02,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r1-e,candidate16-affine-01-n02,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r1-ec,candidate16-affine-01-n02,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r1-ecc,candidate16-affine-01-n02,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r1-anchor-s,candidate16-affine-01-n02,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r2-s,candidate16-affine-01-n02,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r2-ec,candidate16-affine-01-n02,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r2-ecc,candidate16-affine-01-n02,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r2-e,candidate16-affine-01-n02,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r2-anchor-s,candidate16-affine-01-n02,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r3-s,candidate16-affine-01-n02,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r3-ecc,candidate16-affine-01-n02,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r3-e,candidate16-affine-01-n02,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r3-ec,candidate16-affine-01-n02,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n02-r3-anchor-s,candidate16-affine-01-n02,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-accept-ecc,candidate16-affine-01-n04,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r1-s,candidate16-affine-01-n04,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r1-e,candidate16-affine-01-n04,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r1-ec,candidate16-affine-01-n04,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r1-ecc,candidate16-affine-01-n04,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r1-anchor-s,candidate16-affine-01-n04,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r2-s,candidate16-affine-01-n04,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r2-ec,candidate16-affine-01-n04,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r2-ecc,candidate16-affine-01-n04,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r2-e,candidate16-affine-01-n04,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r2-anchor-s,candidate16-affine-01-n04,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r3-s,candidate16-affine-01-n04,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r3-ecc,candidate16-affine-01-n04,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r3-e,candidate16-affine-01-n04,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r3-ec,candidate16-affine-01-n04,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-01-n04-r3-anchor-s,candidate16-affine-01-n04,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n01-accept-ecc,candidate16-affine-02-n01,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.153006360167637,16003,events
+candidate16-affine-02-n01-r1-s,candidate16-affine-02-n01,s,2,included,,32.5602252560202,100000,events
+candidate16-affine-02-n01-r1-e,candidate16-affine-02-n01,e,3,included,,32.7312632559333,100000,events
+candidate16-affine-02-n01-r1-ec,candidate16-affine-02-n01,ec,4,included,,33.88681413605809,100000,events
+candidate16-affine-02-n01-r1-ecc,candidate16-affine-02-n01,ecc,5,included,,34.64463782380335,100000,events
+candidate16-affine-02-n01-r1-anchor-s,candidate16-affine-02-n01,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,32.96652884501964,100000,events
+candidate16-affine-02-n01-r2-s,candidate16-affine-02-n01,s,7,included,,32.415526223834604,100000,events
+candidate16-affine-02-n01-r2-ec,candidate16-affine-02-n01,ec,8,included,,35.32323558512144,100000,events
+candidate16-affine-02-n01-r2-ecc,candidate16-affine-02-n01,ecc,9,included,,36.85549810016528,100000,events
+candidate16-affine-02-n01-r2-e,candidate16-affine-02-n01,e,10,included,,32.651122904149815,100000,events
+candidate16-affine-02-n01-r2-anchor-s,candidate16-affine-02-n01,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,32.81649007694796,100000,events
+candidate16-affine-02-n01-r3-s,candidate16-affine-02-n01,s,12,included,,33.71421981300227,100000,events
+candidate16-affine-02-n01-r3-ecc,candidate16-affine-02-n01,ecc,13,included,,36.008516462054104,100000,events
+candidate16-affine-02-n01-r3-e,candidate16-affine-02-n01,e,14,included,,34.28634874103591,100000,events
+candidate16-affine-02-n01-r3-ec,candidate16-affine-02-n01,ec,15,included,,33.50257372809574,100000,events
+candidate16-affine-02-n01-r3-anchor-s,candidate16-affine-02-n01,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,32.60260619199835,100000,events
+candidate16-affine-02-n02-accept-ecc,candidate16-affine-02-n02,accept-ecc,1,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),11.064812235999852,32006,events
+candidate16-affine-02-n02-r1-s,candidate16-affine-02-n02,s,2,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),47.514644774841145,200000,events
+candidate16-affine-02-n02-r1-e,candidate16-affine-02-n02,e,3,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),47.72135375905782,200000,events
+candidate16-affine-02-n02-r1-ec,candidate16-affine-02-n02,ec,4,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),47.72675394802354,200000,events
+candidate16-affine-02-n02-r1-ecc,candidate16-affine-02-n02,ecc,5,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),50.54138513794169,200000,events
+candidate16-affine-02-n02-r1-anchor-s,candidate16-affine-02-n02,anchor-s,6,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),49.58284803107381,200000,events
+candidate16-affine-02-n02-r2-s,candidate16-affine-02-n02,s,7,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),49.53363898280077,200000,events
+candidate16-affine-02-n02-r2-ec,candidate16-affine-02-n02,ec,8,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),48.07845568098128,200000,events
+candidate16-affine-02-n02-r2-ecc,candidate16-affine-02-n02,ecc,9,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),51.00308871897869,200000,events
+candidate16-affine-02-n02-r2-e,candidate16-affine-02-n02,e,10,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),47.96346980985254,200000,events
+candidate16-affine-02-n02-r2-anchor-s,candidate16-affine-02-n02,anchor-s,11,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),47.57063720980659,200000,events
+candidate16-affine-02-n02-r3-s,candidate16-affine-02-n02,s,12,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),51.87968000094406,200000,events
+candidate16-affine-02-n02-r3-ecc,candidate16-affine-02-n02,ecc,13,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),49.514465167885646,200000,events
+candidate16-affine-02-n02-r3-e,candidate16-affine-02-n02,e,14,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),49.53567582904361,200000,events
+candidate16-affine-02-n02-r3-ec,candidate16-affine-02-n02,ec,15,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),48.41560905100778,200000,events
+candidate16-affine-02-n02-r3-anchor-s,candidate16-affine-02-n02,anchor-s,16,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),46.812671459978446,200000,events
+candidate16-affine-02-n04-accept-ecc,candidate16-affine-02-n04,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r1-s,candidate16-affine-02-n04,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r1-e,candidate16-affine-02-n04,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r1-ec,candidate16-affine-02-n04,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r1-ecc,candidate16-affine-02-n04,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r1-anchor-s,candidate16-affine-02-n04,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r2-s,candidate16-affine-02-n04,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r2-ec,candidate16-affine-02-n04,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r2-ecc,candidate16-affine-02-n04,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r2-e,candidate16-affine-02-n04,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r2-anchor-s,candidate16-affine-02-n04,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r3-s,candidate16-affine-02-n04,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r3-ecc,candidate16-affine-02-n04,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r3-e,candidate16-affine-02-n04,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r3-ec,candidate16-affine-02-n04,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-02-n04-r3-anchor-s,candidate16-affine-02-n04,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n01-accept-ecc,candidate16-affine-03-n01,accept-ecc,1,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),9.61090274201706,16003,events
+candidate16-affine-03-n01-r1-s,candidate16-affine-03-n01,s,2,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),40.78476455411874,100000,events
+candidate16-affine-03-n01-r1-e,candidate16-affine-03-n01,e,3,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),34.90298451599665,100000,events
+candidate16-affine-03-n01-r1-ec,candidate16-affine-03-n01,ec,4,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),36.20912811183371,100000,events
+candidate16-affine-03-n01-r1-ecc,candidate16-affine-03-n01,ecc,5,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),35.47253496409394,100000,events
+candidate16-affine-03-n01-r1-anchor-s,candidate16-affine-03-n01,anchor-s,6,excluded,Entire allocation excluded: ValueError('S-anchor drift exceeds 5%'),34.31504871300422,100000,events
+candidate16-affine-03-n01-r2-s,candidate16-affine-03-n01,s,7,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r2-ec,candidate16-affine-03-n01,ec,8,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r2-ecc,candidate16-affine-03-n01,ecc,9,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r2-e,candidate16-affine-03-n01,e,10,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r2-anchor-s,candidate16-affine-03-n01,anchor-s,11,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r3-s,candidate16-affine-03-n01,s,12,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r3-ecc,candidate16-affine-03-n01,ecc,13,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r3-e,candidate16-affine-03-n01,e,14,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r3-ec,candidate16-affine-03-n01,ec,15,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n01-r3-anchor-s,candidate16-affine-03-n01,anchor-s,16,not-run,ValueError('S-anchor drift exceeds 5%'),,,events
+candidate16-affine-03-n02-accept-ecc,candidate16-affine-03-n02,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r1-s,candidate16-affine-03-n02,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r1-e,candidate16-affine-03-n02,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r1-ec,candidate16-affine-03-n02,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r1-ecc,candidate16-affine-03-n02,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r1-anchor-s,candidate16-affine-03-n02,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r2-s,candidate16-affine-03-n02,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r2-ec,candidate16-affine-03-n02,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r2-ecc,candidate16-affine-03-n02,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r2-e,candidate16-affine-03-n02,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r2-anchor-s,candidate16-affine-03-n02,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r3-s,candidate16-affine-03-n02,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r3-ecc,candidate16-affine-03-n02,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r3-e,candidate16-affine-03-n02,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r3-ec,candidate16-affine-03-n02,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n02-r3-anchor-s,candidate16-affine-03-n02,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-accept-ecc,candidate16-affine-03-n04,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r1-s,candidate16-affine-03-n04,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r1-e,candidate16-affine-03-n04,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r1-ec,candidate16-affine-03-n04,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r1-ecc,candidate16-affine-03-n04,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r1-anchor-s,candidate16-affine-03-n04,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r2-s,candidate16-affine-03-n04,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r2-ec,candidate16-affine-03-n04,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r2-ecc,candidate16-affine-03-n04,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r2-e,candidate16-affine-03-n04,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r2-anchor-s,candidate16-affine-03-n04,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r3-s,candidate16-affine-03-n04,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r3-ecc,candidate16-affine-03-n04,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r3-e,candidate16-affine-03-n04,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r3-ec,candidate16-affine-03-n04,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-03-n04-r3-anchor-s,candidate16-affine-03-n04,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-04-n01-accept-ecc,candidate16-affine-04-n01,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.29729631007649,16003,events
+candidate16-affine-04-n01-r1-s,candidate16-affine-04-n01,s,2,included,,33.25467191403732,100000,events
+candidate16-affine-04-n01-r1-e,candidate16-affine-04-n01,e,3,included,,34.51063230098225,100000,events
+candidate16-affine-04-n01-r1-ec,candidate16-affine-04-n01,ec,4,included,,34.961843037977815,100000,events
+candidate16-affine-04-n01-r1-ecc,candidate16-affine-04-n01,ecc,5,included,,37.20256846002303,100000,events
+candidate16-affine-04-n01-r1-anchor-s,candidate16-affine-04-n01,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,33.67272754292935,100000,events
+candidate16-affine-04-n01-r2-s,candidate16-affine-04-n01,s,7,included,,33.15804904815741,100000,events
+candidate16-affine-04-n01-r2-ec,candidate16-affine-04-n01,ec,8,included,,35.87862696801312,100000,events
+candidate16-affine-04-n01-r2-ecc,candidate16-affine-04-n01,ecc,9,included,,35.451018942985684,100000,events
+candidate16-affine-04-n01-r2-e,candidate16-affine-04-n01,e,10,included,,34.11875723092817,100000,events
+candidate16-affine-04-n01-r2-anchor-s,candidate16-affine-04-n01,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,33.05302843404934,100000,events
+candidate16-affine-04-n01-r3-s,candidate16-affine-04-n01,s,12,included,,33.184794455068186,100000,events
+candidate16-affine-04-n01-r3-ecc,candidate16-affine-04-n01,ecc,13,included,,36.54464856907725,100000,events
+candidate16-affine-04-n01-r3-e,candidate16-affine-04-n01,e,14,included,,33.53836649493314,100000,events
+candidate16-affine-04-n01-r3-ec,candidate16-affine-04-n01,ec,15,included,,34.111324975965545,100000,events
+candidate16-affine-04-n01-r3-anchor-s,candidate16-affine-04-n01,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,33.1878637499176,100000,events
+candidate16-affine-04-n02-accept-ecc,candidate16-affine-04-n02,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.268687193049118,32006,events
+candidate16-affine-04-n02-r1-s,candidate16-affine-04-n02,s,2,included,,38.41937829996459,200000,events
+candidate16-affine-04-n02-r1-e,candidate16-affine-04-n02,e,3,included,,37.10779402003391,200000,events
+candidate16-affine-04-n02-r1-ec,candidate16-affine-04-n02,ec,4,included,,39.00983743206598,200000,events
+candidate16-affine-04-n02-r1-ecc,candidate16-affine-04-n02,ecc,5,included,,41.93854587804526,200000,events
+candidate16-affine-04-n02-r1-anchor-s,candidate16-affine-04-n02,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,37.85413515398977,200000,events
+candidate16-affine-04-n02-r2-s,candidate16-affine-04-n02,s,7,included,,38.125303057953715,200000,events
+candidate16-affine-04-n02-r2-ec,candidate16-affine-04-n02,ec,8,included,,40.69014591095038,200000,events
+candidate16-affine-04-n02-r2-ecc,candidate16-affine-04-n02,ecc,9,included,,40.6506486349972,200000,events
+candidate16-affine-04-n02-r2-e,candidate16-affine-04-n02,e,10,included,,37.21721479296684,200000,events
+candidate16-affine-04-n02-r2-anchor-s,candidate16-affine-04-n02,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,38.52604325499851,200000,events
+candidate16-affine-04-n02-r3-s,candidate16-affine-04-n02,s,12,included,,36.9842166150338,200000,events
+candidate16-affine-04-n02-r3-ecc,candidate16-affine-04-n02,ecc,13,included,,43.08115440001711,200000,events
+candidate16-affine-04-n02-r3-e,candidate16-affine-04-n02,e,14,included,,37.69478766201064,200000,events
+candidate16-affine-04-n02-r3-ec,candidate16-affine-04-n02,ec,15,included,,39.223827596055344,200000,events
+candidate16-affine-04-n02-r3-anchor-s,candidate16-affine-04-n02,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,38.57753630698426,200000,events
+candidate16-affine-04-n04-accept-ecc,candidate16-affine-04-n04,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,11.022878370946273,64012,events
+candidate16-affine-04-n04-r1-s,candidate16-affine-04-n04,s,2,included,,38.895641847047955,400000,events
+candidate16-affine-04-n04-r1-e,candidate16-affine-04-n04,e,3,included,,38.66545381202013,400000,events
+candidate16-affine-04-n04-r1-ec,candidate16-affine-04-n04,ec,4,included,,39.66541043994948,400000,events
+candidate16-affine-04-n04-r1-ecc,candidate16-affine-04-n04,ecc,5,included,,41.1840463289991,400000,events
+candidate16-affine-04-n04-r1-anchor-s,candidate16-affine-04-n04,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,38.50263558898587,400000,events
+candidate16-affine-04-n04-r2-s,candidate16-affine-04-n04,s,7,included,,38.364088192000054,400000,events
+candidate16-affine-04-n04-r2-ec,candidate16-affine-04-n04,ec,8,included,,40.75953688798472,400000,events
+candidate16-affine-04-n04-r2-ecc,candidate16-affine-04-n04,ecc,9,included,,41.059366603032686,400000,events
+candidate16-affine-04-n04-r2-e,candidate16-affine-04-n04,e,10,included,,39.06876726899645,400000,events
+candidate16-affine-04-n04-r2-anchor-s,candidate16-affine-04-n04,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,38.11339193402091,400000,events
+candidate16-affine-04-n04-r3-s,candidate16-affine-04-n04,s,12,included,,37.71690827500424,400000,events
+candidate16-affine-04-n04-r3-ecc,candidate16-affine-04-n04,ecc,13,included,,41.33954238798469,400000,events
+candidate16-affine-04-n04-r3-e,candidate16-affine-04-n04,e,14,included,,36.9587751601357,400000,events
+candidate16-affine-04-n04-r3-ec,candidate16-affine-04-n04,ec,15,included,,40.65393018798204,400000,events
+candidate16-affine-04-n04-r3-anchor-s,candidate16-affine-04-n04,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,38.520237803983036,400000,events
+candidate16-affine-05-n01-accept-ecc,candidate16-affine-05-n01,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.816568762995303,16003,events
+candidate16-affine-05-n01-r1-s,candidate16-affine-05-n01,s,2,included,,34.11513683991507,100000,events
+candidate16-affine-05-n01-r1-e,candidate16-affine-05-n01,e,3,included,,33.425261398078874,100000,events
+candidate16-affine-05-n01-r1-ec,candidate16-affine-05-n01,ec,4,included,,34.60582246398553,100000,events
+candidate16-affine-05-n01-r1-ecc,candidate16-affine-05-n01,ecc,5,included,,36.45548214390874,100000,events
+candidate16-affine-05-n01-r1-anchor-s,candidate16-affine-05-n01,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,33.727315342985094,100000,events
+candidate16-affine-05-n01-r2-s,candidate16-affine-05-n01,s,7,included,,34.5416457131505,100000,events
+candidate16-affine-05-n01-r2-ec,candidate16-affine-05-n01,ec,8,included,,34.81025085505098,100000,events
+candidate16-affine-05-n01-r2-ecc,candidate16-affine-05-n01,ecc,9,included,,36.00184152601287,100000,events
+candidate16-affine-05-n01-r2-e,candidate16-affine-05-n01,e,10,included,,34.22158940695226,100000,events
+candidate16-affine-05-n01-r2-anchor-s,candidate16-affine-05-n01,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,33.32728418405168,100000,events
+candidate16-affine-05-n01-r3-s,candidate16-affine-05-n01,s,12,included,,33.09988526604138,100000,events
+candidate16-affine-05-n01-r3-ecc,candidate16-affine-05-n01,ecc,13,included,,36.066050017019734,100000,events
+candidate16-affine-05-n01-r3-e,candidate16-affine-05-n01,e,14,included,,33.0335705250036,100000,events
+candidate16-affine-05-n01-r3-ec,candidate16-affine-05-n01,ec,15,included,,33.97083901613951,100000,events
+candidate16-affine-05-n01-r3-anchor-s,candidate16-affine-05-n01,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,33.36602341989055,100000,events
+candidate16-affine-05-n02-accept-ecc,candidate16-affine-05-n02,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.963690313044935,32006,events
+candidate16-affine-05-n02-r1-s,candidate16-affine-05-n02,s,2,included,,35.86371129681356,200000,events
+candidate16-affine-05-n02-r1-e,candidate16-affine-05-n02,e,3,included,,35.68432843615301,200000,events
+candidate16-affine-05-n02-r1-ec,candidate16-affine-05-n02,ec,4,included,,36.99813204491511,200000,events
+candidate16-affine-05-n02-r1-ecc,candidate16-affine-05-n02,ecc,5,included,,37.858472320018336,200000,events
+candidate16-affine-05-n02-r1-anchor-s,candidate16-affine-05-n02,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,35.26823943015188,200000,events
+candidate16-affine-05-n02-r2-s,candidate16-affine-05-n02,s,7,included,,35.47084745299071,200000,events
+candidate16-affine-05-n02-r2-ec,candidate16-affine-05-n02,ec,8,included,,37.06545697012916,200000,events
+candidate16-affine-05-n02-r2-ecc,candidate16-affine-05-n02,ecc,9,included,,37.40501217008568,200000,events
+candidate16-affine-05-n02-r2-e,candidate16-affine-05-n02,e,10,included,,36.38054269296117,200000,events
+candidate16-affine-05-n02-r2-anchor-s,candidate16-affine-05-n02,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,34.29033809504472,200000,events
+candidate16-affine-05-n02-r3-s,candidate16-affine-05-n02,s,12,included,,35.74764809687622,200000,events
+candidate16-affine-05-n02-r3-ecc,candidate16-affine-05-n02,ecc,13,included,,38.03276003990322,200000,events
+candidate16-affine-05-n02-r3-e,candidate16-affine-05-n02,e,14,included,,34.64065587497316,200000,events
+candidate16-affine-05-n02-r3-ec,candidate16-affine-05-n02,ec,15,included,,36.308612717082724,200000,events
+candidate16-affine-05-n02-r3-anchor-s,candidate16-affine-05-n02,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,34.38687545992434,200000,events
+candidate16-affine-05-n04-accept-ecc,candidate16-affine-05-n04,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.80683554400457,64012,events
+candidate16-affine-05-n04-r1-s,candidate16-affine-05-n04,s,2,included,,36.00021809292957,400000,events
+candidate16-affine-05-n04-r1-e,candidate16-affine-05-n04,e,3,included,,36.026699653826654,400000,events
+candidate16-affine-05-n04-r1-ec,candidate16-affine-05-n04,ec,4,included,,37.472978815902025,400000,events
+candidate16-affine-05-n04-r1-ecc,candidate16-affine-05-n04,ecc,5,included,,38.692163386847824,400000,events
+candidate16-affine-05-n04-r1-anchor-s,candidate16-affine-05-n04,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,35.98567961715162,400000,events
+candidate16-affine-05-n04-r2-s,candidate16-affine-05-n04,s,7,included,,36.55401501012966,400000,events
+candidate16-affine-05-n04-r2-ec,candidate16-affine-05-n04,ec,8,included,,37.650190212065354,400000,events
+candidate16-affine-05-n04-r2-ecc,candidate16-affine-05-n04,ecc,9,included,,38.412021401993115,400000,events
+candidate16-affine-05-n04-r2-e,candidate16-affine-05-n04,e,10,included,,36.150544425006956,400000,events
+candidate16-affine-05-n04-r2-anchor-s,candidate16-affine-05-n04,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,36.31470110701048,400000,events
+candidate16-affine-05-n04-r3-s,candidate16-affine-05-n04,s,12,included,,35.355330277001485,400000,events
+candidate16-affine-05-n04-r3-ecc,candidate16-affine-05-n04,ecc,13,included,,38.07419100400875,400000,events
+candidate16-affine-05-n04-r3-e,candidate16-affine-05-n04,e,14,included,,35.78309853099927,400000,events
+candidate16-affine-05-n04-r3-ec,candidate16-affine-05-n04,ec,15,included,,36.972979843849316,400000,events
+candidate16-affine-05-n04-r3-anchor-s,candidate16-affine-05-n04,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,36.06012846296653,400000,events
+candidate16-affine-06-n01-accept-ecc,candidate16-affine-06-n01,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r1-s,candidate16-affine-06-n01,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r1-e,candidate16-affine-06-n01,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r1-ec,candidate16-affine-06-n01,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r1-ecc,candidate16-affine-06-n01,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r1-anchor-s,candidate16-affine-06-n01,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r2-s,candidate16-affine-06-n01,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r2-ec,candidate16-affine-06-n01,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r2-ecc,candidate16-affine-06-n01,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r2-e,candidate16-affine-06-n01,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r2-anchor-s,candidate16-affine-06-n01,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r3-s,candidate16-affine-06-n01,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r3-ecc,candidate16-affine-06-n01,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r3-e,candidate16-affine-06-n01,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r3-ec,candidate16-affine-06-n01,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n01-r3-anchor-s,candidate16-affine-06-n01,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-accept-ecc,candidate16-affine-06-n02,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r1-s,candidate16-affine-06-n02,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r1-e,candidate16-affine-06-n02,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r1-ec,candidate16-affine-06-n02,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r1-ecc,candidate16-affine-06-n02,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r1-anchor-s,candidate16-affine-06-n02,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r2-s,candidate16-affine-06-n02,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r2-ec,candidate16-affine-06-n02,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r2-ecc,candidate16-affine-06-n02,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r2-e,candidate16-affine-06-n02,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r2-anchor-s,candidate16-affine-06-n02,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r3-s,candidate16-affine-06-n02,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r3-ecc,candidate16-affine-06-n02,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r3-e,candidate16-affine-06-n02,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r3-ec,candidate16-affine-06-n02,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n02-r3-anchor-s,candidate16-affine-06-n02,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-accept-ecc,candidate16-affine-06-n04,accept-ecc,1,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r1-s,candidate16-affine-06-n04,s,2,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r1-e,candidate16-affine-06-n04,e,3,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r1-ec,candidate16-affine-06-n04,ec,4,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r1-ecc,candidate16-affine-06-n04,ecc,5,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r1-anchor-s,candidate16-affine-06-n04,anchor-s,6,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r2-s,candidate16-affine-06-n04,s,7,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r2-ec,candidate16-affine-06-n04,ec,8,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r2-ecc,candidate16-affine-06-n04,ecc,9,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r2-e,candidate16-affine-06-n04,e,10,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r2-anchor-s,candidate16-affine-06-n04,anchor-s,11,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r3-s,candidate16-affine-06-n04,s,12,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r3-ecc,candidate16-affine-06-n04,ecc,13,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r3-e,candidate16-affine-06-n04,e,14,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r3-ec,candidate16-affine-06-n04,ec,15,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-06-n04-r3-anchor-s,candidate16-affine-06-n04,anchor-s,16,not-run,Prepared but never submitted; no measured result.,,,events
+candidate16-affine-07-n01-accept-ecc,candidate16-affine-07-n01,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,9.777874954976141,16003,events
+candidate16-affine-07-n01-r1-s,candidate16-affine-07-n01,s,2,included,,33.12023123097606,100000,events
+candidate16-affine-07-n01-r1-e,candidate16-affine-07-n01,e,3,included,,33.13314575678669,100000,events
+candidate16-affine-07-n01-r1-ec,candidate16-affine-07-n01,ec,4,included,,33.86790796299465,100000,events
+candidate16-affine-07-n01-r1-ecc,candidate16-affine-07-n01,ecc,5,included,,35.03039825591259,100000,events
+candidate16-affine-07-n01-r1-anchor-s,candidate16-affine-07-n01,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,33.50170501298271,100000,events
+candidate16-affine-07-n01-r2-s,candidate16-affine-07-n01,s,7,included,,33.97372090886347,100000,events
+candidate16-affine-07-n01-r2-ec,candidate16-affine-07-n01,ec,8,included,,33.92332282010466,100000,events
+candidate16-affine-07-n01-r2-ecc,candidate16-affine-07-n01,ecc,9,included,,34.98649051808752,100000,events
+candidate16-affine-07-n01-r2-e,candidate16-affine-07-n01,e,10,included,,33.03542171814479,100000,events
+candidate16-affine-07-n01-r2-anchor-s,candidate16-affine-07-n01,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,32.93608243390918,100000,events
+candidate16-affine-07-n01-r3-s,candidate16-affine-07-n01,s,12,included,,33.48967353790067,100000,events
+candidate16-affine-07-n01-r3-ecc,candidate16-affine-07-n01,ecc,13,included,,35.67011956311762,100000,events
+candidate16-affine-07-n01-r3-e,candidate16-affine-07-n01,e,14,included,,32.97570635797456,100000,events
+candidate16-affine-07-n01-r3-ec,candidate16-affine-07-n01,ec,15,included,,34.769115418195724,100000,events
+candidate16-affine-07-n01-r3-anchor-s,candidate16-affine-07-n01,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,33.66003076499328,100000,events
+candidate16-affine-07-n02-accept-ecc,candidate16-affine-07-n02,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,9.949772837106138,32006,events
+candidate16-affine-07-n02-r1-s,candidate16-affine-07-n02,s,2,included,,34.375967372907326,200000,events
+candidate16-affine-07-n02-r1-e,candidate16-affine-07-n02,e,3,included,,34.81088623404503,200000,events
+candidate16-affine-07-n02-r1-ec,candidate16-affine-07-n02,ec,4,included,,35.78088239883073,200000,events
+candidate16-affine-07-n02-r1-ecc,candidate16-affine-07-n02,ecc,5,included,,36.77725907112472,200000,events
+candidate16-affine-07-n02-r1-anchor-s,candidate16-affine-07-n02,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,35.31513405498117,200000,events
+candidate16-affine-07-n02-r2-s,candidate16-affine-07-n02,s,7,included,,33.91171997017227,200000,events
+candidate16-affine-07-n02-r2-ec,candidate16-affine-07-n02,ec,8,included,,35.81952937110327,200000,events
+candidate16-affine-07-n02-r2-ecc,candidate16-affine-07-n02,ecc,9,included,,36.96073457901366,200000,events
+candidate16-affine-07-n02-r2-e,candidate16-affine-07-n02,e,10,included,,34.57850861712359,200000,events
+candidate16-affine-07-n02-r2-anchor-s,candidate16-affine-07-n02,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,34.83885823795572,200000,events
+candidate16-affine-07-n02-r3-s,candidate16-affine-07-n02,s,12,included,,34.33472756110132,200000,events
+candidate16-affine-07-n02-r3-ecc,candidate16-affine-07-n02,ecc,13,included,,37.95766012300737,200000,events
+candidate16-affine-07-n02-r3-e,candidate16-affine-07-n02,e,14,included,,34.30092794005759,200000,events
+candidate16-affine-07-n02-r3-ec,candidate16-affine-07-n02,ec,15,included,,36.724194461945444,200000,events
+candidate16-affine-07-n02-r3-anchor-s,candidate16-affine-07-n02,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,34.25444543012418,200000,events
+candidate16-affine-07-n04-accept-ecc,candidate16-affine-07-n04,accept-ecc,1,diagnostic,Acceptance or S anchor; outside primary medians.,10.097871927078813,64012,events
+candidate16-affine-07-n04-r1-s,candidate16-affine-07-n04,s,2,included,,35.33987740892917,400000,events
+candidate16-affine-07-n04-r1-e,candidate16-affine-07-n04,e,3,included,,35.23650928307325,400000,events
+candidate16-affine-07-n04-r1-ec,candidate16-affine-07-n04,ec,4,included,,36.02960999798961,400000,events
+candidate16-affine-07-n04-r1-ecc,candidate16-affine-07-n04,ecc,5,included,,37.28499324992299,400000,events
+candidate16-affine-07-n04-r1-anchor-s,candidate16-affine-07-n04,anchor-s,6,diagnostic,Acceptance or S anchor; outside primary medians.,35.622622593073174,400000,events
+candidate16-affine-07-n04-r2-s,candidate16-affine-07-n04,s,7,included,,33.975204572081566,400000,events
+candidate16-affine-07-n04-r2-ec,candidate16-affine-07-n04,ec,8,included,,37.504406882915646,400000,events
+candidate16-affine-07-n04-r2-ecc,candidate16-affine-07-n04,ecc,9,included,,38.027812296990305,400000,events
+candidate16-affine-07-n04-r2-e,candidate16-affine-07-n04,e,10,included,,34.94659466086887,400000,events
+candidate16-affine-07-n04-r2-anchor-s,candidate16-affine-07-n04,anchor-s,11,diagnostic,Acceptance or S anchor; outside primary medians.,35.19687271211296,400000,events
+candidate16-affine-07-n04-r3-s,candidate16-affine-07-n04,s,12,included,,35.494487361982465,400000,events
+candidate16-affine-07-n04-r3-ecc,candidate16-affine-07-n04,ecc,13,included,,38.25525527005084,400000,events
+candidate16-affine-07-n04-r3-e,candidate16-affine-07-n04,e,14,included,,35.588620574213564,400000,events
+candidate16-affine-07-n04-r3-ec,candidate16-affine-07-n04,ec,15,included,,36.26575731812045,400000,events
+candidate16-affine-07-n04-r3-anchor-s,candidate16-affine-07-n04,anchor-s,16,diagnostic,Acceptance or S anchor; outside primary medians.,35.0527018699795,400000,events

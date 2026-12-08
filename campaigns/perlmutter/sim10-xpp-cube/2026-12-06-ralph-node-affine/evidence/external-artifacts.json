@@ -1,0 +1,14 @@
+{
+  "owner": "monarin",
+  "site": "NERSC Perlmutter",
+  "access": "NERSC account and filesystem permissions required; local paths are not public links.",
+  "retention": "Existing scratch artifacts are currently retained; long-term durability is not guaranteed. No deletion or raw-data export is authorized by publication.",
+  "campaign_repository": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204",
+  "loop_run": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/ralph-xpp-pm16-runs/20261205T182951.567469Z",
+  "raw_reports": "Individual report/audit paths, sizes and SHA256 are indexed in sample-provenance.json; input identities in configuration.json; runtime build receipts in source-changes.json.",
+  "limitations": [
+    "No full raw log, install, source bundle or dataset archive in this repository.",
+    "Source SHA availability is declared separately; numerical replay needs only this compact record.",
+    "Amanda upstream repository reference awaits confirmation; no upstream identity is invented."
+  ]
+}

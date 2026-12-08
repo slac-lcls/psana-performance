@@ -1,0 +1,194 @@
+[
+  {
+    "id": "control16-01-n01",
+    "nodes": 1,
+    "runtime": "runtime-control",
+    "harness": "harness-da42e3c0d3ad",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "control16-01-n02",
+    "nodes": 2,
+    "runtime": "runtime-control",
+    "harness": "harness-da42e3c0d3ad",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "control16-01-n04",
+    "nodes": 4,
+    "runtime": "runtime-control",
+    "harness": "harness-da42e3c0d3ad",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-01-n01",
+    "nodes": 1,
+    "runtime": "runtime-v1",
+    "harness": "harness-c297f10a5b43",
+    "execution": "failed",
+    "note": "ValueError('S-anchor drift exceeds 5%')"
+  },
+  {
+    "id": "candidate16-affine-01-n02",
+    "nodes": 2,
+    "runtime": "runtime-v1",
+    "harness": "harness-c297f10a5b43",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-01-n04",
+    "nodes": 4,
+    "runtime": "runtime-v1",
+    "harness": "harness-c297f10a5b43",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-02-n01",
+    "nodes": 1,
+    "runtime": "runtime-v1",
+    "harness": "harness-515ad70c8124",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-02-n02",
+    "nodes": 2,
+    "runtime": "runtime-v1",
+    "harness": "harness-515ad70c8124",
+    "execution": "failed",
+    "note": "ValueError('S-anchor drift exceeds 5%')"
+  },
+  {
+    "id": "candidate16-affine-02-n04",
+    "nodes": 4,
+    "runtime": "runtime-v1",
+    "harness": "harness-515ad70c8124",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-03-n01",
+    "nodes": 1,
+    "runtime": "runtime-v2",
+    "harness": "harness-d148c801a1b1",
+    "execution": "failed",
+    "note": "ValueError('S-anchor drift exceeds 5%')"
+  },
+  {
+    "id": "candidate16-affine-03-n02",
+    "nodes": 2,
+    "runtime": "runtime-v2",
+    "harness": "harness-d148c801a1b1",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-03-n04",
+    "nodes": 4,
+    "runtime": "runtime-v2",
+    "harness": "harness-d148c801a1b1",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-04-n01",
+    "nodes": 1,
+    "runtime": "runtime-v2",
+    "harness": "harness-76a158c6cf5b",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-04-n02",
+    "nodes": 2,
+    "runtime": "runtime-v2",
+    "harness": "harness-76a158c6cf5b",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-04-n04",
+    "nodes": 4,
+    "runtime": "runtime-v2",
+    "harness": "harness-76a158c6cf5b",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-05-n01",
+    "nodes": 1,
+    "runtime": "runtime-v3",
+    "harness": "harness-5a89cb43ee77",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-05-n02",
+    "nodes": 2,
+    "runtime": "runtime-v3",
+    "harness": "harness-5a89cb43ee77",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-05-n04",
+    "nodes": 4,
+    "runtime": "runtime-v3",
+    "harness": "harness-5a89cb43ee77",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-06-n01",
+    "nodes": 1,
+    "runtime": "runtime-v4-unsubmitted",
+    "harness": "harness-06a6532be36d",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-06-n02",
+    "nodes": 2,
+    "runtime": "runtime-v4-unsubmitted",
+    "harness": "harness-06a6532be36d",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-06-n04",
+    "nodes": 4,
+    "runtime": "runtime-v4-unsubmitted",
+    "harness": "harness-06a6532be36d",
+    "execution": "not-performed",
+    "note": "Prepared but never submitted; no measured result."
+  },
+  {
+    "id": "candidate16-affine-07-n01",
+    "nodes": 1,
+    "runtime": "runtime-v4b",
+    "harness": "harness-863395107c17",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-07-n02",
+    "nodes": 2,
+    "runtime": "runtime-v4b",
+    "harness": "harness-863395107c17",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  },
+  {
+    "id": "candidate16-affine-07-n04",
+    "nodes": 4,
+    "runtime": "runtime-v4b",
+    "harness": "harness-863395107c17",
+    "execution": "complete",
+    "note": "Collection and scheduler gates passed."
+  }
+]

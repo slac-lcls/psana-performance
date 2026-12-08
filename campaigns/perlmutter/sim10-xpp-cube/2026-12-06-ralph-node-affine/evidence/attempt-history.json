@@ -1,0 +1,699 @@
+[
+  {
+    "cohort": "control16-01-n01",
+    "version": "control",
+    "job": "62701086",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/plan.json",
+      "bytes": 6536,
+      "sha256": "335a2aa9a769b08e7ea4a6127d9fdfac611a072e6175289ae9617fd432860f39"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001704"
+    ]
+  },
+  {
+    "cohort": "control16-01-n02",
+    "version": "control",
+    "job": "62703255",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/plan.json",
+      "bytes": 6542,
+      "sha256": "2de18217e96365435179db067c25101c70d93db4b04b851735ce42d9c3209ed6"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001093",
+      "nid001140"
+    ]
+  },
+  {
+    "cohort": "control16-01-n04",
+    "version": "control",
+    "job": "62706024",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/plan.json",
+      "bytes": 6559,
+      "sha256": "8e62c3af078191a9aa0a7e054906ad650740fc326f4ea5394300e257e2c5bacf"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001829",
+      "nid003036",
+      "nid003037",
+      "nid003040"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-01-n01",
+    "version": "v1",
+    "job": "62713058",
+    "execution": "failed",
+    "reason": "ValueError('S-anchor drift exceeds 5%')",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/plan.json",
+      "bytes": 154970,
+      "sha256": "014cdf40fd464d233fbf00e780a1242b19f4343cfb6e3104eac24d89f4a9434e"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid003176"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-01-n02",
+    "version": "v1",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/plan.json",
+      "bytes": 154976,
+      "sha256": "74b754feca5c104bc36a8246d92199f4be0afa9d2c9f0edbbc49b93de3b62b96"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-01-n04",
+    "version": "v1",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/plan.json",
+      "bytes": 154993,
+      "sha256": "d780588ccea9e0cbfe67781968aec36da863302275720d7f1aae452b720e4ae2"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-02-n01",
+    "version": "v1",
+    "job": "62713993",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/plan.json",
+      "bytes": 154970,
+      "sha256": "540378ef1d3ac3cba4c15cb63d688977ad345f08a5b5b9ef14c09c43f5bf10cf"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid002692"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-02-n02",
+    "version": "v1",
+    "job": "62714954",
+    "execution": "failed",
+    "reason": "ValueError('S-anchor drift exceeds 5%')",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/plan.json",
+      "bytes": 154976,
+      "sha256": "0b5c4f78bb9bcd2e9f21557364dd1227802275eb0e692446e4a5f906ee616b02"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid003345",
+      "nid003348"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-02-n04",
+    "version": "v1",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/plan.json",
+      "bytes": 154993,
+      "sha256": "5d43f73d42b84c2d9db38cddae51951dc4f0d0193237dae5941d2fcbcb97cd72"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-03-n01",
+    "version": "v2",
+    "job": "62717241",
+    "execution": "failed",
+    "reason": "ValueError('S-anchor drift exceeds 5%')",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/plan.json",
+      "bytes": 154979,
+      "sha256": "c5d0ac2ce792546fb8dad26527462283d907c140abf4d8a46439eb8d92535621"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001049"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-03-n02",
+    "version": "v2",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/plan.json",
+      "bytes": 154985,
+      "sha256": "3437ccb02479edfb2a4944b0d71ecf7a15378ebe40ee49f960f33aa926f4e652"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-03-n04",
+    "version": "v2",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/plan.json",
+      "bytes": 155002,
+      "sha256": "0956bc5187295bb8b244fb2fc4961f3d94d96e2b2aa46afb8c050bf88d0e4cf0"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-04-n01",
+    "version": "v2",
+    "job": "62718204",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/plan.json",
+      "bytes": 154979,
+      "sha256": "28b209e7c823bf0168989760d9c0537702dee025bfbf51f1dbdea1dda7869f05"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001260"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-04-n02",
+    "version": "v2",
+    "job": "62720487",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/plan.json",
+      "bytes": 154985,
+      "sha256": "e4862145260612cb1c643e6bf384154d86d0de66a8f39a04b345515ab9f3dd91"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001012",
+      "nid001013"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-04-n04",
+    "version": "v2",
+    "job": "62723024",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/plan.json",
+      "bytes": 155002,
+      "sha256": "3f3cd5d8822a8fb7fbc7b56f10681822b8ad45beec4555972f03ae71126794b1"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001685",
+      "nid001753",
+      "nid001756",
+      "nid001757"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-05-n01",
+    "version": "v3",
+    "job": "62726158",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/plan.json",
+      "bytes": 154979,
+      "sha256": "54208922576975dcb6d4eb5112404ddd9cd7e0d6cfd6cf8c007220e00a3fac37"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001157"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-05-n02",
+    "version": "v3",
+    "job": "62727706",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/plan.json",
+      "bytes": 154985,
+      "sha256": "d866a53151e50c76524fdc941e49f87bd4c6ea951954b8375a73f5ce074e6e68"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001300",
+      "nid001301"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-05-n04",
+    "version": "v3",
+    "job": "62729506",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/plan.json",
+      "bytes": 155002,
+      "sha256": "88c2b39a210d1b920017860bc4dbb59237f5e6bc7134e4790615dadca1bad9d7"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid001676",
+      "nid001677",
+      "nid003377",
+      "nid003380"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-06-n01",
+    "version": "v4-unsubmitted",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/plan.json",
+      "bytes": 154979,
+      "sha256": "a55a084030bed7009e8adff7c05b42c7902fc6570e6ad37f2ef7d8b2ea2e77d1"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-06-n02",
+    "version": "v4-unsubmitted",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/plan.json",
+      "bytes": 154985,
+      "sha256": "f52bbb8eae392be0892e1bb00239754c6ccdfb117be9b4b6dfa947f18e1bbfc2"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-06-n04",
+    "version": "v4-unsubmitted",
+    "job": null,
+    "execution": "not-performed",
+    "reason": "Prepared but never submitted; no measured result.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/plan.json",
+      "bytes": 155002,
+      "sha256": "de02746fb165ad1ccd583813aec306ed900f34a3d533b0cfff85dda27a75d665"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": []
+  },
+  {
+    "cohort": "candidate16-affine-07-n01",
+    "version": "v4b",
+    "job": "62733100",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/plan.json",
+      "bytes": 154982,
+      "sha256": "9cff001c1ba415d22862daccd504e7069ebcb1fd18c9942e0eed1cae1cb80131"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid003104"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-07-n02",
+    "version": "v4b",
+    "job": "62734401",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/plan.json",
+      "bytes": 154988,
+      "sha256": "0fc7dc417d73b680ebf2695570f9baf5d4aabee859c3495c3b907f27343311a9"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid002425",
+      "nid003308"
+    ]
+  },
+  {
+    "cohort": "candidate16-affine-07-n04",
+    "version": "v4b",
+    "job": "62735768",
+    "execution": "complete",
+    "reason": "Collection and scheduler gates passed.",
+    "source_directory": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04",
+    "plan": {
+      "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/plan.json",
+      "bytes": 155005,
+      "sha256": "bc20dc2cbe0ab87dc372351e1741a5074f6d3ac7af6151bd84bc186086c44bbd"
+    },
+    "configuration": {
+      "name": "pm16-b50-c25-v1",
+      "bds_per_node": 16,
+      "gpus_per_node": 4,
+      "bds_per_gpu": 4,
+      "batch": 50,
+      "bins": 25,
+      "active_bins": 24,
+      "framework_gib": 2,
+      "readers": 4,
+      "streams": 1,
+      "cpu_policy": "four-bds-share-12-physical-cores-per-gpu-v1"
+    },
+    "hosts": [
+      "nid002544",
+      "nid002545",
+      "nid002548",
+      "nid002549"
+    ]
+  }
+]
