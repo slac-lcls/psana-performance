@@ -56,6 +56,10 @@
     {
       "id": "perlmutter-sim10-io-decoupling-20261128",
       "manifest": "campaigns/perlmutter/sim10-staging/2026-11-28-io-decoupling/manifest.json"
+    },
+    {
+      "id": "perlmutter-ralph-node-affine-20261206",
+      "manifest": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/manifest.json"
     }
   ]
 }

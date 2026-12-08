@@ -1,0 +1,855 @@
+{
+  "scope": "Frozen setup-file receipts for each prepared cohort; execution settings are in runtime.sh/runner.py and submission flags in launch-command.json. Missing launch-command on unsubmitted cohorts is expected.",
+  "cohorts": [
+    {
+      "cohort": "control16-01-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/bundle/runtime.sh",
+          "bytes": 1802,
+          "sha256": "fa3413704c0c3f9d4680499fb4e1f00fea2a1796146c5772b2657e4fd996170c"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/launch-command.json",
+          "bytes": 928,
+          "sha256": "e1f3fd946b5444e5e4ccb596eba48005100d74247c46101d464a3246c2a7408f"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "control16-01-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/bundle/runtime.sh",
+          "bytes": 1802,
+          "sha256": "fa3413704c0c3f9d4680499fb4e1f00fea2a1796146c5772b2657e4fd996170c"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/launch-command.json",
+          "bytes": 928,
+          "sha256": "1dd74169172ce17d21abb71472b173513a8b286f381e0df70f965d31bb22b43b"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "control16-01-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/bundle/runtime.sh",
+          "bytes": 1802,
+          "sha256": "fa3413704c0c3f9d4680499fb4e1f00fea2a1796146c5772b2657e4fd996170c"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/launch-command.json",
+          "bytes": 928,
+          "sha256": "d49a0e9611f2dcd23642281145b63be854f21fc657280a42eb4d5b5322c80101"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/control16-01/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-01-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "71e8a9575da0b602e3641570c1a111174579626b974c929692f9eb68634f90dc"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-01-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "c9ac1069c8d72e97545c47535a13852f372126d42ab2e6037679272cae8540b6"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-01-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "5b5c504ce123234a3ec874e696dbfc33adc3b3970cc7bd89b1ee8048bc76ca78"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-01/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-02-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "f12159ff9b3e84c9735a76415277c0c01d20e21a1992355fe89fcc2ce76182a2"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-02-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "4d4d250efb89c87a5ac5f8d5a145a339c91e01f751410b2ec10947f924f5c54e"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-02-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/bundle/runtime.sh",
+          "bytes": 1760,
+          "sha256": "df279ff4e50b2ecd76203fff094cb03dd945bf79de9f656c6d070f1cb61eaae9"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "80fbdae4374f7202c9fa2537b11de1751078bf7144d08e419c8eda5797203afc"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-02/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-03-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "dcd04c1c93fc868e69493626ad29cefedbaf452bc3b068ab85f0bf40e8195585"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-03-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "c6c5973ddc72ca563383f74bad73e6714af3965696f1a8af94ebbea666f11cb4"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-03-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "6dff76783c4c141f038ded13923a411f8a76d30ace306028ad06ff55e9e7f136"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-03/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-04-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "85dd51ff35755bf503f38c0b17c501f1a01a6a0eb3210eaa4457ea4aae3777fc"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-04-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "032007ce3e8b8b4eeb664feb2c679708d330f9ec428a2da00834eed0f9131acc"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-04-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "f707503bf1b7f4b5eaeb487e985070d777010453c387c86accb6931e1df4e2df"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "0c14e5dd95040754d3a75b9f10d9277c822deadcce54f1160f00b4ba68c67b28"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-04/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-05-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "9323097be10395173ecede5bff47c50fd133140296ba2de3d5447ea882963dbe"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "67888fb1fc8800c8a4fe9754f6b54474ac428201678ab8852fc8b9d57b9a49eb"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-05-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "9323097be10395173ecede5bff47c50fd133140296ba2de3d5447ea882963dbe"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "22ad02675626da9fa18b7ef54cd832f6371473f71b0590c9b5b304e92e2ecd49"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-05-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "9323097be10395173ecede5bff47c50fd133140296ba2de3d5447ea882963dbe"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "ab3234d215d5f815ab660027f070744bddc0b8f5e93a033e10a3182b7df4b590"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-05/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-06-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "3129f11d698c4d901f4650b8d301ac282a2c7e255f7e4887bca46b3f4afe7dac"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "1cd5dca52d23b9fca6e09136efc8835b17d8b33ff626815011ecad83b1b51737"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-06-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "3129f11d698c4d901f4650b8d301ac282a2c7e255f7e4887bca46b3f4afe7dac"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "384c366fd6b9ef7ac1b64de89e1cf4e6229cd23c017edacb588df1592fc78246"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-06-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/bundle/runtime.sh",
+          "bytes": 1766,
+          "sha256": "3129f11d698c4d901f4650b8d301ac282a2c7e255f7e4887bca46b3f4afe7dac"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "71d5c26d48cb94a77ec34b52294a8187375b689775492d358419fb6006a0d44b"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-06/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-07-n01",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/bundle/runtime.sh",
+          "bytes": 1768,
+          "sha256": "f14cf1be4e27d1d7f2d868a8b81d49cd777b2b42cf06d14db847338181168a7f"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/launch-command.json",
+          "bytes": 964,
+          "sha256": "d74fa956daef41425d6656f6e01fad91f47dc4437c9863b791d434049e17e9df"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n01/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-07-n02",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/bundle/runtime.sh",
+          "bytes": 1768,
+          "sha256": "f14cf1be4e27d1d7f2d868a8b81d49cd777b2b42cf06d14db847338181168a7f"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/launch-command.json",
+          "bytes": 964,
+          "sha256": "aac868fb16825460d50313876fc1baafe3a10a32a92c3e6a4d6ed7e1bc0e62cf"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n02/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    },
+    {
+      "cohort": "candidate16-affine-07-n04",
+      "files": {
+        "bundle/runtime.sh": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/bundle/runtime.sh",
+          "bytes": 1768,
+          "sha256": "f14cf1be4e27d1d7f2d868a8b81d49cd777b2b42cf06d14db847338181168a7f"
+        },
+        "bundle/runner.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/bundle/runner.py",
+          "bytes": 20473,
+          "sha256": "988ab68ae36ed1c20656fea079716f920b7d7b98e0ca4098832608fb6a15054c"
+        },
+        "bundle/config16.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/bundle/config16.py",
+          "bytes": 466,
+          "sha256": "843a14941dda7651ff74154fcd14b9be03bc7468e343ec987fb9b46e512712f0"
+        },
+        "bundle/launch_steps.py": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/bundle/launch_steps.py",
+          "bytes": 1494,
+          "sha256": "020e06ed835575d594b6dd977e3cd3b15dbabca6faf4f9538274f1647a188ae9"
+        },
+        "launch-command.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/launch-command.json",
+          "bytes": 964,
+          "sha256": "1b2fa6ed6e6be7c88ba9b750ea30c75b19d887a72c4ea8cd39815952c848efaa"
+        },
+        "bundle/dependency-pins.json": {
+          "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/pm/runs/candidate16-affine-07/weak-n04/bundle/dependency-pins.json",
+          "bytes": 39790,
+          "sha256": "0869a9399cc1b856858e40732a43a29cf258917e799059a2498d127b223ed25f"
+        }
+      }
+    }
+  ],
+  "prompt": {
+    "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/ralph/XPP_PM_PROMPT.md",
+    "bytes": 3892,
+    "sha256": "8512902b4ecdf9487f605422009ae4612983059ffeb75919f4bb8e5762ba8de9"
+  },
+  "journal": {
+    "path": "/pscratch/sd/m/monarin/agent-work/psana-gpu-kernel-campaign/xpp-cube-pm16-20261204/ralph/XPP_PM_PROGRESS.md",
+    "bytes": 39124,
+    "sha256": "b56b761189fd5c67a60257b07dcc98ec5278c6e998518190907403461f108a70"
+  }
+}

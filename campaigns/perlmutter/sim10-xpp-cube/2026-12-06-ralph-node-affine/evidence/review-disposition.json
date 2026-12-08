@@ -1,0 +1,24 @@
+{
+  "reviewed_commit": "5402978b229a3e524a9d774e8b7b1328b657a9af",
+  "verdict": "pass",
+  "closed": [
+    "PR2-001",
+    "PR2-002",
+    "PR2-003",
+    "PR2-004",
+    "PR2-006"
+  ],
+  "deferred": [
+    {
+      "id": "PR2-005",
+      "blocking": false,
+      "reason": "Explicit unconfirmed attribution accepted by reviewer; add confirmed upstream author/repository/revision in a future correction."
+    }
+  ],
+  "validation": {
+    "unit_tests_passed": 80,
+    "all_campaigns_checked": 15,
+    "scope": "Offline inventory, declared provenance and numerical replay; no new native workload acceptance."
+  },
+  "evidence_commit_note": "This subsequent commit records actual review evidence and lifecycle only; it does not change the reviewed samples, analysis, recipe or scientific claims."
+}
