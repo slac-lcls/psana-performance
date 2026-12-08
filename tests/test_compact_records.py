@@ -1,4 +1,5 @@
 """Compact publication integrity/arithmetic tests; no native workload execution."""
+import copy
 import csv
 import hashlib
 import json
@@ -173,3 +174,59 @@ class CompactTests(unittest.TestCase):
         result = check_records.check(fixture.root)
         self.assertEqual(result['campaigns'], 2)
         self.assertEqual(result['legacy_replay']['status'], 'pass')
+
+    def test_complete_cohort_needs_sample_rows(self):
+        self.rows=[];self.summary=dict(groups=[],comparisons=[])
+        self.dump('summary.json',self.summary)
+        self.reject_samples('complete cohort missing sample rows')
+
+    def test_unrun_cohort_can_have_empty_table(self):
+        self.cohorts[0]['execution']='not-performed';self.dump('cohorts.json',self.cohorts)
+        self.rows=[];self.write_samples();self.dump('summary.json',dict(groups=[],comparisons=[]))
+        self.refresh();self.assertEqual(self.check()['samples'],0)
+
+    def test_other_arithmetic_rejections(self):
+        original=copy.deepcopy(self.summary)
+        for key in ('median_seconds','cv_rate','ratio'):
+            with self.subTest(key=key):
+                bad=copy.deepcopy(original)
+                if key=='ratio':bad['comparisons'][0][key]=2.0
+                else:bad['groups'][0][key]=999.0
+                self.dump('summary.json',bad);self.refresh()
+                with self.assertRaisesRegex(ValueError,'numerical mismatch'):self.check()
+
+    def test_single_sample_cannot_claim_zero_cv(self):
+        self.rows=self.rows[:1];self.write_samples()
+        self.summary['groups']=calculate(load_samples(self.d/'evidence/samples.csv',{'c1':self.cohorts[0]}))
+        self.summary['groups'][0]['cv_rate']=0
+        self.dump('summary.json',self.summary);self.refresh()
+        with self.assertRaisesRegex(ValueError,'single-sample CV must be null'):self.check()
+
+    def test_reordered_or_extra_groups(self):
+        self.rows[0]['case']='ec';self.write_samples()
+        groups=calculate(load_samples(self.d/'evidence/samples.csv',{'c1':self.cohorts[0]}))
+        for bad,pattern in [(list(reversed(groups)),'membership'),(groups+groups[:1],'coverage')]:
+            with self.subTest(pattern=pattern):
+                self.summary['groups']=bad;self.dump('summary.json',self.summary);self.refresh()
+                with self.assertRaisesRegex(ValueError,pattern):self.check()
+
+    def test_comparison_unit_mismatch(self):
+        self.rows[0].update(case='bytes',unit='bytes');self.write_samples()
+        self.summary['groups']=calculate(load_samples(self.d/'evidence/samples.csv',{'c1':self.cohorts[0]}))
+        self.summary['comparisons'][0]['numerator']['case']='bytes'
+        self.dump('summary.json',self.summary);self.refresh()
+        with self.assertRaisesRegex(ValueError,'comparison unit mismatch'):self.check()
+
+    def test_indexed_file_outside_allowed_layout(self):
+        (self.d/'unapproved.txt').write_text('not evidence');self.refresh()
+        with self.assertRaisesRegex(ValueError,'compact files must be report, recipe or evidence'):self.check()
+
+    def test_duplicate_references(self):
+        self.record['samples']=self.record['report']
+        with self.assertRaisesRegex(ValueError,'compact references must be distinct'):self.check()
+
+    def test_indexed_evidence_outside_campaign(self):
+        outside=self.root/'outside.json';outside.write_text('{}')
+        self.record['files'].append(dict(path='outside.json',bytes=2,sha256=hashlib.sha256(b'{}').hexdigest()))
+        self.record['configuration']='outside.json'
+        with self.assertRaisesRegex(ValueError,'compact file outside record'):self.check()

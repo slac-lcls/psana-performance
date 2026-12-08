@@ -1,0 +1,47 @@
+{
+  "reviewed_commit": "7e994f8cde8e119bea2afb825453e56af86e70a6",
+  "verdict": "pass",
+  "summary": "The compact_campaign format is a separate, opt-in record type. check() in tools/check_records.py dispatches it, and the legacy and bundled 'campaign' validation paths are unchanged, so existing behaviour is preserved. The coordinator-supplied run shows all 71 tests passing and the checker passing (14 campaigns, legacy replay pass). check_compact enforces an exact field set, the site/workload directory placement, the four lifecycle axes, target status and criteria, and source pins as a full SHA plus an availability label and note. Local-only and unavailable sources are allowed with an honest note, as the scope requires. File inventory and containment are checked in four ways: path_in rejects '..', absolute paths and symlinked parents; inventory paths must be canonical with no duplicates; every file in the directory must be listed in the inventory; and any symlink fails. Samples are checked for an exact CSV header, unique IDs, unique (cohort, order) pairs, finite positive measurements, a reason on every non-included row, no rate on failed or not-run rows, and included rows only from complete cohorts. The summary is recomputed from all included rows, with membership and order compared exactly, so an included sample cannot be silently dropped. Medians, CV (null for a single sample) and comparison ratios are checked against tolerances. The docs describe the same contract as the code and say plainly that a checker pass does not mean scientific acceptance. I found no blocking issues. Three non-blocking observations are listed in findings.",
+  "checks": [
+    "Read tools/compact_records.py in full: exact field set, placement, lifecycle, target, sources, inventory, symlink and unlisted-file checks, references kept distinct and inside evidence/, cohort validation, sample-row validation, and the median-rate-v1 recomputation with group and comparison checks.",
+    "Read tools/check_records.py in full: path_in and hashed_file containment, catalog dispatch for the new compact_campaign type, and legacy/campaign checks left as they were.",
+    "Read tests/test_compact_records.py in full: 26 tests cover integrity, provenance, sample status, arithmetic, sample omission, units, cohort completeness, local-only provenance, and catalog dispatch together with legacy replay.",
+    "Checked that the ImportTests fixture used by test_catalog_dispatch_with_legacy_replay exists in tests/test_records.py and provides root, catalog and write.",
+    "Read docs/record-format.md and docs/workflow.md and compared the compact contract with the code. Header, statuses, grouping and sort order, CV definition, tolerances, allowed file set, and availability values all match.",
+    "Accepted the coordinator-supplied validation: 71 tests OK, and the checker passes with 14 campaigns and legacy replay pass."
+  ],
+  "limitations": [
+    "I did not run any tests or commands; test and checker results come from the coordinator-supplied output.",
+    "No git diff against base d8d910f was available to me. I inferred compatibility by reading the current tools/check_records.py and tests/test_records.py, not by diffing them.",
+    "Source availability and the scientific content of compact records are reviewer-checked by design and are outside this round. PR1 adds no compact campaign data."
+  ],
+  "findings": [
+    {
+      "id": "PR1-R1-F1",
+      "severity": "medium",
+      "blocking": false,
+      "file": "tools/compact_records.py",
+      "line": 81,
+      "evidence": "load_samples only requires an included row to come from a complete cohort. Nothing requires a cohort with execution 'complete' to have any sample row at all, or to cover the cases declared elsewhere. A complete cohort with every row removed from samples.csv still passes, as long as the summary is regenerated. The docs (record-format.md:128-133, 184-185) leave cohort-history completeness to reviewers.",
+      "requested_change": "Option 1: require each cohort with execution 'complete' to have at least one sample row of any status, and test it. Option 2: say explicitly in record-format.md that sample coverage per complete cohort is reviewer-checked. In PR2, the reviewer should cross-check cohorts.json against samples.csv by hand."
+    },
+    {
+      "id": "PR1-R1-F2",
+      "severity": "low",
+      "blocking": false,
+      "file": "tests/test_compact_records.py",
+      "line": 132,
+      "evidence": "The arithmetic tests change only median_rate and sample_ids. No test covers a wrong comparison ratio, a wrong cv_rate or median_seconds, a non-null CV on a single-sample group, reordered or extra groups, a comparison unit mismatch, an indexed file outside the README/recipe/evidence set, duplicate report/samples references, or a data reference outside evidence/. The code paths exist at lines 120, 133-136, 157-167 and 182-183 but are not tested.",
+      "requested_change": "Add small negative tests for these rejection paths so later edits cannot quietly weaken them."
+    },
+    {
+      "id": "PR1-R1-F3",
+      "severity": "low",
+      "blocking": false,
+      "file": "docs/workflow.md",
+      "line": 55,
+      "evidence": "Line 55 still says 'The current new-record schema supports paired regression campaigns' and that new types 'can extend the schema deliberately'. The compact section added at line 65 now supports scaling, application and diagnostic studies, so this sentence is stale.",
+      "requested_change": "Reword line 55 to say it applies to the bundled 'campaign' type, and point to compact_campaign for other study kinds."
+    }
+  ]
+}
