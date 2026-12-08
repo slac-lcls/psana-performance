@@ -109,87 +109,87 @@
   },
   "files": [
     {
-      "path": "README.md",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
       "bytes": 8505,
       "sha256": "f06f816c494d9fea76d06684046adc5bc1af4209ab00540b63392b7379998d38"
     },
     {
-      "path": "evidence/attempt-history.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/attempt-history.json",
       "bytes": 23658,
       "sha256": "130626ad0a63a45617e5a26e49d2c87cc591855d12ec25fa6a5549622a7177a9"
     },
     {
-      "path": "evidence/cohorts.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/cohorts.json",
       "bytes": 5291,
       "sha256": "e38e18f08e7a3bd28dc590d3ba40e65f118173d12147a8e3e20e063d09bd0ed8"
     },
     {
-      "path": "evidence/configuration.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/configuration.json",
       "bytes": 21805,
       "sha256": "e46b7bb165cedc0d49ae88ac3a1840039d4bed7714502ba19212521a2a57c2cf"
     },
     {
-      "path": "evidence/deviations.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/deviations.json",
       "bytes": 1085,
       "sha256": "116a73d678cb63f83f67fcd52096e73ae33bb7d9cecc26934f929a55b9a983c0"
     },
     {
-      "path": "evidence/external-artifacts.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/external-artifacts.json",
       "bytes": 1063,
       "sha256": "ed8f633e27ecd03c710695d1e09a23d821937fa481df12b083e60af0740d0dd9"
     },
     {
-      "path": "evidence/patches/v1.patch",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v1.patch",
       "bytes": 9382,
       "sha256": "e667556b58ea6f68da23453442a25e057095e6e965bb05d2accb70bca27b383e"
     },
     {
-      "path": "evidence/patches/v2.patch",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v2.patch",
       "bytes": 11653,
       "sha256": "2b1ceb0fa36505b03f540cd668d09a2d752bf8cf9d5c6ba9faecaba572dbbfb1"
     },
     {
-      "path": "evidence/patches/v3.patch",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v3.patch",
       "bytes": 11810,
       "sha256": "14e8bac30ce70a0cd60b52fd97f1dbb54a68ff2e10fa4cee2b7f78c32f5d371b"
     },
     {
-      "path": "evidence/patches/v4-unsubmitted.patch",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v4-unsubmitted.patch",
       "bytes": 13419,
       "sha256": "354957afd76584c3a9bd075dfabbf96b81c1d867ca8505773a9826f941a0b394"
     },
     {
-      "path": "evidence/patches/v4b.patch",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v4b.patch",
       "bytes": 13565,
       "sha256": "8a83ba892efdf00c74896a52fa92ba2bc1010ec29febaac2de443dd8a7bb1864"
     },
     {
-      "path": "evidence/sample-provenance.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/sample-provenance.json",
       "bytes": 200237,
       "sha256": "111822fe0364b8031a8f6db085b877d1f287b03233dea9c2b17aa20df27088a8"
     },
     {
-      "path": "evidence/samples.csv",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/samples.csv",
       "bytes": 49108,
       "sha256": "2637412547668fb1be04faa4187876c653b23f86db68da0f5c718c18c1afefec"
     },
     {
-      "path": "evidence/source-changes.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/source-changes.json",
       "bytes": 3390,
       "sha256": "4beb9a436f4e240d9d53927b3f340c580a99783d827bbed6c19ee67da99e1a06"
     },
     {
-      "path": "evidence/summary.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/summary.json",
       "bytes": 29625,
       "sha256": "88b1c0e87bfc94aff790c5b29faa388665a2b85c4c94c71e617951aab68ffff9"
     },
     {
-      "path": "evidence/validation.json",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/validation.json",
       "bytes": 32622,
       "sha256": "2b2e69761717739b4e471a8746a47d05eb066d1350d9cd18febb9d07ffb6376c"
     },
     {
-      "path": "recipe.md",
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
       "bytes": 6895,
       "sha256": "b19e7645a048a8819b7c2fc4a96aa9dab42ab7fe904efbbe7ffbd7615f2e5de6"
     }
