@@ -1,0 +1,84 @@
+{
+  "reviewed_commit": "c96ef0715d8b115d236eeaabe907fddc9d495604",
+  "verdict": "changes_requested",
+  "summary": "The compact Ralph node-affine record is mostly accurate and honest. The cohort accounting is complete: 24 cohorts and 384 slots, split into 156 included samples, 52 diagnostics, 28 excluded and 148 not-run. The ECC medians and ratios I spot-checked match the README. The 3.8x miss and the n02 continuation-gate override are stated clearly, and failed and unsubmitted cohorts are kept without any made-up rates. I see no reason to block final publication only because the sources are local-only/restricted: that status is declared plainly, and replaying the numbers needs only this record. The unconfirmed upstream (Amanda) attribution also does not block archive integrity. It should be resolved, or its wording finalized, before results_review is changed to pass. I am requesting changes because: (1) the README ranks v3 by scaling ratio but does not say that v3 and v2 also fail the one-node no-regression part of the target; (2) the recipe gives a source identity (bfd7d5e\u2026, Git-bundle import) that is not pinned in manifest.sources or any evidence file; (3) several setup claims in the recipe (KvikIO/pinned/MPI/Slurm settings, 'frozen runtime.sh') and the README's preflight job IDs cannot be traced to any indexed, hashed artifact in the record. The coordinator's automated validation passing confirms archive and arithmetic integrity only. It is not scientific approval, and it does not check the declared target status against the data.",
+  "checks": [
+    "Read README.md, recipe.md, manifest.json, catalog.json entry, and all evidence JSON/CSV files (sample-provenance.json read in part)",
+    "Cohort accounting: 3 control + 1 valid v1 n01 + 9 candidate cohorts complete = 13 x 12 = 156 included; 13 x 4 = 52 diagnostics; failed allocations give 6+16+6 = 28 excluded; 8 unsubmitted cohorts x 16 + 20 unrun slots in failed allocations = 148 not-run; total 384 \u2014 matches README",
+    "Recomputed control16-01-n01 ECC median from samples.csv (35.210 s -> 2840.08 ev/s) \u2014 matches README/summary",
+    "Checked summary.json ratios against README: v2 3.549, v3 3.756, v4b 3.685 ECC; v4b S 3.791; v4b/control n04 1.6099 (61.0%), n01 1.0051 \u2014 consistent",
+    "Checked that every candidate ECC R4/R1 < 3.8, so target status 'missed' is correct; note the checker only validates the declared target enum, not the outcome",
+    "Computed v4b n02 ECC/node = 5411.148/2 = 2705.6, consistent with the deviation record (2706 < 2712)",
+    "Checked v2 n01 ECC 2736.4 and v3 n01 ECC 2772.7 against control n01 2840.1, giving one-node regressions of 3.7% and 2.4%",
+    "Checked failed cohorts: excluded rows carry the reason, are outside summary groups, and not-run rows have empty timings",
+    "Checked that all five patches touch only psana/psana/psexp/node.py from the same base blob fa1d54946, consistent with the recipe claim",
+    "Checked that source-changes.json patch hashes match manifest file hashes for v1/v2/v3/v4-unsubmitted/v4b",
+    "Checked that manifest sources use full 40-character SHAs with explicit availability (restricted/local-only) and non-empty notes",
+    "Searched the record for bfd7d5e and the preflight job IDs 62614257/62614645/62615135/62615364"
+  ],
+  "limitations": [
+    "Could not read the original task source or the journal (/pscratch/.../xpp-cube-pm16-20261204/ralph/XPP_PM_PROGRESS.md): the file tools are restricted to the review worktree. So the 20-iteration count, the iteration-18 override wording, the gate thresholds (2712, 1.08, .985), the candidate descriptions, the preflight job IDs and the qualification outcomes could not be checked against the originals.",
+    "Could not read the retained runtime sources, build receipts, plan.json, runtime.sh, completion-review receipts or native reports, so hashes listed for local-only artifacts are unverified by me",
+    "Could not read the exporter/report generator (../export_record.py, ../write_report.py), which are outside the worktree",
+    "Did not run the checker or the tests; I rely on the coordinator-supplied validation output, which covers archive integrity only",
+    "I recomputed only a sample of medians/CVs by hand; I did not recompute all 52 groups",
+    "Upstream Amanda Ralph-loop URL/commit is unconfirmed; I cannot assess whether the executed controller derives from it",
+    "Did not review PR1 tooling (tools/compact_records.py) in depth; the companion PR is under separate review"
+  ],
+  "findings": [
+    {
+      "id": "PR2-001",
+      "severity": "medium",
+      "blocking": true,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+      "line": 3,
+      "evidence": "The README says v3 achieved the highest ECC ratio (3.756x) and that v4b has 'no median-rate regression at one or four nodes'. The target in manifest.json:108 also requires no median regression against control at one and four nodes. Per the README table, v2 n01 ECC 2736.379 and v3 n01 ECC 2772.691 are both below control n01 2840.077 (-3.7% and -2.4%). summary.json has candidate-vs-control comparisons only for v4b (v4b-vs-control-n0x-ecc). So the full target evaluation per candidate is not explicit, and a reader could take v3 as having nearly met the target when it fails both criteria.",
+      "requested_change": "Add a per-candidate target-evaluation line or column to the README for v2, v3 and v4b: R4/R1 against 3.8, plus the one-node and four-node ratio against control. State explicitly that v2 and v3 also fail the no-regression criterion at one node. Optionally add the v2/v3-vs-control comparisons to summary.json so the checker recomputes them."
+    },
+    {
+      "id": "PR2-002",
+      "severity": "medium",
+      "blocking": true,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+      "line": 30,
+      "evidence": "The recipe says the actual identifiable source is the retained task repository 'imported from the SDF campaign at commit bfd7d5e79173be2ab99ecf3db4cd37d8106d9b41 via a Git bundle'. That SHA appears nowhere else in the record. It is not in manifest.json sources (which pin ralph-final 4c764f0\u2026 and per-allocation harness commits), not in external-artifacts.json, and no bundle path or hash is given. Its relation to ralph-final and the harness pins is unexplained, and 'SDF campaign' is not otherwise explained. This leaves a declared source identity unpinned, which conflicts with the 'full source identities' acceptance criterion.",
+      "requested_change": "Either add bfd7d5e\u2026 to manifest.sources (repository, availability, a note explaining it is the import base of the task repository, and the bundle location/SHA256 if retained) and explain how it relates to ralph-final, or remove or reword the claim. Clarify what 'SDF campaign' refers to."
+    },
+    {
+      "id": "PR2-003",
+      "severity": "medium",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+      "line": 85,
+      "evidence": "Recipe steps 4 and 6 list KvikIO 26.10 POSIX compatibility, 16 MiB bounce, bulk ON/512 KiB, direct I/O OFF, 64 MiB pinned/BD, MPI GPU support OFF, CPU math threads=1, lcls_g/premium/gpu&hbm40g/03:16:00, and 'See original frozen runtime.sh'. None of these values appear in configuration.json, which records only bds/gpus/batch/bins/framework_gib/readers/streams/cpu_policy plus inputs. runtime.sh is not indexed with a path or SHA256 anywhere in the evidence. plan.json files are hashed in attempt-history.json but are not cited as the source of these settings.",
+      "requested_change": "Index the per-harness frozen runtime.sh (and/or the sbatch script) with its path, bytes and SHA256 in evidence, or say explicitly that these settings come from the hashed plan.json for each cohort. Alternatively, mark these values in the recipe as unverified summaries."
+    },
+    {
+      "id": "PR2-004",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+      "line": 65,
+      "evidence": "The README cites qualification preflight jobs 62614257 (launch failure), 62614645 (memory-accounting differences) and 62615135/62615364 (pass), and says these 'are referenced in validation.json'. A search shows these job IDs exist only in README.md. validation.json:674-683 holds only path/bytes/sha256 for qualification16-summary.json and validation16-failures.json, with no job IDs or outcomes. Also, validation.json gives no receipt, job or hosts for the three failed cohorts; these are only in attempt-history.json and sample-provenance.json.",
+      "requested_change": "Add the preflight job IDs and outcomes, and the failed-cohort job IDs/hosts, to validation.json, or change the README wording to 'retained in the hashed files indexed by validation.json'."
+    },
+    {
+      "id": "PR2-005",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+      "line": 26,
+      "evidence": "The published text says 'The user's attribution is to Amanda's original Ralph-loop repository. Its exact URL/commit has not yet been confirmed'. 'The user's' is drafting language left over from agent drafting, and the attribution names a person by first name only and has no reference. No upstream code is copied into this repository and the executed controller is pinned locally (ralph-final and harness-*), so this does not affect archive integrity or numerical replay. It is still an unresolved credit item for final publication.",
+      "requested_change": "Replace the wording with a neutral attribution, e.g. 'The Ralph-loop method is attributed to <full name/affiliation>; upstream repository/commit pending confirmation.' Before results_review is changed to pass, either add the confirmed upstream URL/commit as a source with availability, or keep an explicit 'unconfirmed' note. I recommend this not block merging as a draft, but it should be resolved before the record is described as final."
+    },
+    {
+      "id": "PR2-006",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+      "line": 65,
+      "evidence": "Each S-anchor drift failure was followed by a fresh allocation of the same runtime: v1 affine-01 failed, then affine-02 ran v1; v2 affine-03 failed, then affine-04 ran v2. The accepted measurements come from the retry. The README says 'subsequent fresh cohorts are separate records' but does not say whether rerunning after a quality-gate failure was a predeclared policy. Rerunning until a gate passes is a selection effect relevant to the exploratory-inference limitation.",
+      "requested_change": "Say in the README whether the retry-after-gate-failure policy was predeclared, and list it with the continuation override as a limit on confirmatory inference. The manifest limitations already cover multi-candidate selection; this would make the retry path explicit."
+    }
+  ]
+}

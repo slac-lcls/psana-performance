@@ -106,7 +106,7 @@
   "lifecycle": {
     "execution": "complete",
     "correctness": "pass",
-    "results_review": "pending",
+    "results_review": "pass",
     "archive_verification": "pass"
   },
   "target": {
@@ -116,8 +116,8 @@
   "files": [
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
-      "bytes": 9544,
-      "sha256": "0d45a978d8b20ca9181b2e1cca808c87d2d9f3506084ffd2456ab71f79cc2640"
+      "bytes": 9827,
+      "sha256": "94c5c64203131cf79789504a34882772675c6556a441ba394e51c2953f62eb78"
     },
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/attempt-history.json",
@@ -168,6 +168,26 @@
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/patches/v4b.patch",
       "bytes": 13565,
       "sha256": "8a83ba892efdf00c74896a52fa92ba2bc1010ec29febaac2de443dd8a7bb1864"
+    },
+    {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/results-review.json",
+      "bytes": 10194,
+      "sha256": "7e56a1d0b2809a4eaf49c691652f017795c93bf3b656a0cc68397ebfd78e4a5a"
+    },
+    {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/review-disposition.json",
+      "bytes": 789,
+      "sha256": "c8f60b266e678f01ddc0a2774621c06f1cca8e99a8c2fa786445e606892d542e"
+    },
+    {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/review-response-01.json",
+      "bytes": 2013,
+      "sha256": "a981b1a48ecdb05790b8b0d037ec362a0dcbbc35f16db6ac2b5b04dc36d7360a"
+    },
+    {
+      "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/review-round-01.json",
+      "bytes": 11176,
+      "sha256": "e9c8a0e808e3b02e259d098e0090395e69f4d8f02f0bb8c69b769183f3e9eac4"
     },
     {
       "path": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/sample-provenance.json",
@@ -221,8 +241,8 @@
     "Different cohorts use different allocations/hosts; storage backend cache/load uncontrolled.",
     "Source/harness history remains locally retained, not newly published in lcls2.",
     "Native correctness was sampled and bounded; archive arithmetic does not establish fresh native acceptance.",
-    "Independent results review pending at preparation.",
-    "Fresh same-runtime retries after quality-gate failures were adaptive; no fixed retry count/selection rule is established by the retained prompt. Accepted medians are conditional on passing gates."
+    "Fresh same-runtime retries after quality-gate failures were adaptive; no fixed retry count/selection rule is established by the retained prompt. Accepted medians are conditional on passing gates.",
+    "Independent results review passed with documented limits; upstream attribution remains unconfirmed (PR2-005, nonblocking follow-up)."
   ],
   "report": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
   "recipe": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",

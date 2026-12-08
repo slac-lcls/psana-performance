@@ -1,0 +1,80 @@
+{
+  "reviewed_commit": "5402978b229a3e524a9d774e8b7b1328b657a9af",
+  "verdict": "pass",
+  "summary": "Round 2 resolves all blocking round-1 findings, and I found no regressions. PR2-001 is fixed: README.md:28-34 now has a full target table for v2, v3 and v4b. It states that v2 and v3 fail the one-node no-regression criterion. summary.json:1102-1148 adds checker-replayed v2/v3-vs-control ratios. I recomputed them from the README medians: 0.9635, 1.4866, 0.9763 and 1.5938, and they reference the correct cohorts (affine-04 and affine-05). PR2-002 is fixed: manifest.json:99-104 pins sdf-import-base bfd7d5e\u2026 with availability and a note. evidence/source-import.json reproduces the original import receipt; its hash 3efeeb76\u2026 and its content match the coordinator-supplied original. It also adds the bundle path, size and SHA256, a recorded ancestry check against ralph-final and every harness pin, and an explanation of SDF. PR2-003 is fixed: setup-provenance.json indexes runtime.sh, runner.py, config16.py, launch_steps.py, dependency-pins.json and launch-command.json for each of the 24 cohorts. For control16-01-n01, the hashes for runtime.sh (fa341370\u2026), runner.py (988ab68a\u2026) and launch-command (e1f3fd94\u2026) match the supplied originals. Every setting in recipe step 4 and step 6 can be traced to those excerpts. PR2-004 is fixed: validation.json:684-769 adds the preflight job IDs, outcomes, reasons and scheduler lines, plus the failed-cohort jobs, hosts, reasons and plan.json hashes. These match the supplied qualification16-summary.json, validation16-failures.json and the journal. PR2-006 is fixed: README.md:75 and the manifest limitation disclose the adaptive same-runtime retries. The wording matches the supplied prompt ('never resubmit an existing submission-intent', with no retry rule). PR2-005 is resolved with an explicit limitation: the upstream attribution is clearly marked unconfirmed, and no URL, revision or derivation is asserted. Under the agreed scope this is honest and does not block results review. I keep it open as a low, non-blocking credit follow-up. I also cross-checked the supplied original journal. It confirms the 20 iterations, the iteration-17 gate wording and the iteration-18 override (2706 vs 2712; RX/input 1.076\u20131.087 vs 1.08). It also confirms the medians for control, v2, v3 and v4b, the miss (controller check_target passed=false, 3.685), and that the v4 cap-256 cohort (affine-06) was never submitted. All of these match the README and deviations.json. The supplied tests (80/80 OK) and check log (status pass) cover archive and arithmetic integrity only. They are not scientific acceptance, and I did not run them myself.",
+  "checks": [
+    "Read README.md, recipe.md, manifest.json, and evidence/source-import.json, setup-provenance.json, deviations.json and external-artifacts.json in full; read the summary.json comparison section and the validation.json qualification/preflight/failed-cohort section",
+    "PR2-001: README target table values match summary.json; recomputed v2 n01 2736.379/2840.077=0.9635, v2 n04 9712.499/6533.509=1.4866, v3 n01 2772.691/2840.077=0.9763, v3 n04 10413.407/6533.509=1.5938; the comparison numerators reference candidate16-affine-04 (v2) and -05 (v3)",
+    "PR2-002: the manifest sdf-import-base source has a full SHA, availability local-only and a non-attribution note; source-import.json original_receipt hash/bytes (3efeeb76\u2026, 1842) and import_base content match the supplied original file exactly; ancestry list covers ralph-final and all 8 harness pins in the manifest",
+    "PR2-003: setup-provenance covers all 24 cohorts; the control16-01-n01 runtime.sh/runner.py/launch-command.json hashes and byte counts match the supplied originals; the supplied runtime.sh confirms KVIKIO_COMPAT_MODE=ON, NTHREADS=4, TASK_SIZE=1MiB, BOUNCE=16MiB, MPICH_GPU_SUPPORT_ENABLED=0, PS_JF_SHARE_DERIVED=0/PS_GEO_SHARE=0 and math threads=1; runner.py:103-119 confirms auto_direct_io_read False, bulk 512 KiB, budget 2 GiB, pinned 64 MiB and one stream; launch-command confirms lcls_g/premium/gpu&hbm40g/exclusive/scratch/03:16:00",
+    "setup-provenance prompt/journal hashes (8512902b\u2026, b56b7611\u2026) match the supplied originals; the deviations.json source hash matches the journal",
+    "PR2-004: validation.json preflight_jobs entries match the supplied validation16-failures.json reasons and the qualification16-summary.json scheduler lines; failed-cohort jobs and hosts for affine-02-n02 (nid003345/003348) and affine-03-n01 (nid001049) match the journal",
+    "PR2-006: README.md:75 and the manifest limitation match the supplied prompt's preservation/no-resubmission wording; journal iterations 7 and 10 confirm the adaptive same-runtime retries",
+    "Journal cross-check: the iteration-17 gate (adjacency>=0.985, RX/input<=1.08, ECC/node>=2712) matches deviations.json 'predeclared'; iteration-18 observed values and override reasons match; iteration-19/20 confirm controller check_target passed=false at 3.685 and no-regression pass; v2 3.549 / v3 3.755 (3.7557) / v4b 3.685 progression matches",
+    "README keeps v3-highest-scaling and v4b-highest-n04-rate distinct (line 3), and the target is declared missed in manifest and README",
+    "Coordinator-supplied coverage: all 24 cohorts have planned orders 1..16 with no missing or duplicate slots; supplied tests show 80/80 OK; supplied check_records shows pass (integrity scope only)"
+  ],
+  "limitations": [
+    "Did not run the checker or the tests; I relied on the coordinator-supplied pr2-r02-tests.log and pr2-r02-check.log, which cover archive and arithmetic integrity only",
+    "Original site artifacts (prompt, journal, source-import receipt, qualification/failure receipts, control16-01-n01 runtime.sh/runner.py/launch-command.json) were assessed from coordinator-supplied contents, not read directly; only runner.py was supplied as an excerpt",
+    "Could not verify the Git bundle (perlmutter-handoff-20261202/campaign.bundle) hash or the merge-base ancestry claims, the setup-provenance hashes for cohorts other than control16-01-n01, the plan.json hashes for failed cohorts, or the affine-01-n01 host nid003176 (the journal does not name it)",
+    "Did not re-review PR1 schema tooling (tools/compact_records.py); it passed separately at b9f64f5",
+    "Upstream Ralph-loop (Amanda) URL/commit remains unconfirmed; I cannot assess derivation"
+  ],
+  "findings": [
+    {
+      "id": "PR2-001",
+      "severity": "medium",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+      "line": 28,
+      "evidence": "Resolved. README.md:28-34 adds a per-candidate target table and explicit statements that v2 and v3 fail at one node; summary.json:1102-1148 adds v2/v3-vs-control n01/n04 comparisons that the checker replays. The values match my recomputation.",
+      "requested_change": "None; resolved."
+    },
+    {
+      "id": "PR2-002",
+      "severity": "medium",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/manifest.json",
+      "line": 99,
+      "evidence": "Resolved. sdf-import-base bfd7d5e\u2026 is pinned with availability and a note. evidence/source-import.json gives the original receipt hash, which matches the supplied original 3efeeb76\u2026, plus the bundle path, size and SHA256 and recorded ancestry to ralph-final and all harness pins. recipe.md:31-37 explains SDF and says this is not the executed revision.",
+      "requested_change": "None; resolved."
+    },
+    {
+      "id": "PR2-003",
+      "severity": "medium",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+      "line": 94,
+      "evidence": "Resolved. setup-provenance.json indexes the frozen runtime.sh, runner.py, config16.py, launch_steps.py, dependency-pins.json and launch-command.json for each cohort. For control16-01-n01 the hashes match the supplied originals, and those originals contain every KvikIO/MPI/thread/Slurm value cited in recipe steps 4 and 6.",
+      "requested_change": "None; resolved."
+    },
+    {
+      "id": "PR2-004",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/evidence/validation.json",
+      "line": 684,
+      "evidence": "Resolved. preflight_jobs lists 62614257/62614645 (failed, with receipt reasons) and 62615135/62615364 (pass, with scheduler lines), matching the supplied receipts. failed_cohorts gives the jobs, hosts, reasons and plan.json hashes.",
+      "requested_change": "None; resolved."
+    },
+    {
+      "id": "PR2-005",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/recipe.md",
+      "line": 26,
+      "evidence": "Resolved with an explicit limitation. The drafting language is removed, and the attribution is now marked unconfirmed with no URL, revision or derivation asserted (recipe.md:26-29, external-artifacts.json:12). The executed controller and harnesses are pinned independently. The attribution still names a person by first name only, and upstream credit is unconfirmed. Under the agreed scope (honest availability notes allowed, no fabricated identities) this does not prevent results_review pass.",
+      "requested_change": "Follow-up, non-blocking: when it is confirmed, add the upstream author's full name/affiliation and the repository URL/commit as a source with availability. Until then, keep the explicit 'unconfirmed' note."
+    },
+    {
+      "id": "PR2-006",
+      "severity": "low",
+      "blocking": false,
+      "file": "campaigns/perlmutter/sim10-xpp-cube/2026-12-06-ralph-node-affine/README.md",
+      "line": 75,
+      "evidence": "Resolved. README.md:75 and manifest limitation 7 disclose that the retry-after-gate-failure decisions were adaptive (iterations 7 and 10), that the prompt set no retry rule, and that accepted medians are conditional on passing the gates. This matches the supplied prompt and journal.",
+      "requested_change": "None; resolved."
+    }
+  ]
+}

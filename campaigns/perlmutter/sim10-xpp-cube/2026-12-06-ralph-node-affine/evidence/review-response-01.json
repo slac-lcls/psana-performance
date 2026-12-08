@@ -1,0 +1,36 @@
+{
+  "reviewed_commit": "c96ef0715d8b115d236eeaabe907fddc9d495604",
+  "response_commit": "5402978b229a3e524a9d774e8b7b1328b657a9af",
+  "responses": [
+    {
+      "id": "PR2-001",
+      "status": "fixed",
+      "response": "Added full target table for v2/v3/v4b, explicit v2/v3 one-node regressions and checker-replayed v2/v3 vs control ratios at n01/n04."
+    },
+    {
+      "id": "PR2-002",
+      "status": "fixed",
+      "response": "Added sdf-import-base source pin and source-import.json containing original import receipt, retained bundle path/hash and verified ancestry to every harness/final pin. Explained SDF and import versus actual execution revisions."
+    },
+    {
+      "id": "PR2-003",
+      "status": "fixed",
+      "response": "Added per-cohort setup-provenance.json for frozen runtime.sh, runner.py, launch_steps.py, config16.py, dependency pins and submitted launch-command.json. Recipe maps environment, runner settings and Slurm flags to those references. Original excerpts supplied below."
+    },
+    {
+      "id": "PR2-004",
+      "status": "fixed",
+      "response": "Added preflight job IDs/outcomes and scheduler lines, plus failed-cohort job IDs/hosts/reasons/plan receipts to validation.json."
+    },
+    {
+      "id": "PR2-005",
+      "status": "fixed-with-explicit-limitation",
+      "response": "Replaced drafting language with explicit unconfirmed upstream attribution; no URL, revision or derivation asserted. Actual execution pins are independently identified. Upstream credit is a follow-up, not a claimed confirmed identity. Please assess whether this explicit limitation permits results_review pass under the review scope."
+    },
+    {
+      "id": "PR2-006",
+      "status": "fixed",
+      "response": "README states prompt preserved failures and forbade resubmission but specified no fixed retry count/rule; iterations 7/10 were adaptive same-runtime retries. Conditional-on-gate acceptance and selection limit confirmatory inference. Added manifest limitation."
+    }
+  ]
+}
